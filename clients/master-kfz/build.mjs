@@ -78,6 +78,7 @@ const llms = `# ${business.name}
 - E-mail: ${business.email}
 - Opening hours: ${hours}; Sunday closed
 - Owner / managing director: ${business.owner}
+- Google Maps: ${business.googleMaps}
 - Instagram: ${business.instagram}
 
 ## Services and starting prices (EUR, incl. VAT)

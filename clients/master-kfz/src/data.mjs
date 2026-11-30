@@ -34,6 +34,8 @@ export const business = {
   whatsapp: '4917621677888',
   email: 'masterteam030@gmail.com',
   instagram: 'https://www.instagram.com/masterkfz/',
+  /* Google Business Profile (link from the owner, 2026-11-30). Ties the site to the Maps listing in JSON-LD. */
+  googleMaps: 'https://maps.app.goo.gl/hCmKDJRazS6eAd7F8',
   registerCourt: 'Amtsgericht Charlottenburg (Berlin)',
   registerNumber: 'HRB 238452 B',
   vatId: null, // none known (not public, checked 2026-11-18); the imprint omits the line while null

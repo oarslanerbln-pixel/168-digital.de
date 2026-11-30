@@ -44,7 +44,7 @@ function businessNode(c, lang) {
       addressCountry: business.country,
     },
     geo: { '@type': 'GeoCoordinates', latitude: business.geo.latitude, longitude: business.geo.longitude },
-    hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${business.street}, ${business.zip} ${business.city}`)}`,
+    hasMap: business.googleMaps,
     areaServed: business.areaServed.map((name) => ({ '@type': 'Place', name })),
     knowsLanguage: business.languages,
     openingHoursSpecification: business.hours.map((h) => ({
@@ -54,7 +54,7 @@ function businessNode(c, lang) {
       closes: h.closes,
     })),
     founder: { '@type': 'Person', name: business.owner },
-    sameAs: [business.instagram],
+    sameAs: [business.googleMaps, business.instagram],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: c.nav.services,
