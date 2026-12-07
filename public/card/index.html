@@ -40,34 +40,38 @@
       animation: peek 1.4s var(--ease) 1.5s 1 both;
     }
     .card[aria-pressed='true'] { transform: rotateY(180deg); animation: none; }
-    /* One small turn after the spiral is drawn: shows that the card has a back. */
+    /* One small turn after the blocks have landed: shows that the card has a back. */
     @keyframes peek { 0%, 100% { transform: rotateY(0); } 45% { transform: rotateY(-22deg); } }
 
     .face {
       position: absolute; inset: 0; overflow: hidden;
       border-radius: var(--radius-card);
       backface-visibility: hidden; -webkit-backface-visibility: hidden;
-      box-shadow: 10px 10px 0 var(--accent-gold-soft);
     }
-    .front { background: var(--surface-dark); color: var(--on-dark); }
+    /*
+      Front = the card itself as a Phi poster. 144 : 233 is a golden
+      rectangle, so it splits without remainder into the Fibonacci squares
+      144 · 89 · 55 · 34 · 21 · 13 · 8. Every square is one flat colour,
+      the seams are ink rules, and the name sits inside the big ink
+      quarter-disc so it always stands on ink (cream text, 15:1).
+    */
+    .front { background: var(--on-dark); color: var(--on-dark); border: var(--rule); box-shadow: 10px 10px 0 var(--text-main); }
     .back { background: var(--bg-raised); border: var(--rule); transform: rotateY(180deg); box-shadow: -10px 10px 0 var(--terracotta); }
 
-    .geo { position: absolute; left: 0; top: 0; width: 100%; height: auto; }
-    .geo .grid { fill: none; stroke: rgba(var(--on-dark-rgb), 0.2); stroke-width: 0.5; }
-    .geo .spiral { fill: none; stroke: var(--on-dark); stroke-width: 1; stroke-linecap: round;
-      stroke-dasharray: 260; stroke-dashoffset: 260; animation: draw 1.6s var(--ease) 0.2s forwards; }
-    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .geo { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .geo .seam { fill: none; stroke: var(--text-main); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+    .geo .b { transform-box: fill-box; transform-origin: center; animation: land 0.7s var(--ease) both; }
+    @keyframes land { from { opacity: 0; transform: scale(0.6); } }
 
-    .front .text { position: absolute; left: 9%; right: 9%; bottom: 7%; }
-    .front .text > span { display: block; }
-    .front .text > .foot { display: flex; }
-    .over { font: 700 0.66rem/1 var(--font-body); letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent-gold-soft); }
-    .name { margin: 0.7em 0 0.25em; font-size: calc(var(--w) * 0.135); line-height: 0.98; letter-spacing: -0.01em; }
-    .role { font-size: 0.86rem; line-height: 1.4; color: rgba(var(--on-dark-rgb), 0.78); }
-    .foot { display: flex; justify-content: space-between; align-items: center; margin-top: 1.3em; padding-top: 0.9em;
-      border-top: 1px solid rgba(var(--on-dark-rgb), 0.22); font-size: 0.74rem; letter-spacing: 0.06em; color: rgba(var(--on-dark-rgb), 0.7); }
-    .foot .turn { display: inline-flex; align-items: center; gap: 0.4em; }
-    .foot svg { width: 14px; height: 14px; }
+    .front .over { position: absolute; left: 7%; top: 5.5%; }
+    .front .who { position: absolute; left: 7%; right: 30%; top: 30%; }
+    .over { display: block; font: 700 0.66rem/1 var(--font-body); letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent-gold-soft); }
+    .name { display: block; margin: 0 0 0.3em; font-size: calc(var(--w) * 0.155); line-height: 0.92; letter-spacing: -0.01em; }
+    .role { display: block; font-size: 0.82rem; line-height: 1.35; color: rgba(var(--on-dark-rgb), 0.8); }
+    .front .city { position: absolute; left: 4%; bottom: 3.2%; font: 600 0.68rem/1 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; }
+    .front .turn { position: absolute; right: 4%; bottom: 3.2%; display: inline-flex; align-items: center; gap: 0.4em;
+      font: 600 0.72rem/1 var(--font-body); color: var(--text-main); }
+    .front .turn svg { width: 15px; height: 15px; }
 
     .back { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6%; padding: 10%; text-align: center; }
     .qr { width: 100%; aspect-ratio: 1; padding: 7%; background: #fff; border: 1px solid var(--line); }
@@ -83,7 +87,6 @@
 
     @media (prefers-reduced-motion: reduce) {
       .card, .card[aria-pressed='true'] { transform: none; }
-      .geo .spiral { stroke-dashoffset: 0; }
       .face { transition: opacity 0.01s; }
       .back { transform: none; opacity: 0; }
       .card[aria-pressed='true'] .front { opacity: 0; }
@@ -105,19 +108,29 @@
     <div class="scene">
       <button type="button" class="card" id="card" aria-pressed="false" data-i18n-aria="flip">
         <span class="face front" id="front">
-          <svg class="geo" viewBox="0 0 144 144" aria-hidden="true">
-            <!-- Golden rectangle 144×89 split into the Fibonacci squares 89 · 55 · 34 · 21 · 13 · 8 -->
-            <path class="grid" d="M0 28H144V117H0ZM89 28V117M89 83H144M110 83V117M89 96H110M102 83V96M102 91H110" />
-            <rect x="110" y="83" width="34" height="34" fill="#d99a1e" />
-            <path d="M110 96V117A21 21 0 0 1 89 96Z" fill="#b6542c" />
-            <path class="spiral" d="M0 117A89 89 0 0 1 89 28A55 55 0 0 1 144 83A34 34 0 0 1 110 117A21 21 0 0 1 89 96A13 13 0 0 1 102 83A8 8 0 0 1 110 91" />
+          <svg class="geo" viewBox="0 0 144 233" preserveAspectRatio="none" aria-hidden="true">
+            <!-- 144 square: saffron, cut by an ink quarter-disc that carries the name -->
+            <rect class="b" x="0" y="0" width="144" height="144" fill="#d99a1e" />
+            <path class="b" style="animation-delay:.1s" d="M0 0A144 144 0 0 1 144 144H0Z" fill="#16140f" />
+            <!-- 89 square: terracotta with a cream quarter-disc -->
+            <rect class="b" style="animation-delay:.2s" x="55" y="144" width="89" height="89" fill="#b6542c" />
+            <path class="b" style="animation-delay:.3s" d="M144 144V233A89 89 0 0 1 55 144Z" fill="#eee8dc" />
+            <!-- 55 · 34 · 21 · 13 · 8 -->
+            <rect class="b" style="animation-delay:.35s" x="0" y="178" width="55" height="55" fill="#16140f" />
+            <rect class="b" style="animation-delay:.4s" x="0" y="144" width="34" height="34" fill="#eee8dc" />
+            <path class="b" style="animation-delay:.45s" d="M34 178V144A34 34 0 0 1 0 178Z" fill="#d99a1e" />
+            <rect class="b" style="animation-delay:.5s" x="34" y="157" width="21" height="21" fill="#b6542c" />
+            <rect class="b" style="animation-delay:.55s" x="42" y="144" width="13" height="13" fill="#16140f" />
+            <path class="b" style="animation-delay:.6s" d="M34 152A8 8 0 0 1 42 144V152Z" fill="#d99a1e" />
+            <path class="seam" d="M0 144H144M55 144V233M0 178H55M34 144V178M34 157H55M42 144V157M34 152H42" />
           </svg>
-          <span class="text">
-            <span class="over" lang="en">1618 Digital</span>
-            <span class="name display">Ömer Arslaner</span>
+          <span class="over" lang="en">1618 Digital</span>
+          <span class="who">
+            <span class="name display">Ömer<br />Arslaner</span>
             <span class="role" data-i18n="role">Gründer &amp; Digital Architect</span>
-            <span class="foot"><span>Berlin</span><span class="turn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg><span data-i18n="turn">QR-Code</span></span></span>
           </span>
+          <span class="city" lang="en">Berlin</span>
+          <span class="turn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg><span data-i18n="turn">QR-Code</span></span>
         </span>
         <span class="face back" id="back" aria-hidden="true">
           <span class="corner tl"></span><span class="corner br"></span>
