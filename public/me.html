@@ -149,6 +149,8 @@
               cta: 'Proje talebi gönder', imprint: 'Künye', wa: 'Merhaba Ömer, dijital kartını az önce okuttum.' }
       };
       function pick() {
+        // ?lang=de / en / tr in the link wins, so each language can be bookmarked or shared on its own.
+        var q = new URLSearchParams(location.search).get('lang'); if (T[q]) return q;
         try { var s = localStorage.getItem('card-lang'); if (T[s]) return s; } catch (e) {}
         var l = (navigator.languages || [navigator.language || 'de']);
         for (var i = 0; i < l.length; i++) { var c = String(l[i]).slice(0, 2).toLowerCase(); if (T[c]) return c; }
