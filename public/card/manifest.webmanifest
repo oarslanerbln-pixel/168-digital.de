@@ -1,0 +1,10 @@
+{
+  "name": "Ömer Arslaner · 1618 Digital",
+  "short_name": "1618 Card",
+  "start_url": "/card",
+  "scope": "/card",
+  "display": "standalone",
+  "background_color": "#eee8dc",
+  "theme_color": "#eee8dc",
+  "icons": [{ "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }]
+}
