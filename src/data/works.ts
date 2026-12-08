@@ -37,6 +37,18 @@ export const projects: WorkProject[] = [
     image: '/works/masterkfz.webp',
     imageHi: '/works/masterkfz-1440.webp',
   },
+  // Our own product rather than client work: an online shop with live
+  // checkout, so it proves e-commerce/SaaS delivery the local sites can't.
+  {
+    id: 'esimurg',
+    url: 'https://esimurg.com/',
+    titleKey: 'works_esimurg_title',
+    descKey: 'works_esimurg_desc',
+    tags: ['Next.js', 'Stripe Checkout', '5 Languages'],
+    color: '#c8102e',
+    image: '/works/esimurg.webp',
+    imageHi: '/works/esimurg-1440.webp',
+  },
   {
     id: 'taka',
     url: 'https://taka-fishhouse.de/',
