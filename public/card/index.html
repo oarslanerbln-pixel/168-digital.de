@@ -21,7 +21,8 @@
       QR code that opens /me, where the visitor saves the contact. The
       card keeps the golden proportion 144 : 233 (1618 is the ratio).
 
-      Front: a black card like the hero's screen – a faint grid, the name
+      Front: a plain graphite card (no grid – the owner wanted a clean
+      surface), the name
       in the heavy expanded face, and a line of services that rolls like
       the hero's word drum (CSS only). Back: the QR on white, framed by
       hairlines. The QR is pre-rendered SVG (no runtime library).
@@ -52,10 +53,7 @@
       position: absolute; inset: 0; overflow: hidden;
       border-radius: 14px; border: 1px solid var(--line-strong);
       backface-visibility: hidden; -webkit-backface-visibility: hidden;
-      background:
-        linear-gradient(rgba(var(--ink-rgb), 0.05) 1px, transparent 1px) 0 0 / 100% calc(var(--w) / 12),
-        linear-gradient(90deg, rgba(var(--ink-rgb), 0.05) 1px, transparent 1px) 0 0 / calc(var(--w) / 12) 100%,
-        var(--surface);
+      background: var(--surface);
       box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(var(--ink-rgb), 0.08);
     }
     .face > span, .who > span, .name > span { display: block; }

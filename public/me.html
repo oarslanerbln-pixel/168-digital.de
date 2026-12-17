@@ -19,7 +19,7 @@
       then the service list and a way into the enquiry form. No cookies, no
       tracking, no external requests – this page needs no consent banner.
       Same "Noir" look as the card and the site: the header block is the
-      card's front (grid glass, hairline 1618, heavy name).
+      card's front (plain graphite, hairline 1618, heavy name).
     */
     .wrap { max-width: 520px; margin: 0 auto; padding: max(12px, env(safe-area-inset-top)) 18px max(32px, env(safe-area-inset-bottom)); }
     .top { display: flex; justify-content: space-between; align-items: center; }
@@ -28,10 +28,7 @@
 
     .hero { position: relative; margin-top: 18px; padding: 24px 22px 22px; overflow: hidden; color: var(--text-main);
       border: 1px solid var(--line-strong); border-radius: 14px;
-      background:
-        linear-gradient(rgba(var(--ink-rgb), 0.05) 1px, transparent 1px) 0 0 / 100% 28px,
-        linear-gradient(90deg, rgba(var(--ink-rgb), 0.05) 1px, transparent 1px) 0 0 / 28px 100%,
-        var(--surface); }
+      background: var(--surface); }
     .big { position: absolute; right: -10px; top: 8px; font-family: var(--font-display); font-size: 7.5rem; line-height: 1;
       color: transparent; -webkit-text-stroke: 1px rgba(var(--ink-rgb), 0.1); pointer-events: none; }
     .over { position: relative; display: flex; align-items: center; gap: 0.6em; font: 400 0.7rem/1 var(--font-mono); letter-spacing: 0.12em; text-transform: lowercase; color: var(--text-faint); }
