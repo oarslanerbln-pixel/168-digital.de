@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════
    HERO SCREEN — see HeroScreen.tsx for why it is CSS only.
 
-   A 16 : 10 monitor: hairline bezel, black glass with a faint grid, a
+   A 16 : 10 monitor: hairline bezel, plain black glass, a
    word drum in the middle. Sizes inside the glass are in cqi (container
    query units) so the longest word ("Drohnenfilme", "Sosyal medya") fits
    the glass at 375 px as well as on a desktop.
@@ -28,10 +28,8 @@
   overflow: hidden;
   border-radius: 6px;
   container-type: inline-size;
-  background:
-    linear-gradient(rgba(var(--ink-rgb), 0.035) 1px, transparent 1px) 0 0 / 100% 8.333cqi,
-    linear-gradient(90deg, rgba(var(--ink-rgb), 0.035) 1px, transparent 1px) 0 0 / 8.333cqi 100%,
-    var(--bg-dark);
+  /* Plain glass, no grid: the owner wanted clean surfaces (as on the card). */
+  background: var(--bg-dark);
 }
 
 /* Small mono labels in the corners — the "Noir" subline voice. */
