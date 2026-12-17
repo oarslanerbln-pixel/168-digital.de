@@ -5,7 +5,7 @@ import './HeroScreen.css';
 /* ════════════════════════════════════════════════════════════════
    HERO SCREEN — a display whose screen turns through what we build.
 
-   A black monitor drawn in CSS: a thin bezel, a glass with a faint grid,
+   A black monitor drawn in CSS: a thin bezel, a plain black glass,
    and in its middle a drum of words (websites, SaaS, QR menus, films…)
    that rolls one word up every couple of seconds. The neighbours above
    and below fade out through a mask, so it reads like a rotating cylinder
