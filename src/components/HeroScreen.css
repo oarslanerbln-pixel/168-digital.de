@@ -9,7 +9,8 @@
    LED BACKLIGHT (owner's wish, Dec 2026): a thin saffron light strip
    along the bezel and a very soft warm halo behind the set, like an LED
    strip on the back of a TV. It is the one place the "no glows" rule of
-   Noir is relaxed on purpose, so it stays low: two pseudo-elements, the
+   Noir is relaxed on purpose (made a little stronger on the owner's
+   request), yet it stays restrained: two pseudo-elements, the
    halo a radial gradient (no blur filter), and a slow "breathing" that
    animates opacity only. Reduced motion: steady light.
    ═══════════════════════════════════════════════════════════════ */
@@ -30,7 +31,7 @@
   inset: -14% -10% 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(closest-side, rgba(var(--saffron-rgb), 0.16), rgba(var(--saffron-rgb), 0.05) 55%, transparent 100%);
+  background: radial-gradient(closest-side, rgba(var(--saffron-rgb), 0.26), rgba(var(--saffron-rgb), 0.09) 55%, transparent 100%);
   animation: led-breathe 5s ease-in-out infinite;
 }
 
@@ -50,10 +51,11 @@
   position: absolute;
   inset: -1px;
   border-radius: 15px;
-  border: 1px solid rgba(var(--saffron-rgb), 0.55);
+  border: 1.5px solid rgba(var(--saffron-rgb), 0.85);
   box-shadow:
-    0 0 6px rgba(var(--saffron-rgb), 0.35),
-    0 0 22px rgba(var(--saffron-rgb), 0.18);
+    0 0 4px rgba(var(--saffron-rgb), 0.6),
+    0 0 14px rgba(var(--saffron-rgb), 0.4),
+    0 0 40px rgba(var(--saffron-rgb), 0.22);
   pointer-events: none;
   animation: led-breathe 5s ease-in-out infinite;
 }
@@ -174,7 +176,7 @@
 }
 
 @keyframes led-breathe {
-  0%, 100% { opacity: 0.75; }
+  0%, 100% { opacity: 0.82; }
   50% { opacity: 1; }
 }
 
