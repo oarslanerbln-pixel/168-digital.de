@@ -1036,10 +1036,10 @@ html, body {
    The steps column turns the form from a cold box into the visible
    first step of a short, known process.
 
-   It is also the page's finale: a full-bleed ink band with the paper
-   form card standing on it and a saffron quarter circle rising behind
-   the steps (the hero's spiral, once more), so the last screen feels
-   like an arrival rather than another light section. The band is
+   It is also the page's finale: a full-bleed band one step lighter than
+   the page, with the form card standing on it, so the last screen feels
+   like an arrival. (The saffron quarter circle of the Phi era was
+   removed for the quieter Noir look.) The band is
    a pseudo-element reaching to the viewport edges (html clips overflow-x,
    rule 2), which keeps the grid itself at its 1180px column. */
 .contact-section.contact-section-split {
@@ -1062,9 +1062,7 @@ html, body {
   width: 100vw;
   transform: translateX(-50%);
   z-index: -1;
-  background:
-    radial-gradient(circle at 0% 100%, rgba(var(--saffron-rgb), 0.14) 0 340px, transparent 341px),
-    var(--surface-dark);
+  background: var(--surface-dark);
 }
 
 .contact-section-split .contact-steps li {
