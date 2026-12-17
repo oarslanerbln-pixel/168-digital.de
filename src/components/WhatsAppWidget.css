@@ -299,11 +299,12 @@
     border-radius: 0;
     gap: 10px;
     /* A full-width slab of WhatsApp green was the loudest thing on the
-       gallery-white page. As a bar it is ink, like the primary button;
-       the green stays on the glyph, which is what people recognise. */
-    background: var(--text-main);
-    color: var(--bg-dark);
-    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.12);
+       page. On the black "Noir" page the bar is a raised dark strip with
+       a hairline; the green stays on the glyph, which people recognise. */
+    background: var(--bg-raised);
+    color: var(--text-main);
+    border-top: 1px solid var(--line);
+    box-shadow: none;
   }
 
   .wa-floating-btn:hover {

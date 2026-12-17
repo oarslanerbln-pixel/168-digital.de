@@ -49,6 +49,8 @@ const FAMILY_SLUG = {
   'Manrope': 'manrope',
   'Instrument Serif': 'instrument',
   'Plus Jakarta Sans': 'jakarta',
+  'Special Gothic Expanded One': 'gothic',
+  'SUSE Mono': 'suse',
 };
 
 const CSS_URL =
@@ -56,14 +58,18 @@ const CSS_URL =
   '?family=Manrope:wght@400;500;600;700;800' +
   '&family=Instrument+Serif:ital@0;1' +
   '&family=Plus+Jakarta+Sans:wght@500;600;700;800' +
+  '&family=Special+Gothic+Expanded+One' +
+  '&family=SUSE+Mono:wght@200;300;400;500;700' +
   '&display=swap';
 
 /**
- * The faces the hero paints with (body sans, display serif upright + italic). They are preloaded so the headline
+ * The faces the hero paints with (display: Special Gothic Expanded One,
+ * body: SUSE Mono). Manrope / Instrument Serif stay downloaded for the
+ * pocket card (/card, /me), which keeps its own look. They are preloaded so the headline
  * does not sit in fallback type while the browser discovers the CSS —
  * everything else may swap in late without anyone noticing.
  */
-const PRELOAD = ['manrope-latin.woff2', 'instrument-400-latin.woff2', 'instrument-400-italic-latin.woff2'];
+const PRELOAD = ['gothic-400-latin.woff2', 'manrope-latin.woff2'];
 
 const fontsDir = path.join('public', 'fonts');
 if (!existsSync(fontsDir)) mkdirSync(fontsDir, { recursive: true });

@@ -51,6 +51,19 @@
   ],
   "headers": [
     {
+      "source": "/card/(.*).vcf",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/vcard; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
       "source": "/fonts/(.*).woff2",
       "headers": [
         {

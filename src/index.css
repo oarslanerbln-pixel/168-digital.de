@@ -1,75 +1,81 @@
 @import './styles/premium-hud.css';
 
 /* ═══════════════════════════════════════════════════════════════
-   DESIGN TOKENS — "Phi": paper, ink, saffron, one golden ratio.
+   DESIGN TOKENS — "Noir": black, white, one thread of saffron.
 
-   1618 is the golden ratio, and since Nov 2026 the whole visual language
-   is built from it (the owner picked concept A of three directions; the
-   earlier gallery-white + aurora look read as too standard). The page is
-   warm paper with near-black ink, set in an editorial serif over a calm
-   sans; colour comes from geometry, not from glows: squares and quarter
-   circles in ink, saffron and terracotta, drawn in the proportions
-   377 : 233 : 144 : 89 : 55 : 34. Surfaces are flat and edged with ink
-   hairlines; nothing is blurred, nothing glows.
+   Since Dec 2026 (owner's brief: "much plainer, but elegant") the site is
+   a deep black ground with white type. Headlines speak in Special Gothic
+   Expanded One — wide, heavy, one weight — and everything that explains
+   in Manrope; the thin monospace SUSE Mono (from the specimen the owner
+   pointed at) is kept for small labels only. Colour is
+   reduced to a single accent, saffron, used sparingly: a dot, a rule, a
+   hover, a key word. Surfaces are flat and edged with white hairlines;
+   depth comes from motion and the 3D screen in the hero, not from glows.
+
+   Token names are historical (--bg-dark was once paper, --surface-dark
+   once ink); they keep their call sites and only their values changed.
    ═══════════════════════════════════════════════════════════════ */
 :root {
-  /* ── Paper & ink. Token names are historical (--bg-dark has ~80 call
-     sites) so the switch happens here, in one place. --ink-rgb is the
-     foreground as an RGB triple for hairlines and tints with an alpha:
-     rgba(var(--ink-rgb), 0.1). Contrast is measured on the ground. */
-  --bg-dark: #eee8dc;          /* paper — the page ground */
-  --bg-raised: #f8f4ec;        /* cards / form surfaces */
-  --bg-sunken: #e4dccb;        /* alternating band behind sections */
-  --text-main: #16140f;        /* ink */
-  --text-muted: #4a453c;       /* secondary text — 7.8:1 on paper */
-  --text-faint: #625b4f;       /* overlines, meta — 5.5:1 paper, 4.9:1 sunken */
-  --ink-rgb: 22, 20, 15;
+  color-scheme: dark;
+  /* ── Ground & type. --ink-rgb is the FOREGROUND as an RGB triple, for
+     hairlines and tints: rgba(var(--ink-rgb), 0.1). Contrast measured on
+     --bg-dark. */
+  --bg-dark: #0a0a0a;          /* the page ground — a soft, not blue, black */
+  --bg-raised: #131313;        /* cards / form surfaces */
+  --bg-sunken: #0f0f0f;        /* alternating band behind sections */
+  --text-main: #f2f2ef;        /* white — 18:1 */
+  --text-muted: #b4b4ae;       /* secondary text — 9.6:1 */
+  --text-faint: #8c8c86;       /* overlines, meta — 5.9:1 */
+  --ink-rgb: 242, 242, 239;
 
-  /* Surfaces that stay dark: film frames, the showreel, the services
-     band, the CTA band and the contact finale — all solid ink. Text on
-     them uses --on-dark; the saffron reads at 7.5:1 there. */
-  --surface-dark: #16140f;
-  --surface-dark-rgb: 22, 20, 15;
-  --on-dark: #eee8dc;
-  --on-dark-rgb: 238, 232, 220;
+  /* Surfaces that stand out from the ground: the showreel, CTA band,
+     contact finale. One step lighter than the page, white text. */
+  --surface-dark: #151515;
+  --surface-dark-rgb: 21, 21, 21;
+  --on-dark: #f2f2ef;
+  --on-dark-rgb: 242, 242, 239;
 
-  /* ── Type. Display: Instrument Serif (one weight, upright + italic — so
-     every display rule sets font-weight: 400, never a faux bold).
-     Body: Manrope. Both self-hosted by download-fonts.mjs. */
-  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  /* ── Type. Display: Special Gothic Expanded One — ONE weight, so every
+     display rule sets font-weight: 400 (the face is already heavy; a 700
+     would be a smeared faux bold). It is very wide: display sizes are a
+     good deal smaller than they were with the narrow serif, and long
+     German compounds may break (see DISPLAY TYPE at the end).
+     Body: Manrope — calm and easy to read on black (the owner found the
+     thin mono too hard on body copy). SUSE Mono stays as --font-mono for
+     small labels only (overlines, the hero screen), as a technical accent.
+     All self-hosted. */
+  --font-display: 'Special Gothic Expanded One', 'Arial Black', system-ui, sans-serif;
   --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'SUSE Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
-  /* ── Hairlines — ink rules carry the layout ── */
-  --line: rgba(var(--ink-rgb), 0.14);
-  --line-strong: rgba(var(--ink-rgb), 0.3);
-  --rule: 1.5px solid var(--text-main);
+  /* ── Hairlines ── */
+  --line: rgba(var(--ink-rgb), 0.12);
+  --line-strong: rgba(var(--ink-rgb), 0.28);
+  --rule: 1px solid rgba(var(--ink-rgb), 0.5);
 
-  --glass-bg: rgba(238, 232, 220, 0.88);
+  --glass-bg: rgba(10, 10, 10, 0.86);
   --glass-border: var(--line);
 
-  /* ── Accents. Saffron is the gold of the ratio; it fills shapes and
-     marks things on ink, but is too light (2:1) for text on paper — there
-     the deep gold --accent-cyan (name historical) carries small text and
-     --accent-display the large italic key words. Terracotta is the second
-     geometric colour, used in shapes only. */
-  --accent-cyan: #7e5306;      /* deep gold — small text on paper, 5.6:1 */
-  --accent-cyan-rgb: 126, 83, 6;
-  --accent-display: #a86e09;   /* large italic key words — 3.5:1 (large-text AA) */
-  --accent-gold-soft: #d99a1e; /* saffron — shapes, rules, text on ink only */
-  --saffron-rgb: 217, 154, 30;
-  --terracotta: #b6542c;       /* shapes only */
-  --accent-purple: #4a453c;    /* secondary / muted neutral */
-  --accent-silver: #16140f;    /* .text-silver headings read as ink */
-  --accent-platinum: #16140f;
+  /* ── Accent. Saffron is the only colour. On black it is bright enough
+     (9:1) for small text too. The old secondary colour (terracotta) is
+     folded into a quiet grey so geometric marks stay monochrome. */
+  --accent-cyan: #e0a42a;      /* saffron as text (name historical) — 9:1 */
+  --accent-cyan-rgb: 224, 164, 42;
+  --accent-display: #e0a42a;
+  --accent-gold-soft: #e0a42a; /* saffron — shapes, rules, dots */
+  --saffron-rgb: 224, 164, 42;
+  --terracotta: #3a3a38;       /* retired colour → graphite, shapes only */
+  --accent-purple: #b4b4ae;
+  --accent-silver: #f2f2ef;
+  --accent-platinum: #f2f2ef;
 
   --accent-soft: rgba(var(--accent-cyan-rgb), 0.1);
-  --accent-line: rgba(var(--accent-cyan-rgb), 0.4);
-  --accent-glow: 0 0 0 1.5px var(--text-main);
-  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px -16px rgba(0, 0, 0, 0.14);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 18px 40px -26px rgba(0, 0, 0, 0.22);
-  --shadow-float: 0 40px 80px -36px rgba(0, 0, 0, 0.28);
-  /* Phi is drawn in squares: corners stay nearly sharp. */
-  --radius-card: 4px;
+  --accent-line: rgba(var(--accent-cyan-rgb), 0.45);
+  --accent-glow: 0 0 0 1px var(--text-main);
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 24px 48px -28px rgba(0, 0, 0, 0.8);
+  --shadow-float: 0 40px 80px -36px rgba(0, 0, 0, 0.9);
+  --radius-card: 6px;
 
   /* ── Stacking order ──────────────────────────────────────────────
      Every element that escapes the document flow (position: fixed) takes
@@ -120,6 +126,7 @@
 
 body {
   font-family: var(--font-body);
+  font-weight: 400;
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
@@ -1029,10 +1036,10 @@ html, body {
    The steps column turns the form from a cold box into the visible
    first step of a short, known process.
 
-   It is also the page's finale: a full-bleed ink band with the paper
-   form card standing on it and a saffron quarter circle rising behind
-   the steps (the hero's spiral, once more), so the last screen feels
-   like an arrival rather than another light section. The band is
+   It is also the page's finale: a full-bleed band one step lighter than
+   the page, with the form card standing on it, so the last screen feels
+   like an arrival. (The saffron quarter circle of the Phi era was
+   removed for the quieter Noir look.) The band is
    a pseudo-element reaching to the viewport edges (html clips overflow-x,
    rule 2), which keeps the grid itself at its 1180px column. */
 .contact-section.contact-section-split {
@@ -1055,9 +1062,7 @@ html, body {
   width: 100vw;
   transform: translateX(-50%);
   z-index: -1;
-  background:
-    radial-gradient(circle at 0% 100%, rgba(var(--saffron-rgb), 0.14) 0 340px, transparent 341px),
-    var(--surface-dark);
+  background: var(--surface-dark);
 }
 
 .contact-section-split .contact-steps li {
@@ -1085,10 +1090,12 @@ html, body {
   color: var(--accent-gold-soft);
 }
 
+/* A thin white hairline, not the saffron offset shadow of the Phi era:
+   the owner wanted the finale as quiet as the rest of "Noir". */
 .contact-section-split .contact-card {
   color: var(--text-main);
-  border: 0;
-  box-shadow: 10px 10px 0 var(--accent-gold-soft);
+  border: 1px solid rgba(var(--on-dark-rgb), 0.35);
+  box-shadow: none;
 }
 
 .contact-aside {
@@ -1527,12 +1534,14 @@ html, body {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   DISPLAY TYPE — every large heading speaks in the display serif.
+   DISPLAY TYPE — every large heading speaks in the expanded grotesk.
 
-   Instrument Serif ships one weight, so each rule here also resets the
-   weight to 400: a heading left at 600 would render as a smeared faux
-   bold. Listed in one place (rather than in each component file) so a
-   heading that should change voice is found and changed here. The body
+   Special Gothic Expanded One ships one (heavy) weight, so each rule here
+   resets the weight to 400 — a 600/700 would render as a faux bold. The
+   face is roughly twice as wide as the serif it replaced: hyphens and
+   overflow-wrap keep long German compounds ("Hochzeitsfilme",
+   "Drohnenproduktion") inside a 375 px viewport. Listed in one place so
+   a heading that should change voice is found and changed here. The body
    prefix wins over the component files, which load after this sheet.
    ═══════════════════════════════════════════════════════════════ */
 body .about-headline,
@@ -1550,5 +1559,57 @@ body .legal-page-title,
 body .project-card-title {
   font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.005em;
+  line-height: 1.08;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MOTION — scroll-driven reveals ("Noir", Dec 2026).
+
+   Section headlines lift out of a clip as they enter the viewport, and
+   photos settle from a slight zoom while they scroll through it. Both run
+   on the browser's scroll timeline (animation-timeline: view()), so there
+   is no JavaScript, no IntersectionObserver and no work at all when the
+   page is still. Browsers without scroll timelines simply show the
+   finished state – it is an enhancement, never a gate on content.
+
+   They animate the individual `translate` / `scale` properties and
+   clip-path, not `transform` or `opacity`, so they compose with the
+   framer-motion entrances some of these elements already have instead
+   of fighting them.
+   ═══════════════════════════════════════════════════════════════ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .home-title,
+    .svc-heading,
+    .works-headline,
+    .home-outro-title,
+    .contact-title,
+    .service-section-heading,
+    .stmt-text {
+      animation: noir-lift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+
+    .svc-img,
+    .project-card-media-img,
+    .solutions-frame-screen img {
+      animation: noir-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+  }
+}
+
+@keyframes noir-lift {
+  from { translate: 0 0.6em; clip-path: inset(0 0 100% 0); }
+  to { translate: 0 0; clip-path: inset(0 0 -0.3em 0); }
+}
+
+@keyframes noir-settle {
+  from { scale: 1.14; }
+  to { scale: 1; }
 }

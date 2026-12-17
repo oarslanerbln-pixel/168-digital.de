@@ -20,7 +20,7 @@
 }
 
 .svc-heading {
-  font-size: clamp(3rem, 6.4vw, 5.6rem);
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
 }
 
 .svc-grid {
@@ -169,12 +169,16 @@
   padding: 28px 32px 32px;
 }
 
+/* The expanded display face is about twice as wide as the old serif:
+   smaller size, and hyphens so "Drohnenproduktion" never clips. */
 .svc-title {
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 2.6vw, 2.35rem);
+  font-size: clamp(1.12rem, 1.45vw, 1.4rem);
   font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
+  line-height: 1.18;
+  letter-spacing: 0;
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 .svc-title .svc-link {
