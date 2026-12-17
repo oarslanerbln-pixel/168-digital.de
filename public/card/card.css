@@ -29,8 +29,12 @@
 
 :root {
   color-scheme: dark;
-  --bg-dark: #0a0a0a;
-  --bg-raised: #131313;
+  /* A touch lighter than the site's black (owner: "slightly lighter"):
+     a soft graphite page, and the card one step lighter still so it
+     reads as an object lying on it. */
+  --bg-dark: #151517;
+  --bg-raised: #1e1e21;
+  --surface: #242428;
   --text-main: #f2f2ef;
   --text-muted: #b4b4ae;
   --text-faint: #8c8c86;
