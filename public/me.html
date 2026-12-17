@@ -6,10 +6,10 @@
   <title>Ömer Arslaner · 1618 Digital</title>
   <meta name="robots" content="noindex" />
   <meta name="description" content="Ömer Arslaner – 1618 Digital, Berlin. Kontakt speichern, anrufen, WhatsApp." />
-  <meta name="theme-color" content="#eee8dc" />
+  <meta name="theme-color" content="#151517" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="preload" href="/fonts/instrument-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/gothic-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/card/card.css" />
   <style>
     /*
@@ -18,42 +18,47 @@
       phone's contacts app imports in one tap), then the direct channels,
       then the service list and a way into the enquiry form. No cookies, no
       tracking, no external requests – this page needs no consent banner.
+      Same "Noir" look as the card and the site: the header block is the
+      card's front (plain graphite, hairline 1618, heavy name).
     */
     .wrap { max-width: 520px; margin: 0 auto; padding: max(12px, env(safe-area-inset-top)) 18px max(32px, env(safe-area-inset-bottom)); }
     .top { display: flex; justify-content: space-between; align-items: center; }
-    .mark { font: 600 0.72rem/1 var(--font-body); letter-spacing: 0.18em; color: var(--text-faint); text-decoration: none; }
+    .mark { display: flex; align-items: center; gap: 0.5rem; font: 500 0.72rem/1 var(--font-mono); letter-spacing: 0.14em; text-transform: lowercase; color: var(--text-faint); text-decoration: none; }
+    .mark::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
-    .hero { position: relative; margin-top: 18px; padding: 26px 22px 22px; background: var(--surface-dark); color: var(--on-dark); border-radius: var(--radius-card); overflow: hidden; }
-    .hero > svg { position: absolute; right: -1px; top: -1px; width: 46%; height: auto; }
-    .hero .grid { fill: none; stroke: rgba(var(--on-dark-rgb), 0.2); stroke-width: 0.6; }
-    .hero .spiral { fill: none; stroke: var(--on-dark); stroke-width: 1.1; stroke-linecap: round; }
-    .over { position: relative; font: 700 0.66rem/1 var(--font-body); letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent-gold-soft); }
-    h1 { position: relative; margin: 46px 0 6px; font-size: clamp(2.6rem, 12vw, 3.4rem); line-height: 0.95; letter-spacing: -0.01em; }
-    .role { position: relative; margin: 0; font-size: 0.95rem; color: rgba(var(--on-dark-rgb), 0.8); }
-    .hero .btn--save { position: relative; width: 100%; margin-top: 22px; min-height: 54px; font-size: 1rem;
-      background: var(--accent-gold-soft); color: var(--surface-dark); border-color: var(--accent-gold-soft); }
-    .hero .btn--save:hover { background: var(--on-dark); border-color: var(--on-dark); color: var(--surface-dark); }
+    .hero { position: relative; margin-top: 18px; padding: 24px 22px 22px; overflow: hidden; color: var(--text-main);
+      border: 1px solid var(--line-strong); border-radius: 14px;
+      background: var(--surface); }
+    .big { position: absolute; right: -10px; top: 8px; font-family: var(--font-display); font-size: 7.5rem; line-height: 1;
+      color: transparent; -webkit-text-stroke: 1px rgba(var(--ink-rgb), 0.1); pointer-events: none; }
+    .over { position: relative; display: flex; align-items: center; gap: 0.6em; font: 400 0.7rem/1 var(--font-mono); letter-spacing: 0.12em; text-transform: lowercase; color: var(--text-faint); }
+    .over::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    h1 { position: relative; margin: 64px 0 10px; font-size: clamp(1.9rem, 9vw, 2.6rem); line-height: 1.05; }
+    .role { position: relative; margin: 0; font-size: 0.95rem; color: var(--text-muted); }
+    .hero .btn--save { position: relative; width: 100%; margin-top: 24px; min-height: 54px; font-size: 1rem;
+      background: var(--accent); color: var(--bg-dark); border-color: var(--accent); }
+    .hero .btn--save:hover { background: var(--text-main); border-color: var(--text-main); color: var(--bg-dark); }
     .sub { position: relative; display: block; margin-top: 8px; text-align: center; font-size: 0.78rem; color: rgba(var(--on-dark-rgb), 0.65); }
 
     .links { list-style: none; margin: 22px 0 0; padding: 0; border-top: var(--rule); }
     .links a { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 12px;
       min-height: 62px; padding: 10px 4px; border-bottom: 1px solid var(--line); text-decoration: none; transition: background-color 0.2s, color 0.2s; }
-    .links a:hover { background: var(--text-main); color: var(--on-dark); }
+    .links a:hover { background: var(--text-main); color: var(--bg-dark); }
     .links .ico { display: grid; place-items: center; width: 40px; height: 40px; border: var(--rule); border-radius: var(--radius-card); }
-    .links a:hover .ico { border-color: var(--on-dark); }
+    .links a:hover .ico { border-color: var(--bg-dark); }
     .links .ico svg { width: 18px; height: 18px; }
     .links b { display: block; font-weight: 600; font-size: 0.98rem; }
     .links small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8rem; color: var(--text-faint); }
-    .links a:hover small { color: rgba(var(--on-dark-rgb), 0.7); }
+    .links a:hover small { color: rgba(10, 10, 10, 0.65); }
     .links .arr { font-size: 1.1rem; }
 
     h2 { margin: 38px 0 6px; font-size: 2rem; line-height: 1; }
     .svc { list-style: none; margin: 0; padding: 0; counter-reset: s; border-top: var(--rule); }
     .svc a { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: baseline; gap: 10px;
       padding: 14px 4px; border-bottom: 1px solid var(--line); text-decoration: none; transition: background-color 0.2s, color 0.2s; }
-    .svc a::before { counter-increment: s; content: counter(s, decimal-leading-zero); font: 600 0.74rem/1 var(--font-body); color: var(--accent-cyan); }
-    .svc a:hover { background: var(--text-main); color: var(--on-dark); }
-    .svc a:hover::before { color: var(--accent-gold-soft); }
+    .svc a::before { counter-increment: s; content: counter(s, decimal-leading-zero); font: 500 0.74rem/1 var(--font-mono); color: var(--accent); }
+    .svc a:hover { background: var(--text-main); color: var(--bg-dark); }
+    .svc a:hover::before { color: var(--bg-dark); }
     .svc span { font-size: 1rem; }
 
     .cta { display: flex; flex-direction: column; gap: 10px; margin-top: 30px; }
@@ -65,7 +70,7 @@
 <body>
   <div class="wrap">
     <header class="top">
-      <a class="mark" href="/" data-href="home">1618 DIGITAL</a>
+      <a class="mark" href="/" data-href="home" lang="en">1618 digital</a>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="de">DE</button>
         <button type="button" data-lang="en">EN</button>
@@ -75,13 +80,8 @@
 
     <main>
       <section class="hero">
-        <svg viewBox="0 0 144 89" aria-hidden="true">
-          <path class="grid" d="M0 0H144V89H0ZM89 0V89M89 55H144M110 55V89M89 68H110M102 55V68M102 63H110" />
-          <rect x="110" y="55" width="34" height="34" fill="#d99a1e" />
-          <path d="M110 68V89A21 21 0 0 1 89 68Z" fill="#b6542c" />
-          <path class="spiral" d="M0 89A89 89 0 0 1 89 0A55 55 0 0 1 144 55A34 34 0 0 1 110 89A21 21 0 0 1 89 68A13 13 0 0 1 102 55A8 8 0 0 1 110 63" />
-        </svg>
-        <div class="over" lang="en">1618 Digital · Berlin</div>
+        <span class="big" aria-hidden="true">1618</span>
+        <div class="over" lang="en">1618 digital / berlin</div>
         <h1 class="display">Ömer<br />Arslaner</h1>
         <p class="role" data-i18n="role">Gründer &amp; Digital Architect</p>
         <a class="btn btn--save" href="/card/omer-arslaner.vcf" download="Omer-Arslaner.vcf">

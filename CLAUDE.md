@@ -160,8 +160,8 @@ Etiketten/Overlines optional `--font-mono` (SUSE Mono). Kein Farbverlauf in Text
 Flächen flach, Kanten weiße Haarlinien (`--line`, `rgba(var(--ink-rgb), α)`
 – `--ink-rgb` ist die *Vordergrund*farbe), Hover = Invertieren auf Weiß.
 Farben kommen aus den Tokens in `:root`, nicht aus Hex-Werten im
-Komponenten-CSS. Die Visitenkarte (`/card`, `/me`) behält bewusst ihren
-eigenen Phi-Look. Animation: `transform`/`opacity` bzw. die Einzel-
+Komponenten-CSS. Die Visitenkarte (`/card`, `/me`, statisch in `public/`)
+trägt denselben Noir-Look; ihre Tokens stehen in `public/card/card.css`. Animation: `transform`/`opacity` bzw. die Einzel-
 Properties `translate`/`scale`; Scroll-Reveals über
 `animation-timeline: view()` (Block „MOTION" am Ende von `src/index.css`,
 reine Verbesserung ohne JS); immer mit `prefers-reduced-motion`-Ausweg,
