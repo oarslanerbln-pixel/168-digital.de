@@ -1092,10 +1092,12 @@ html, body {
   color: var(--accent-gold-soft);
 }
 
+/* A thin white hairline, not the saffron offset shadow of the Phi era:
+   the owner wanted the finale as quiet as the rest of "Noir". */
 .contact-section-split .contact-card {
   color: var(--text-main);
-  border: 0;
-  box-shadow: 10px 10px 0 var(--accent-gold-soft);
+  border: 1px solid rgba(var(--on-dark-rgb), 0.35);
+  box-shadow: none;
 }
 
 .contact-aside {
