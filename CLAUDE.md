@@ -156,7 +156,7 @@ ist zu Graphit stillgelegt. **Typo:** Überschriften in `--font-display`
 früher und `hyphens: auto`, Sammelregel „DISPLAY TYPE" am Ende von
 `src/index.css`), Unterzeilen/Fließtext `--font-body` (Manrope – die
 dünne Mono war dem Inhaber für Fließtext zu schwer lesbar), kleine
-Etiketten/Overlines optional `--font-mono` (SUSE Mono). Kein Farbverlauf in Text, keine Glows:
+Etiketten/Overlines optional `--font-mono` (SUSE Mono). Kein Farbverlauf in Text, keine Glows (einzige gewollte Ausnahme: das dezente LED-Licht um den Hero-Bildschirm, `HeroScreen.css`):
 Flächen flach, Kanten weiße Haarlinien (`--line`, `rgba(var(--ink-rgb), α)`
 – `--ink-rgb` ist die *Vordergrund*farbe), Hover = Invertieren auf Weiß.
 Farben kommen aus den Tokens in `:root`, nicht aus Hex-Werten im
