@@ -1,0 +1,145 @@
+/* ═══════════════════════════════════════════════════════════════
+   HERO SCREEN — see HeroScreen.tsx for why it is CSS only.
+
+   A 16 : 10 monitor: hairline bezel, black glass with a faint grid, a
+   word drum in the middle. Sizes inside the glass are in cqi (container
+   query units) so the longest word ("Drohnenfilme", "Sosyal medya") fits
+   the glass at 375 px as well as on a desktop.
+   ═══════════════════════════════════════════════════════════════ */
+
+.hero-screen {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.hero-screen-bezel {
+  padding: 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--bg-raised);
+  box-shadow: inset 0 1px 0 rgba(var(--ink-rgb), 0.08);
+}
+
+.hero-screen-glass {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 6px;
+  container-type: inline-size;
+  background:
+    linear-gradient(rgba(var(--ink-rgb), 0.035) 1px, transparent 1px) 0 0 / 100% 8.333cqi,
+    linear-gradient(90deg, rgba(var(--ink-rgb), 0.035) 1px, transparent 1px) 0 0 / 8.333cqi 100%,
+    var(--bg-dark);
+}
+
+/* Small mono labels in the corners — the "Noir" subline voice. */
+.hero-screen-tag,
+.hero-screen-foot {
+  position: absolute;
+  left: 5cqi;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: clamp(0.62rem, 2.4cqi, 0.8rem);
+  letter-spacing: 0.12em;
+  color: var(--text-faint);
+}
+
+.hero-screen-tag {
+  top: 4.5cqi;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.hero-screen-foot { bottom: 4.5cqi; }
+
+.hero-screen-live {
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: var(--accent-gold-soft);
+  animation: screen-blink 2.4s steps(1) infinite;
+}
+
+/* The window shows three lines: the word in the middle and a faded
+   neighbour above and below — the mask makes the list read as a drum. */
+.hero-screen-window {
+  --h: 1.3em;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 7cqi, 2.6rem);
+  line-height: var(--h);
+  color: var(--text-main);
+  -webkit-mask-image: linear-gradient(transparent 22%, rgba(0, 0, 0, 0.3) 36%, #000 45%, #000 55%, rgba(0, 0, 0, 0.3) 64%, transparent 78%);
+  mask-image: linear-gradient(transparent 22%, rgba(0, 0, 0, 0.3) 36%, #000 45%, #000 55%, rgba(0, 0, 0, 0.3) 64%, transparent 78%);
+}
+
+/* Hairlines framing the middle line, with a saffron tick on the left. */
+.hero-screen-glass::before,
+.hero-screen-glass::after {
+  content: '';
+  position: absolute;
+  left: 5cqi;
+  right: 5cqi;
+  height: 1px;
+  background: rgba(var(--ink-rgb), 0.14);
+  z-index: 1;
+}
+
+.hero-screen-glass::before { top: calc(50% - 0.65 * clamp(1rem, 7cqi, 2.6rem) - 1.5cqi); }
+.hero-screen-glass::after { top: calc(50% + 0.65 * clamp(1rem, 7cqi, 2.6rem) + 1.5cqi); }
+
+.hero-screen-drum {
+  list-style: none;
+  margin: 0;
+  padding: 0 5cqi;
+  width: 100%;
+  height: var(--h);
+  animation: screen-roll 16.8s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+}
+
+.hero-screen-drum li {
+  height: var(--h);
+  white-space: nowrap;
+}
+
+/* Desk stand: a short neck and a flat foot, hairline only. */
+.hero-screen-stand {
+  width: 22%;
+  height: 34px;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-bottom: 2px solid var(--line-strong);
+  border-radius: 0 0 4px 4px;
+  clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+  background: var(--bg-sunken);
+}
+
+/* Seven words, ~2.4 s each: hold, then roll up one line. The eighth
+   entry is the first word again, so 100% equals 0% and the loop is
+   seamless. Generated for --n: 7; keep in step with hero_screen_words. */
+@keyframes screen-roll {
+  0.000%, 11.143% { transform: translateY(calc(0 * var(--h))); }
+  14.286%, 25.429% { transform: translateY(calc(-1 * var(--h))); }
+  28.571%, 39.714% { transform: translateY(calc(-2 * var(--h))); }
+  42.857%, 54.000% { transform: translateY(calc(-3 * var(--h))); }
+  57.143%, 68.286% { transform: translateY(calc(-4 * var(--h))); }
+  71.429%, 82.571% { transform: translateY(calc(-5 * var(--h))); }
+  85.714%, 96.857% { transform: translateY(calc(-6 * var(--h))); }
+  100% { transform: translateY(calc(-7 * var(--h))); }
+}
+
+@keyframes screen-blink {
+  50% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-screen-drum,
+  .hero-screen-live { animation: none; }
+}

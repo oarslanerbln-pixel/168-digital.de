@@ -7,31 +7,31 @@ import { useInlineWhatsApp } from '../utils/inlineWhatsApp';
 import { LEAD_WHATSAPP_NUMBER } from '../utils/leads';
 import { INTRO_DONE_EVENT } from '../utils/introEvent';
 import { entranceGate } from '../utils/entranceGate';
+import HeroScreen from './HeroScreen';
 import '../styles/cta.css';
 import './Hero.css';
 
 /* ════════════════════════════════════════════════════════════════
-   HERO — outcome first, the ratio visible, one obvious next step.
+   HERO — outcome first, a screen that shows what we make, one next step.
 
    A restaurant owner or a Mittelstand manager arriving from Instagram
    must know within five seconds what they get and what to do next:
 
    - the headline names the result (customers won, hours saved), set in
-     the display serif with exactly those two words in deep-gold italic;
+     the heavy expanded display face, white, the two key words in saffron
+     — the only colour on the page;
+   - the subline is calm Manrope; the overline is SUSE Mono, a small
+     technical accent (the "Noir" pairing, Dec 2026);
    - one solid CTA goes straight to the inquiry form, WhatsApp sits next
      to it, and three short trust lines answer the usual "but…";
-   - on the right, the studio's name drawn as a picture: a golden
-     rectangle divided into its squares (377 : 233 : 144 : 89 : 55 : 34),
-     the spiral drawing itself across them and a point travelling along
-     it. "Phi" visual language, Nov 2026 — it replaced a product photo:
-     the services band right below shows what we build, while this says
-     who we are, and it paints instantly (inline SVG, no image request).
+   - on the right, a 3D screen (HeroScreen) whose display turns through
+     the things we build, like a drum: websites, SaaS, QR menus, films.
+     It replaces the golden-rectangle drawing of the "Phi" era.
 
    MOTION. The headline rises word by word out of a mask; copy, buttons
-   and the composition follow in one short cascade — the squares settle
-   in from largest to smallest, then the spiral is drawn. It is all CSS
-   keyed on `.hero-play`, and that class is only set when the reveal can
-   actually be seen:
+   and the screen follow in one short cascade. It is all CSS keyed on
+   `.hero-play`, and that class is only set when the reveal can actually
+   be seen:
    - never in the prerendered HTML, so crawlers, no-JS visitors and the
      first paint get the finished hero;
    - not on the first mount over that prerendered hero either — React
@@ -39,8 +39,6 @@ import './Hero.css';
      visible text vanish and come back;
    - yes when the intro overlay lifts (the "1618:intro-done" event from
      App) and when a visitor navigates to the homepage in the app.
-   The travelling point and the slowly turning dotted orbit run in every
-   case (they never hide content) and stop for reduced motion.
    ════════════════════════════════════════════════════════════════ */
 
 /** See MOTION above: play unless this mount replaces the prerendered hero. */
@@ -178,51 +176,10 @@ export default function Hero() {
           </ul>
         </div>
 
-        <figure className="hero-visual">
-          <PhiComposition />
-          <figcaption className="hero-phi-caption hero-rise" style={{ '--d': '1.9s' } as CSSProperties}>
-            {t('hero_phi_caption')}
-          </figcaption>
-        </figure>
+        <div className="hero-visual hero-rise" style={{ '--d': '0.3s' } as CSSProperties}>
+          <HeroScreen />
+        </div>
       </div>
     </section>
-  );
-}
-
-/* The golden rectangle, 610 × 377, cut into its squares; each square
-   carries a quarter of the spiral. Coordinates are the Fibonacci sizes
-   themselves, so the drawing IS the ratio rather than an illustration
-   of it. Decorative (the caption says what it is), hence aria-hidden. */
-const SPIRAL =
-  'M0,377 A377,377 0 0 1 377,0 A233,233 0 0 1 610,233 A144,144 0 0 1 466,377 ' +
-  'A89,89 0 0 1 377,288 A55,55 0 0 1 432,233 A34,34 0 0 1 466,267';
-
-const SQUARES = [
-  { x: 0, y: 0, s: 377, tone: 'ink' },
-  { x: 377, y: 0, s: 233, tone: 'saffron' },
-  { x: 466, y: 233, s: 144, tone: 'paper' },
-  { x: 377, y: 288, s: 89, tone: 'terracotta' },
-  { x: 377, y: 233, s: 55, tone: 'ink' },
-  { x: 432, y: 233, s: 34, tone: 'saffron' },
-] as const;
-
-function PhiComposition() {
-  return (
-    <svg className="phi" viewBox="-40 -60 690 497" aria-hidden="true" focusable="false">
-      <circle className="phi-orbit" cx="305" cy="188" r="250" />
-      {SQUARES.map((q, i) => (
-        <rect
-          key={q.s}
-          className={`phi-sq phi-sq-${q.tone}`}
-          x={q.x}
-          y={q.y}
-          width={q.s}
-          height={q.s}
-          style={{ '--d': `${0.35 + i * 0.22}s` } as CSSProperties}
-        />
-      ))}
-      <path className="phi-spiral" d={SPIRAL} pathLength={1} />
-      <circle className="phi-point" r="9" />
-    </svg>
   );
 }

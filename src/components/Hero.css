@@ -1,17 +1,17 @@
 /* ═══════════════════════════════════════════════════════════════
-   HERO — "Phi": an editorial headline beside the golden rectangle.
+   HERO — "Noir": a heavy white headline beside a screen.
 
-   Layout: a two-column grid (statement | composition) that collapses to
-   a single column below 900px. Nothing here has a fixed minimum width,
+   Layout: a two-column grid (statement | screen) that collapses to a
+   single column below 900px. Nothing here has a fixed minimum width,
    so the section can never widen the viewport (CLAUDE.md rule 2).
    ═══════════════════════════════════════════════════════════════ */
 
 .hero-section {
   position: relative;
   z-index: 1;
-  max-width: 1280px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 148px 40px 96px;
+  padding: 160px 40px 112px;
 }
 
 .hero-inner {
@@ -19,62 +19,61 @@
   /* minmax(0, …) on both tracks: without the 0 floor, a long unbroken
      word in a translation would set a min-content width and push the
      grid — and with it the whole page — wider than the screen. */
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 64px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 72px;
   align-items: center;
 }
 
-.hero-main {
-  min-width: 0;
-}
+.hero-main { min-width: 0; }
 
-/* ─── Eyebrow: a plain overline, no pill ─── */
+/* ─── Eyebrow: thin mono overline with a saffron dot ─── */
 .hero-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 28px;
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
+  gap: 12px;
+  margin-bottom: 32px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
   color: var(--text-faint);
 }
 
-/* A small saffron square — the smallest of the composition's squares. */
 .hero-eyebrow-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
   background: var(--accent-gold-soft);
 }
 
-/* ─── Headline: the display serif, large and tight ─── */
+/* ─── Headline: the expanded display face, white and heavy ─── */
 .hero-headline {
   font-family: var(--font-display);
-  font-size: clamp(3rem, 7vw, 6.6rem);
+  font-size: clamp(1.75rem, 3.5vw, 3.35rem);
   font-weight: 400;
-  line-height: 0.96;
-  letter-spacing: -0.02em;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
   color: var(--text-main);
   margin: 0 0 32px;
   text-wrap: balance;
   overflow-wrap: break-word;
+  hyphens: auto;
 }
 
-/* The two key words switch to italic in deep gold. Solid colour, no
-   gradient: the contrast of upright and italic does the work. */
+/* The two key words in saffron — the page's one colour. */
 .hero-key {
-  font-style: italic;
-  color: var(--accent-display);
+  color: var(--accent-gold-soft);
   white-space: nowrap;
 }
 
 /* ─── Subtitle ─── */
 .hero-subtitle {
-  font-size: clamp(1.02rem, 1.4vw, 1.15rem);
-  line-height: 1.65;
+  font-size: clamp(1rem, 1.25vw, 1.1rem);
+  font-weight: 400;
+  line-height: 1.75;
   color: var(--text-muted);
-  max-width: 46ch;
+  max-width: 50ch;
   margin: 0 0 40px;
 }
 
@@ -86,75 +85,9 @@
   flex-wrap: wrap;
 }
 
-/* ─── Right column: the golden rectangle ─── */
 .hero-visual {
   position: relative;
   min-width: 0;
-  margin: 0;
-}
-
-.phi {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.phi-sq-ink { fill: var(--text-main); }
-.phi-sq-saffron { fill: var(--accent-gold-soft); }
-.phi-sq-terracotta { fill: var(--terracotta); }
-.phi-sq-paper {
-  fill: var(--bg-sunken);
-  stroke: var(--text-main);
-  stroke-width: 1.5;
-}
-
-/* pathLength="1" on the path, so the draw-in needs no measured length. */
-.phi-spiral {
-  fill: none;
-  stroke: var(--bg-dark);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
-
-/* A dotted orbit turning once a minute around the whole figure. */
-.phi-orbit {
-  fill: none;
-  stroke: rgba(var(--ink-rgb), 0.16);
-  stroke-dasharray: 2 8;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: phi-turn 60s linear infinite;
-}
-
-/* A point travels the spiral and back, slowing into each end. Placed by
-   offset-path, so the motion is a transform on the compositor. */
-.phi-point {
-  fill: var(--bg-dark);
-  stroke: var(--text-main);
-  stroke-width: 2;
-  offset-path: path('M0,377 A377,377 0 0 1 377,0 A233,233 0 0 1 610,233 A144,144 0 0 1 466,377 A89,89 0 0 1 377,288 A55,55 0 0 1 432,233 A34,34 0 0 1 466,267');
-  offset-rotate: 0deg;
-  animation: phi-travel 9s cubic-bezier(0.65, 0, 0.35, 1) 2.4s infinite alternate;
-}
-
-.hero-phi-caption {
-  margin-top: 18px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--text-faint);
-}
-
-@keyframes phi-turn {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes phi-travel {
-  from { offset-distance: 0%; }
-  to { offset-distance: 100%; }
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -186,18 +119,6 @@
   animation: hero-rise 0.9s var(--ease-premium) var(--d, 0s) both;
 }
 
-/* Squares settle in from the largest to the smallest… */
-.hero-play .phi-sq {
-  animation: phi-sq-in 0.9s var(--ease-premium) var(--d, 0s) both;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-/* …then the spiral is drawn across them. */
-.hero-play .phi-spiral {
-  animation: phi-draw 2.6s cubic-bezier(0.65, 0, 0.35, 1) 1.5s both;
-}
-
 @keyframes hero-word-up {
   from { transform: translateY(108%); }
 }
@@ -206,21 +127,9 @@
   from { opacity: 0; transform: translateY(16px); }
 }
 
-@keyframes phi-sq-in {
-  from { opacity: 0; transform: scale(0.92); }
-}
-
-@keyframes phi-draw {
-  from { stroke-dashoffset: 1; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .hero-play .hero-word,
-  .hero-play .hero-rise,
-  .hero-play .phi-sq,
-  .hero-play .phi-spiral,
-  .phi-orbit,
-  .phi-point {
+  .hero-play .hero-rise {
     animation: none;
   }
 }
@@ -250,7 +159,7 @@
   }
 
   .hero-headline {
-    font-size: clamp(2.6rem, 12.5vw, 3.6rem);
+    font-size: clamp(1.55rem, 7.4vw, 2.2rem);
   }
 
   /* Full-width stacked buttons read better than two half-width ones

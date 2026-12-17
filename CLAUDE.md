@@ -145,28 +145,29 @@ Bug, kein Platzhalter. Türkisch braucht `latin-ext` – deshalb hat die
 Font-Pipeline beide Subsets.
 
 ### 7. Design-System statt Einzelfallentscheidung
-Seit 22. Nov 2026 **„Phi"** (Konzept A von drei Richtungen; Galerie-Weiß
-und danach die Aurora-Glows wirkten zu standardmäßig): warmes Papier
-(`--bg-dark`, Name historisch), Tinte (`--text-main`), dazu **Safran**
-(`--accent-gold-soft`) und **Terrakotta** (`--terracotta`) – beide nur als
-Flächen in der Geometrie (Quadrate, Viertelkreise in den Fibonacci-Maßen
-377 : 233 : 144 : 89 : 55 : 34), Safran auf Tinte auch als Text. Auf Papier
-tragen kleinen Text nur `--accent-cyan` (tiefes Gold, Name historisch, 5,6:1)
-und große Kursiv-Schlüsselwörter `--accent-display` (3,5:1, nur Großtext).
-**Typo:** Überschriften in `--font-display` (Instrument Serif – hat nur
-*eine* Stärke, also immer `font-weight: 400`, nie Faux-Bold; Sammelregel
-„DISPLAY TYPE" am Ende von `src/index.css`), Fließtext `--font-body`
-(Manrope). Kein Farbverlauf in Text, keine Glows/Blur-Flächen, keine
-Schatten-Wolken: Flächen sind flach, Kanten sind Tinten-Linien
-(`--rule`), Ecken fast scharf (`--radius-card: 4px`), Hover = Invertieren
-auf Tinte oder harter Versatz-Schatten. Dunkle Flächen (Marquee, Reel,
-CTA-Band, Kontakt-Finale) sind Tinte `--surface-dark`/`--on-dark`.
-Jede Leistung hat ein geometrisches Zeichen (`ServiceGlyph.tsx`).
+Seit 17. Dez 2026 **„Noir"** (Wunsch des Inhabers: „viel schlichter, aber
+elegant"; löst „Phi" ab): tiefes Schwarz (`--bg-dark`, Name historisch),
+weiße Schrift (`--text-main`), **eine** Akzentfarbe **Safran**
+(`--accent-gold-soft`, auf Schwarz auch als kleiner Text, 9:1) – sparsam:
+ein Punkt, eine Linie, ein Hover, zwei Schlüsselwörter. `--terracotta`
+ist zu Graphit stillgelegt. **Typo:** Überschriften in `--font-display`
+(Special Gothic Expanded One – *eine* Stärke, also immer
+`font-weight: 400`, nie Faux-Bold; sehr breit, deshalb kleinere Größen als
+früher und `hyphens: auto`, Sammelregel „DISPLAY TYPE" am Ende von
+`src/index.css`), Unterzeilen/Fließtext `--font-body` (Manrope – die
+dünne Mono war dem Inhaber für Fließtext zu schwer lesbar), kleine
+Etiketten/Overlines optional `--font-mono` (SUSE Mono). Kein Farbverlauf in Text, keine Glows:
+Flächen flach, Kanten weiße Haarlinien (`--line`, `rgba(var(--ink-rgb), α)`
+– `--ink-rgb` ist die *Vordergrund*farbe), Hover = Invertieren auf Weiß.
 Farben kommen aus den Tokens in `:root`, nicht aus Hex-Werten im
-Komponenten-CSS; Linien/Tönungen über `rgba(var(--ink-rgb), α)`.
-Animation: `transform`/`opacity` (Ausnahme: das einmalige Zeichnen der
-Hero-Spirale per `stroke-dashoffset`), immer mit
-`prefers-reduced-motion`-Ausweg, keine Endlosschleifen in JS.
+Komponenten-CSS. Die Visitenkarte (`/card`, `/me`) behält bewusst ihren
+eigenen Phi-Look. Animation: `transform`/`opacity` bzw. die Einzel-
+Properties `translate`/`scale`; Scroll-Reveals über
+`animation-timeline: view()` (Block „MOTION" am Ende von `src/index.css`,
+reine Verbesserung ohne JS); immer mit `prefers-reduced-motion`-Ausweg,
+keine Endlosschleifen in JS (die Wort-Trommel im Hero-Bildschirm
+`HeroScreen.tsx` ist reines CSS). Ein 3D-/WebGL-Hero (three.js, Meshy)
+wurde verworfen: Ladezeit auf dem Handy geht vor.
 
 ## Arbeitsweise
 
