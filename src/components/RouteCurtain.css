@@ -1,36 +1,34 @@
 /* The curtain starts fully closed (the new page is already rendered
-   behind it) and lifts away upwards; the wordmark fades out a beat
-   earlier so it never rides up with the edge. fill-mode both keeps it
-   out of view once done, until the next navigation remounts it. */
+   behind it) and lifts away upwards, a saffron rule on its lower edge;
+   the wordmark leaves a beat earlier so it never rides up with it. In
+   the page's own black: white here flashed on every click once the site
+   had turned dark. fill-mode both keeps it out of view once done, until
+   the next navigation remounts it. */
 .route-curtain {
   position: fixed;
   inset: 0;
   z-index: var(--z-curtain);
   display: grid;
   place-items: center;
-  background: var(--text-main);
+  background: var(--surface-dark);
+  border-bottom: 2px solid var(--accent-gold-soft);
   pointer-events: none;
-  transform-origin: top;
-  animation: route-curtain-lift 0.75s var(--ease-premium) 0.12s both;
+  animation: route-curtain-lift 0.8s cubic-bezier(0.76, 0, 0.24, 1) 0.1s both;
 }
 
 .route-curtain-mark {
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 0.32em;
-  color: var(--bg-dark);
-  animation: route-curtain-mark 0.4s ease-out both;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  color: var(--text-main);
+  animation: route-curtain-mark 0.35s ease-in 0.12s both;
 }
 
 @keyframes route-curtain-lift {
-  from { transform: scaleY(1); }
-  to { transform: scaleY(0); }
+  to { transform: translateY(-101%); }
 }
 
 @keyframes route-curtain-mark {
-  from { opacity: 1; }
-  to { opacity: 0; }
+  to { opacity: 0; transform: translateY(-24px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

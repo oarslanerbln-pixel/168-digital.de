@@ -91,50 +91,6 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   ENTRANCE — only under .hero-play (see Hero.tsx for when that is set).
-   Without the class every element is simply in its final place, which
-   is what the prerendered HTML and reduced-motion visitors get.
-   ═══════════════════════════════════════════════════════════════ */
-
-/* Each word sits in a mask and rises out of it. The padding/negative
-   margin pair gives descenders (g, y, ş) room inside the mask without
-   changing the line height. */
-.hero-word-mask {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  padding-bottom: 0.14em;
-  margin-bottom: -0.14em;
-}
-
-.hero-word {
-  display: inline-block;
-}
-
-.hero-play .hero-word {
-  animation: hero-word-up 1s var(--ease-premium) var(--d, 0s) both;
-}
-
-.hero-play .hero-rise {
-  animation: hero-rise 0.9s var(--ease-premium) var(--d, 0s) both;
-}
-
-@keyframes hero-word-up {
-  from { transform: translateY(108%); }
-}
-
-@keyframes hero-rise {
-  from { opacity: 0; transform: translateY(16px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-play .hero-word,
-  .hero-play .hero-rise {
-    animation: none;
-  }
-}
-
-/* ═══════════════════════════════════════════════════════════════
    RESPONSIVE
    ═══════════════════════════════════════════════════════════════ */
 

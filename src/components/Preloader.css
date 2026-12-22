@@ -1,7 +1,7 @@
-/* ─── Intro — the golden section, drawn and then opened ───
+/* ─── Intro — the golden rectangle, counted in and folded open ───
    See the block comment in Preloader.tsx for the idea. The overlay itself
-   is transparent: the two panels are the opaque ground, so when they part
-   the page underneath is revealed along the 61.8 % line. */
+   is transparent: five tiles are the opaque ground, cut where the golden
+   rectangle subdivides the screen, so the page appears between them. */
 .preloader-overlay-p {
   position: fixed;
   inset: 0;
@@ -10,205 +10,146 @@
   cursor: pointer;
 }
 
-/* ─── The two halves ─── */
-.pl-panel {
+/* ─── Tiles ───
+   Fractions of the screen: 61.8, then 61.8 % of the remainder, twice.
+   Each is 1px larger than its share so no seam shows before they part. */
+.pl-tile {
   position: absolute;
-  left: 0;
-  width: 100%;
   background: var(--bg-dark);
-  z-index: 1;
+  transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1) calc(var(--i) * 55ms);
   will-change: transform;
 }
 
-/* +1px so the two halves overlap instead of leaving a sub-pixel slit. */
-.pl-panel-top {
-  top: 0;
-  height: calc(61.8% + 1px);
+/* Black tiles over a black page: a saffron edge makes the cut visible
+   while they travel. */
+.is-open .pl-tile {
+  box-shadow: inset 0 0 0 1px rgba(var(--saffron-rgb), 0.7);
 }
 
-.pl-panel-bottom {
-  bottom: 0;
-  height: 38.2%;
-}
+.pl-tile-west  { left: 0; top: 0; width: calc(61.8% + 1px); height: 100%; }
+.pl-tile-north { left: 61.8%; top: 0; width: 38.2%; height: calc(61.8% + 1px); }
+.pl-tile-east  { left: 76.39%; top: 61.8%; width: 23.61%; height: 38.2%; }
+.pl-tile-south { left: 61.8%; top: 76.39%; width: calc(14.59% + 1px); height: 23.61%; }
+.pl-tile-eye   { left: 61.8%; top: 61.8%; width: calc(14.59% + 1px); height: calc(14.59% + 1px); }
 
-/* The cut edge carries a gold hairline while the halves part. */
-.pl-panel::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: var(--accent-gold-soft);
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
+.is-open .pl-tile-west  { transform: translateX(-101%); }
+.is-open .pl-tile-north { transform: translateY(-101%); }
+.is-open .pl-tile-east  { transform: translateX(101%); }
+.is-open .pl-tile-south { transform: translateY(101%); }
+.is-open .pl-tile-eye   { transform: scale(0); }
 
-.pl-panel-top::after { bottom: 0; }
-.pl-panel-bottom::after { top: 0; }
-.is-open .pl-panel::after { opacity: 1; }
-
-/* ─── Phi grid ─── */
-.pl-grid {
+/* ─── The cuts, drawn one after another towards the eye ─── */
+.pl-lines {
   position: absolute;
   inset: 0;
-  z-index: 2;
-  pointer-events: none;
+  transition: opacity 0.2s ease;
 }
 
-.pl-line {
+.is-open .pl-lines { opacity: 0; }
+
+.pl-cut {
   position: absolute;
-  display: block;
-  animation-duration: 0.95s;
-  animation-timing-function: var(--ease-premium);
-  animation-delay: var(--d, 0s);
-  animation-fill-mode: both;
+  background: rgba(var(--ink-rgb), 0.2);
+  animation: 0.7s var(--ease-premium) both;
 }
 
-.pl-line-h {
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: rgba(var(--ink-rgb), 0.12);
-  transform-origin: left center;
-  animation-name: pl-draw-x;
-}
+.pl-cut-1 { left: 61.8%; top: 0; width: 1px; height: 100%; transform-origin: top; animation-name: pl-draw-y; animation-delay: 0.1s; }
+.pl-cut-2 { left: 61.8%; top: 61.8%; width: 38.2%; height: 1px; transform-origin: left; animation-name: pl-draw-x; animation-delay: 0.4s; }
+.pl-cut-3 { left: 76.39%; top: 61.8%; width: 1px; height: 38.2%; transform-origin: bottom; animation-name: pl-draw-y; animation-delay: 0.65s; }
+.pl-cut-4 { left: 61.8%; top: 76.39%; width: 14.59%; height: 1px; transform-origin: right; animation-name: pl-draw-x; animation-delay: 0.85s; background: var(--accent-gold-soft); }
 
-.pl-line-h1 { top: 38.2%; }
-.pl-line-h2 { top: 61.8%; }
+@keyframes pl-draw-x { from { transform: scaleX(0); } }
+@keyframes pl-draw-y { from { transform: scaleY(0); } }
 
-/* Vertical lines open a gap where the wordmark sits, so no hairline ever
-   runs through a letter. */
-.pl-line-v {
-  top: 0;
-  width: 1px;
-  height: 100%;
-  background: linear-gradient(
-    to bottom,
-    rgba(var(--ink-rgb), 0.12) 0%,
-    rgba(var(--ink-rgb), 0.12) 40%,
-    transparent 44%,
-    transparent 56%,
-    rgba(var(--ink-rgb), 0.12) 60%,
-    rgba(var(--ink-rgb), 0.12) 100%
-  );
-  transform-origin: center top;
-  animation-name: pl-draw-y;
-}
-
-.pl-line-v1 { left: 38.2%; }
-.pl-line-v2 { left: 61.8%; }
-
-/* The lower line ignites in gold from the grid point outward — the line
-   the screen will open along. */
-.pl-seam {
-  position: absolute;
-  top: 61.8%;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: var(--accent-gold-soft);
-  transform-origin: 61.8% center;
-  animation: pl-draw-x 0.8s var(--ease-premium) 1.1s both;
-}
-
-.pl-point {
-  position: absolute;
-  top: 61.8%;
-  left: 61.8%;
-  width: 7px;
-  height: 7px;
-  margin: -3px 0 0 -3px;
-  border-radius: 50%;
-  background: var(--accent-cyan);
-  box-shadow: 0 0 0 5px rgba(var(--accent-cyan-rgb), 0.12);
-  animation: pl-pop 0.6s var(--ease-premium) 0.95s both;
-}
-
-@keyframes pl-draw-x {
-  from { transform: scaleX(0); }
-  to   { transform: scaleX(1); }
-}
-
-@keyframes pl-draw-y {
-  from { transform: scaleY(0); }
-  to   { transform: scaleY(1); }
-}
-
-@keyframes pl-pop {
-  0%   { transform: scale(0); opacity: 0; }
-  60%  { transform: scale(1.35); opacity: 1; }
-  100% { transform: scale(1); opacity: 1; }
-}
-
-/* ─── Wordmark ─── */
+/* ─── Counter ─── */
 .pl-stage {
   position: absolute;
   inset: 0;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 0 16px;
+  display: grid;
+  place-items: center;
+  padding: 0 20px;
   pointer-events: none;
 }
 
-.pl-wordmark {
-  display: flex;
-  align-items: baseline;
-  gap: 0.22em;
-  font-size: clamp(2.75rem, 13vw, 7.25rem);
-  line-height: 1;
-  white-space: nowrap;
-  color: var(--text-main);
+/* Its own ground, so the first cut never runs through a digit. */
+.pl-lockup {
+  padding: 28px clamp(12px, 3vw, 36px);
+  background: var(--bg-dark);
+  transition: opacity 0.22s ease, background 0s;
+}
+
+.is-open .pl-lockup {
+  opacity: 0;
+  background: transparent;
 }
 
 .pl-digits {
-  display: inline-flex;
-  font-family: var(--font-body);
-  font-weight: 500;
-  letter-spacing: -0.045em;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Each glyph rises out of its own mask. The padding/negative margin pair
-   gives descenders and the italic overhang room without moving layout. */
-.pl-mask {
-  display: inline-block;
-  overflow: hidden;
-  padding: 0.08em 0.03em 0.16em;
-  margin: -0.08em -0.03em -0.16em;
-}
-
-.pl-mask-word {
-  padding-right: 0.12em;
-  margin-right: -0.12em;
-}
-
-.pl-digit,
-.pl-word {
-  display: inline-block;
-  will-change: transform;
-}
-
-.pl-word {
+  display: flex;
+  justify-content: center;
+  gap: 0.03em;
   font-family: var(--font-display);
-  font-style: italic;
+  font-size: clamp(4rem, 19vw, 11rem);
   font-weight: 400;
-  letter-spacing: -0.02em;
-  color: var(--accent-cyan);
+  line-height: 1;
+  color: var(--text-main);
 }
 
-.pl-tagline {
-  margin-top: 26px;
-  margin-right: -0.42em; /* optically re-centre the tracked caps */
-  font-family: var(--font-body);
-  font-size: clamp(0.6rem, 1.7vw, 0.72rem);
-  font-weight: 500;
-  letter-spacing: 0.42em;
-  text-transform: uppercase;
-  color: var(--text-faint);
+.pl-drum {
+  position: relative;
+  display: block;
+  height: 1em;
+  overflow: hidden;
+}
+
+.pl-drum-size { visibility: hidden; }
+
+.pl-strip {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  animation: pl-roll calc(0.95s + var(--i) * 0.13s) cubic-bezier(0.22, 0.9, 0.24, 1) 0.08s both;
+}
+
+.pl-strip > span {
+  display: block;
+  height: 1em;
   text-align: center;
+}
+
+/* Starts one step above the first digit, so every drum rolls in from
+   empty. Percentages are of the strip: n+1 digits tall. */
+@keyframes pl-roll {
+  from { transform: translate(-50%, 1em); }
+  to   { transform: translate(-50%, calc(var(--n) * -1em)); }
+}
+
+.pl-strip { transform: translate(-50%, calc(var(--n) * -1em)); }
+
+.pl-rule {
+  display: block;
+  height: 2px;
+  margin-top: clamp(14px, 2vw, 22px);
+  background: var(--accent-gold-soft);
+  transform-origin: left;
+  animation: pl-draw-x 1.1s var(--ease-premium) 0.45s both;
+}
+
+.pl-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: clamp(0.62rem, 1.5vw, 0.78rem);
+  color: var(--text-muted);
+  white-space: nowrap;
+  animation: pl-meta 0.6s var(--ease-premium) 0.8s both;
+}
+
+.pl-meta > :first-child { color: var(--text-main); }
+
+@keyframes pl-meta {
+  from { opacity: 0; transform: translateY(8px); }
 }
 
 /* ─── Skip ─── */
@@ -246,12 +187,13 @@
   }
 }
 
-/* App.tsx never mounts the intro for reduced motion; this is the guard
-   should that gating ever change. */
+/* The intro never mounts for reduced motion (utils/introEvent.ts); this
+   is the guard should that ever change. */
 @media (prefers-reduced-motion: reduce) {
-  .pl-line,
-  .pl-seam,
-  .pl-point {
+  .pl-cut,
+  .pl-strip,
+  .pl-rule,
+  .pl-meta {
     animation: none;
   }
 }

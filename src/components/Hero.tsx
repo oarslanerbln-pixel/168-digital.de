@@ -1,14 +1,15 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { playClick, playTick } from '../utils/audio';
 import { ArrowRight, Check } from 'lucide-react';
 import { useMagnetic } from '../hooks/useMagnetic';
 import { useInlineWhatsApp } from '../utils/inlineWhatsApp';
 import { LEAD_WHATSAPP_NUMBER } from '../utils/leads';
-import { INTRO_DONE_EVENT } from '../utils/introEvent';
-import { entranceGate } from '../utils/entranceGate';
+import { createEntrance } from '../utils/entranceGate';
+import MaskedHeadline from './MaskedHeadline';
 import HeroScreen from './HeroScreen';
 import '../styles/cta.css';
+import '../styles/entrance.css';
 import './Hero.css';
 
 /* ════════════════════════════════════════════════════════════════
@@ -37,103 +38,51 @@ import './Hero.css';
    - not on the first mount over that prerendered hero either — React
      replaces identical markup, and replaying the intro there would make
      visible text vanish and come back;
-   - yes when the intro overlay lifts (the "1618:intro-done" event from
-     App) and when a visitor navigates to the homepage in the app.
+   - under the intro the hero waits on its first frame and starts in the
+     moment the screen opens, once (it used to restart after it was
+     already visible);
+   - yes when a visitor navigates to the homepage in the app.
    ════════════════════════════════════════════════════════════════ */
 
-/** See MOTION above: play unless this mount replaces the prerendered hero. */
-const shouldPlayOnMount = entranceGate('.hero-section');
-
-type Segment = { text: string; key?: boolean };
-
-/**
- * Splits the headline into masked words for the reveal. Punctuation glued
- * to a word ("getiren," in Turkish) stays in that word's mask, so it can
- * never wrap onto a line of its own; the key words keep their class.
- */
-function headlineWords(parts: Segment[]): Segment[][] {
-  const words: Segment[][] = [];
-  let glue = false;
-  for (const part of parts) {
-    for (const token of part.text.split(/(\s+)/)) {
-      if (!token) continue;
-      if (/^\s+$/.test(token)) {
-        glue = false;
-        continue;
-      }
-      const segment = { text: token, key: part.key };
-      if (glue && words.length) words[words.length - 1].push(segment);
-      else words.push([segment]);
-      glue = true;
-    }
-  }
-  return words;
-}
+/** See MOTION above. */
+const useEntrance = createEntrance('.hero-section');
 
 const trustKeys = ['hero_trust_1', 'hero_trust_2', 'hero_trust_3'];
 
 export default function Hero() {
   const { t } = useTranslation();
-  const [play, setPlay] = useState(shouldPlayOnMount);
-  const [replay, setReplay] = useState(0);
+  const entrance = useEntrance();
   const ctaRef = useMagnetic<HTMLButtonElement>();
   const whatsappRef = useMagnetic<HTMLAnchorElement>();
   const actionsRef = useInlineWhatsApp<HTMLDivElement>();
-
-  useEffect(() => {
-    const onIntroDone = () => {
-      setPlay(true);
-      setReplay((n) => n + 1);
-    };
-    window.addEventListener(INTRO_DONE_EVENT, onIntroDone);
-    return () => window.removeEventListener(INTRO_DONE_EVENT, onIntroDone);
-  }, []);
 
   const scrollToContact = () => {
     playClick();
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const words = headlineWords([
-    { text: t('hero_title_pre') },
-    { text: t('hero_title_word1'), key: true },
-    { text: t('hero_title_mid') },
-    { text: t('hero_title_word2'), key: true },
-    { text: t('hero_title_post') },
-  ]);
-
   return (
     <section
       id="hero"
-      className={`hero-section${play ? ' hero-play' : ''}`}
+      className={`hero-section ${entrance}`}
     >
-      <div className="hero-inner" key={replay}>
+      <div className="hero-inner">
         <div className="hero-main">
           <span className="hero-eyebrow hero-rise" style={{ '--d': '0s' } as CSSProperties}>
             <span className="hero-eyebrow-dot" aria-hidden="true" />
             {t('hero_eyebrow')}
           </span>
 
-          <h1 className="hero-headline">
-            {words.map((word, i) => (
-              <span key={i}>
-                {i > 0 && ' '}
-                <span className="hero-word-mask">
-                  <span className="hero-word" style={{ '--d': `${0.1 + i * 0.045}s` } as CSSProperties}>
-                    {word.map((seg, j) =>
-                      seg.key ? (
-                        <span key={j} className="hero-key">
-                          {seg.text}
-                        </span>
-                      ) : (
-                        seg.text
-                      )
-                    )}
-                  </span>
-                </span>
-              </span>
-            ))}
-          </h1>
+          <MaskedHeadline
+            className="hero-headline"
+            parts={[
+              { text: t('hero_title_pre') },
+              { text: t('hero_title_word1'), key: true },
+              { text: t('hero_title_mid') },
+              { text: t('hero_title_word2'), key: true },
+              { text: t('hero_title_post') },
+            ]}
+          />
 
           <p className="hero-subtitle hero-rise" style={{ '--d': '0.45s' } as CSSProperties}>
             {t('hero_subtitle')}

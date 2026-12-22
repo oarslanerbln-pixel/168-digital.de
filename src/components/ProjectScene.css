@@ -1,0 +1,59 @@
+/* See ProjectScene.tsx. Loops run only under .is-live (card on screen). */
+.project-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: rgba(var(--ink-rgb), 0.26);
+  stroke-width: 1.25;
+  transition: stroke 0.5s var(--ease-premium);
+}
+
+.project-card:hover .project-scene,
+.project-card:focus-visible .project-scene {
+  stroke: rgba(var(--ink-rgb), 0.5);
+}
+
+.project-scene .sc-hot { stroke: var(--accent-gold-soft); }
+.project-scene .sc-hot-fill { fill: var(--accent-gold-soft); stroke: none; }
+
+.project-scene [class*='sc-'] {
+  animation-play-state: paused;
+}
+
+.is-live .project-scene [class*='sc-'] {
+  animation-play-state: running;
+}
+
+.sc-turn { transform-origin: 240px 185px; animation: sc-turn 26s linear infinite; }
+.sc-slow { animation-duration: 48s; }
+.sc-needle { transform-origin: 240px 185px; animation: sc-needle 5s cubic-bezier(0.45, 0, 0.2, 1) infinite alternate; }
+.sc-pulse { transform-origin: 240px 185px; animation: sc-pulse 6s linear infinite; }
+.sc-swell { animation: sc-swell 7s linear infinite; }
+.sc-swell-back { animation-duration: 11s; animation-direction: reverse; }
+.sc-swim { animation: sc-swim 13s linear infinite -4s; }
+.sc-beam { animation: sc-beam 6.8s ease-in-out infinite alternate; }
+.sc-float { animation: sc-float 4.2s ease-in-out infinite alternate; }
+.sc-heat { animation: sc-heat 5s linear infinite; }
+.sc-reel { animation: sc-reel 34s linear infinite; }
+.sc-reel-back { animation-direction: reverse; animation-duration: 60s; }
+
+@keyframes sc-turn { to { transform: rotate(360deg); } }
+@keyframes sc-needle { from { transform: rotate(-62deg); } to { transform: rotate(58deg); } }
+@keyframes sc-pulse {
+  from { transform: scale(0.35); opacity: 0; }
+  30% { opacity: 1; }
+  to { transform: scale(1.2); opacity: 0; }
+}
+/* One wavelength / one frame per loop, so the seam never shows. */
+@keyframes sc-swell { to { transform: translateX(60px); } }
+@keyframes sc-swim { from { transform: translateX(500px); } to { transform: translateX(-100px); } }
+@keyframes sc-beam { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+@keyframes sc-float { from { transform: translateY(7px); } to { transform: translateY(-9px); } }
+@keyframes sc-heat { to { transform: translateY(-60px); } }
+@keyframes sc-reel { to { transform: translateX(-480px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .project-scene [class*='sc-'] { animation: none; }
+}

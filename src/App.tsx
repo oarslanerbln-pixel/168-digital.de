@@ -1,4 +1,4 @@
-import { useState, useEffect, useLayoutEffect, useRef, Suspense, lazy, type ComponentType } from 'react';
+import { useState, useCallback, useEffect, useLayoutEffect, useRef, Suspense, lazy, type ComponentType } from 'react';
 import { Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence } from 'framer-motion';
@@ -14,7 +14,7 @@ import LegalModal from './components/LegalModal';
 import CookieConsent from './components/CookieConsent';
 import WhatsAppWidget from './components/WhatsAppWidget';
 import { ReactLenis } from '@studio-freight/react-lenis';
-import { INTRO_DONE_EVENT } from './utils/introEvent';
+import { openIntro, shouldPlayIntro } from './utils/introEvent';
 import RouteCurtain from './components/RouteCurtain';
 import { PREFIXED_LANGUAGES, getPathLanguage, hasLanguagePrefix, localizePath, stripLanguagePrefix, toLanguage } from './utils/localePath';
 
@@ -103,30 +103,6 @@ export function preloadRoute(pathname: string): Promise<unknown> {
   return pages[pageForPath(pathname)].preload();
 }
 
-const INTRO_SEEN_KEY = '1618_intro_seen_at';
-const INTRO_TTL_MS = 24 * 60 * 60 * 1000; // show the intro at most once per 24h
-
-// Computed synchronously (not in an effect) so the very first render already
-// reflects whether the intro should play — no post-mount flash for admins,
-// returning visitors, or people who've asked for reduced motion.
-function getInitialLoadedState(): boolean {
-  // Prerendered HTML is for crawlers and the first paint before the script
-  // runs: it carries the page, not the intro. The browser decides about the
-  // intro itself when React takes over.
-  if (typeof window === 'undefined') return true;
-
-  const adminBypass = localStorage.getItem('1618_bypass_preloader') === 'true';
-  if (adminBypass) return true;
-
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReducedMotion) return true;
-
-  const seenAt = Number(localStorage.getItem(INTRO_SEEN_KEY));
-  if (seenAt && Date.now() - seenAt < INTRO_TTL_MS) return true;
-
-  return false;
-}
-
 // useLayoutEffect warns in a server render; the prerender never needs it.
 const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
@@ -175,15 +151,10 @@ function LanguageRouting() {
   return null;
 }
 
-/**
- * Every page, mounted once per language: at "/" for English and under
- * "/de" and "/tr". Relative paths, so each set nests under its prefix.
- * The static "de"/"tr" segments outrank the ":slug" service route, so
- * /de is the German homepage, not a service called "de".
- */
+/** Every page once; the language prefix is stripped before matching. */
 const pageRoutes = (
   <>
-    <Route index element={<Home />} />
+    <Route path="/" element={<Home />} />
     <Route path="impressum" element={<LegalPage />} />
     <Route path="datenschutz" element={<LegalPage />} />
     <Route path="contact" element={<ContactPage />} />
@@ -197,16 +168,22 @@ const pageRoutes = (
 );
 
 function App() {
-  const [isLoaded, setIsLoaded] = useState(() => getInitialLoadedState());
+  const [isLoaded, setIsLoaded] = useState(() => !shouldPlayIntro());
   const [legalModalType, setLegalModalType] = useState<'impressum' | 'datenschutz' | null>(null);
   const [forceShowCookies, setForceShowCookies] = useState(false);
 
-  const handlePreloaderComplete = () => {
-    localStorage.setItem(INTRO_SEEN_KEY, String(Date.now()));
+  // Stable, so a re-render during the intro (the language redirect) cannot
+  // restart its timers.
+  const handleIntroComplete = useCallback(() => {
+    openIntro(); // no-op unless the visitor skipped before it opened
     setIsLoaded(true);
-    // The hero plays its entrance as the overlay lifts, not unseen beneath it.
-    window.dispatchEvent(new Event(INTRO_DONE_EVENT));
-  };
+  }, []);
+
+  // React has committed the page (and the intro over it, if it plays), so
+  // the cover index.html put over the prerendered HTML can go.
+  useBrowserLayoutEffect(() => {
+    document.documentElement.classList.remove('boot-cover');
+  }, []);
 
   // Prevent scrolling while preloader is active
   useEffect(() => {
@@ -246,7 +223,7 @@ function App() {
       <LanguageRouting />
       <RouteCurtain path={neutralPath} />
       <AnimatePresence>
-        {!isLoaded && <Preloader onComplete={handlePreloaderComplete} />}
+        {!isLoaded && <Preloader onOpen={openIntro} onComplete={handleIntroComplete} />}
       </AnimatePresence>
 
       {/* Ambient particle backdrop — fixed background */}
@@ -270,11 +247,13 @@ function App() {
         <LegalModal isOpen={!!legalModalType} type={legalModalType} onClose={() => setLegalModalType(null)} />
         <main>
           <Suspense fallback={null}>
-            <Routes>
-              <Route path="/">{pageRoutes}</Route>
-              {PREFIXED_LANGUAGES.map((lang) => (
-                <Route key={lang} path={`/${lang}`}>{pageRoutes}</Route>
-              ))}
+            {/* Matched against the language-neutral path: one set of
+                routes for all languages, so switching language (or the
+                first-load redirect to /de) re-renders the page in place.
+                One set per prefix remounted it, which replayed every
+                entrance and lost form input. */}
+            <Routes location={{ ...location, pathname: neutralPath }}>
+              {pageRoutes}
             </Routes>
           </Suspense>
           <Footer

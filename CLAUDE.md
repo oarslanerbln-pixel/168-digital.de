@@ -35,7 +35,7 @@ gilt `package.json`, nicht das README.
 npm install         # einmalig
 npm run dev         # Dev-Server
 npm run build       # tsc → vite build → SSR-Build → Prerender (scripts/prerender.mjs) – muss fehlerfrei sein
-npm test            # vitest (32 Tests, 8 Dateien)
+npm test            # vitest (34 Tests, 8 Dateien)
 npx tsc --noEmit    # reine Typprüfung
 node download-fonts.mjs  # Schriften neu holen + index.html/catalog.css regenerieren
 ```
@@ -51,7 +51,9 @@ lassen.**
 | Routen, globale Overlays, Preloader-Logik | `src/App.tsx` |
 | Startseite (Reihenfolge + Begründung im Kopfkommentar) | `src/pages/Home.tsx` |
 | Leistungen als liniertes Raster: Foto + geometrisches Zeichen als Stempel / Zähler-Streifen | `src/components/Services.tsx`, `ServiceGlyph.tsx`, `FactsStrip.tsx` |
-| Intro (Phi-Raster, Öffnung am Goldenen Schnitt) / Statement mit Scroll-Tinte | `src/components/Preloader.tsx`, `Statement.tsx` |
+| Intro (Zählwerk 1618, Bildschirm klappt entlang des Goldenen Rechtecks auf) / Statement mit Scroll-Tinte | `src/components/Preloader.tsx`, `Statement.tsx` |
+| Ob das Intro läuft und wann es öffnet; Boot-Cover vor dem ersten Paint | `src/utils/introEvent.ts` + Inline-Script in `index.html` (**beide zusammen ändern**) |
+| Projektkarte (Startseite + Service-Seiten) mit bewegter Strichzeichnung je Projekt | `src/components/ProjectCard.tsx`, `ProjectScene.tsx` (neues Projekt = neue Szene) |
 | Gemeinsame CTA-Buttons + Vertrauenszeilen (Hero, Service-Seiten, Statement) | `src/styles/cta.css` |
 | Startseiten-Inhalte: Lösungen, Ablauf, FAQ (DE/EN/TR) + Produktfotos | `src/data/homeContent.ts` |
 | Produktfotos: Quellen `assets-src/solutions/`, WebP 640/1080 via `npm run optimize:images` | `public/solutions/` |
@@ -68,7 +70,7 @@ lassen.**
 | Lead-Versand (Web3Forms) + WhatsApp/E-Mail-Fallback | `src/utils/leads.ts` |
 | Anfragen als Conversions (GA4 `generate_lead`/`contact`, Meta `Lead`/`Contact`, nur nach Einwilligung) | `src/utils/thirdPartyAnalytics.ts` |
 | WhatsApp-Button weicht, solange ein Hero-WhatsApp-Link sichtbar ist | `src/utils/inlineWhatsApp.ts` |
-| Einstiegsanimation nur bei Client-Navigation, nie über vorgerendertem HTML | `src/utils/entranceGate.ts` |
+| Einstiegsanimation: nur bei Client-Navigation oder wartend hinter dem Intro, nie über vorgerendertem HTML | `src/utils/entranceGate.ts`, `src/styles/entrance.css` |
 | 404-Seite (noindex) für jede unbekannte URL | `src/pages/NotFoundPage.tsx` |
 | Sprachpfade (`/`, `/de/…`, `/tr/…`): Canonical, hreflang, interne Links | `src/utils/localePath.ts` |
 | Kundenprojekte (eigenständig, eigenes Vercel-Projekt mit Root Directory) | `clients/<kunde>/` – z. B. `clients/master-kfz/README.md` |

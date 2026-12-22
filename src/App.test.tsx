@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { render, waitFor } from '@testing-library/react';
+import { fireEvent, render, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from './App';
 import './i18n';
@@ -47,5 +47,20 @@ describe('App routing', () => {
       () => expect(container.querySelector('a[href="/de/about"]')).toBeInTheDocument(),
       { timeout: 5000 }
     );
+  });
+
+  /* Switching language must not remount the page: that replayed every
+     entrance and emptied a half-written inquiry. */
+  it('keeps the page mounted when the language changes', async () => {
+    const { container } = render(
+      <MemoryRouter initialEntries={['/de/contact']}>
+        <App />
+      </MemoryRouter>
+    );
+    await waitFor(() => expect(container.querySelector('form')).toBeInTheDocument(), { timeout: 5000 });
+    const form = container.querySelector('form');
+    fireEvent.click(container.querySelector('.lang-toggle-btn')!);
+    await waitFor(() => expect(document.documentElement.lang).toBe('tr'), { timeout: 5000 });
+    expect(container.querySelector('form')).toBe(form);
   });
 });
