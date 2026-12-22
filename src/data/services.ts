@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { Bot, Globe, QrCode, Video, Camera, Smartphone, Plane } from 'lucide-react';
+import { Bot, Globe, QrCode, Video, Camera, Smartphone } from 'lucide-react';
 import type { ContactTopic } from '../utils/contactTopic';
 
 /**
@@ -113,21 +113,6 @@ export const services: ServiceMeta[] = [
     imageFrame: 'phone',
     imageAltKey: 'service_social_img_alt',
     contactTopic: 'other',
-  },
-  {
-    // Travel film plus a QR-linked journal page: the film studio's craft
-    // sold as a keepsake. Grouped with film because the shoot is the work;
-    // the journal page reuses the digital-menu QR stack.
-    slug: 'travel-films-journals',
-    icon: Plane,
-    glowColor: '#818cf8',
-    tags: ['Travel Films', 'QR Journal', 'Drone'],
-    titleKey: 'service_travel_title',
-    descKey: 'service_travel_desc',
-    group: 'film',
-    image: '/services/travel.webp',
-    imageAltKey: 'service_travel_img_alt',
-    contactTopic: 'film',
   },
 ];
 

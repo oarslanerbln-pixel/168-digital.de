@@ -51,7 +51,6 @@ const SHOWROOM_SOURCES = ['gischt', 'solenne', 'kivilcim', 'elara', 'arca', 'ori
 const SERVICE_SOURCES = [
   { in: 'services/event.jpg', out: 'services/event.webp', w: 800, h: 520 },
   { in: 'services/drone.jpg', out: 'services/drone.webp', w: 800, h: 520 },
-  { in: 'services/travel.jpg', out: 'services/travel.webp', w: 800, h: 520 },
   { in: 'services/social.jpg', out: 'services/social.webp', w: 300, h: 540 },
 ];
 
