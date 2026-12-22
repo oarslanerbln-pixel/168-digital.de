@@ -47,13 +47,14 @@ const SHOWROOM_SOURCES = ['gischt', 'solenne', 'kivilcim', 'elara', 'arca', 'ori
 // One picture per service, for the homepage tiles and the service pages: a
 // single dark series (black, graphite, one saffron accent) generated for
 // the "Noir" look, illustrating the service rather than showing client
-// work. `crop` is the 16:10 window [left, top, width] in the 2000x1125
+// work. The screens in web, ai and menu show one invented restaurant, so the
+// three pictures tell one story: its website, its AI assistant, its menu. `crop` is the 16:10 window [left, top, width] in the 2000x1125
 // source that keeps the subject large and clear of the sign stamped on
 // the tile's lower-left corner.
 const SERVICE_SOURCES = [
-  { name: 'web', crop: [232, 130, 1536] },
-  { name: 'ai', crop: [290, 130, 1440] },
-  { name: 'menu', crop: [300, 60, 1600] },
+  { name: 'web', crop: [310, 150, 1380] },
+  { name: 'ai', crop: [410, 215, 1200] },
+  { name: 'menu', crop: [400, 160, 1400] },
   { name: 'event', crop: [200, 0, 1800] },
   { name: 'drone', crop: [150, 30, 1700] },
   { name: 'social', crop: [330, 230, 1400] },
