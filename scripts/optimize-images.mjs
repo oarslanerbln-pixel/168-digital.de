@@ -44,14 +44,19 @@ const SHOWROOM_SOURCES = ['gischt', 'solenne', 'kivilcim', 'elara', 'arca', 'ori
   quality: 74,
 }));
 
-// Service tiles on the homepage. Frames pulled from the studio's own
-// showreel (public/reel-960.mp4) with ffmpeg, so every film tile shows
-// real footage rather than stock. `social` is cropped portrait because
-// the tile frames it in a phone.
+// One picture per service, for the homepage tiles and the service pages: a
+// single dark series (black, graphite, one saffron accent) generated for
+// the "Noir" look, illustrating the service rather than showing client
+// work. `crop` is the 16:10 window [left, top, width] in the 2000x1125
+// source that keeps the subject large and clear of the sign stamped on
+// the tile's lower-left corner.
 const SERVICE_SOURCES = [
-  { in: 'services/event.jpg', out: 'services/event.webp', w: 800, h: 520 },
-  { in: 'services/drone.jpg', out: 'services/drone.webp', w: 800, h: 520 },
-  { in: 'services/social.jpg', out: 'services/social.webp', w: 300, h: 540 },
+  { name: 'web', crop: [232, 130, 1536] },
+  { name: 'ai', crop: [290, 130, 1440] },
+  { name: 'menu', crop: [300, 60, 1600] },
+  { name: 'event', crop: [200, 0, 1800] },
+  { name: 'drone', crop: [150, 30, 1700] },
+  { name: 'social', crop: [330, 230, 1400] },
 ];
 
 const kb = (p) => (statSync(p).size / 1024).toFixed(0);
@@ -105,7 +110,6 @@ for (const s of SHOWROOM_SOURCES) {
 // Solutions.tsx). Card crops are 16:10 to match the card's visual area;
 // `position` keeps the screen — the part that sells — inside the crop.
 const SOLUTION_SOURCES = [
-  { name: 'hero', ratio: 1, position: 'centre' },
   { name: 'booking', ratio: 1.6, position: 'centre' },
   { name: 'ordering', ratio: 1.6, position: 'centre' },
   { name: 'dashboard', ratio: 1.6, position: 'centre' },
@@ -131,9 +135,15 @@ console.log('Done.');
 
 mkdirSync(join(pub, 'services'), { recursive: true });
 
-for (const s of SERVICE_SOURCES) {
-  const src = join(srcDir, s.in);
-  const dst = join(pub, s.out);
-  await sharp(src).resize(s.w, s.h, { fit: 'cover' }).webp({ quality: 74 }).toFile(dst);
-  console.log(`${s.in} (${kb(src)} KB) -> ${s.out} (${kb(dst)} KB)`);
+for (const { name, crop: [left, top, width] } of SERVICE_SOURCES) {
+  const src = join(srcDir, 'services', `${name}.jpg`);
+  for (const w of SOLUTION_WIDTHS) {
+    const dst = join(pub, 'services', `${name}-${w}.webp`);
+    await sharp(src)
+      .extract({ left, top, width, height: Math.round(width / 1.6) })
+      .resize(w, Math.round(w / 1.6))
+      .webp({ quality: 78 })
+      .toFile(dst);
+    console.log(`services/${name}.jpg (${kb(src)} KB) -> services/${name}-${w}.webp (${kb(dst)} KB)`);
+  }
 }

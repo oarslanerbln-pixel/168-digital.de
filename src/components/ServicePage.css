@@ -98,22 +98,6 @@
   object-fit: cover;
 }
 
-/* Portrait (social) footage sits in a narrow phone-shaped frame. */
-.service-visual-phone {
-  max-width: 300px;
-  justify-self: center;
-}
-
-.service-visual-phone .service-visual-frame,
-.service-visual-phone::before {
-  border-radius: 28px;
-}
-
-.service-visual-phone .service-visual-frame,
-.service-visual-phone::before {
-  aspect-ratio: 9 / 16;
-}
-
 .service-visual-tags {
   display: flex;
   flex-wrap: wrap;

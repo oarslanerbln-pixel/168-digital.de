@@ -19,11 +19,9 @@ export interface ServiceMeta {
   /** i18n key for the one-sentence homepage card description. */
   descKey: string;
   group: ServiceGroup;
-  /** Tile photo (public/). Software tiles use the product photos, film
-   *  tiles frames from the studio's own showreel — no stock. */
+  /** Path stem of the service's picture in public/; see serviceImage().
+   *  One dark series made for the site (scripts/optimize-images.mjs). */
   image: string;
-  /** 'phone': the photo is portrait and the tile frames it in a phone. */
-  imageFrame?: 'phone';
   /** i18n key for the photo's alt text. The tiles show the photo beside
    *  their own title (alt=""), but the service page leads with it, so
    *  there it has to say what it shows — for screen readers and for
@@ -49,7 +47,7 @@ export const services: ServiceMeta[] = [
     titleKey: 'service_web_title',
     descKey: 'service_web_desc',
     group: 'software',
-    image: '/solutions/dashboard-640.webp',
+    image: '/services/web',
     imageAltKey: 'service_web_img_alt',
     contactTopic: 'website',
   },
@@ -61,7 +59,7 @@ export const services: ServiceMeta[] = [
     titleKey: 'service_ai_title',
     descKey: 'service_ai_desc',
     group: 'software',
-    image: '/solutions/automation-640.webp',
+    image: '/services/ai',
     imageAltKey: 'service_ai_img_alt',
     contactTopic: 'ai',
   },
@@ -73,7 +71,7 @@ export const services: ServiceMeta[] = [
     titleKey: 'service_menu_title',
     descKey: 'service_menu_desc',
     group: 'software',
-    image: '/solutions/ordering-640.webp',
+    image: '/services/menu',
     imageAltKey: 'service_menu_img_alt',
     contactTopic: 'menu',
   },
@@ -85,7 +83,7 @@ export const services: ServiceMeta[] = [
     titleKey: 'service_event_title',
     descKey: 'service_event_desc',
     group: 'film',
-    image: '/services/event.webp',
+    image: '/services/event',
     imageAltKey: 'service_event_img_alt',
     contactTopic: 'film',
   },
@@ -97,7 +95,7 @@ export const services: ServiceMeta[] = [
     titleKey: 'service_media_title',
     descKey: 'service_media_desc',
     group: 'film',
-    image: '/services/drone.webp',
+    image: '/services/drone',
     imageAltKey: 'service_media_img_alt',
     contactTopic: 'film',
   },
@@ -109,11 +107,17 @@ export const services: ServiceMeta[] = [
     titleKey: 'service_social_title',
     descKey: 'service_social_desc',
     group: 'film',
-    image: '/services/social.webp',
-    imageFrame: 'phone',
+    image: '/services/social',
     imageAltKey: 'service_social_img_alt',
     contactTopic: 'other',
   },
 ];
 
 export const getServiceBySlug = (slug: string) => services.find((s) => s.slug === slug);
+
+/** The picture's files: 640 and 1080 px wide, both 16:10. */
+export const serviceImage = ({ image }: ServiceMeta) => ({
+  src: `${image}-640.webp`,
+  large: `${image}-1080.webp`,
+  srcSet: `${image}-640.webp 640w, ${image}-1080.webp 1080w`,
+});

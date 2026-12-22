@@ -5,7 +5,7 @@ import { ChevronRight, ArrowUpRight, ArrowRight, Check } from 'lucide-react';
 import SEOHead from './SEOHead';
 import NotFoundPage from '../pages/NotFoundPage';
 import Contact from './Contact';
-import { getServiceBySlug, services } from '../data/services';
+import { getServiceBySlug, serviceImage, services } from '../data/services';
 import { serviceContent, type Lang } from '../data/serviceContent';
 import { getProjectById, type WorkProject } from '../data/works';
 import TvMenuDemo from './TvMenuDemo';
@@ -53,13 +53,6 @@ const useEntrance = createEntrance('.service-hero-split');
 const delay = (d: string) => ({ '--d': d }) as CSSProperties;
 const trustKeys = ['hero_trust_1', 'hero_trust_2', 'hero_trust_3'];
 
-/** Product photos ship as -640/-1080 pairs; showreel stills as one file. */
-function imageSrcSet(src: string): string | undefined {
-  if (!src.endsWith('-640.webp')) return undefined;
-  return `${src} 640w, ${src.replace('-640.webp', '-1080.webp')} 1080w`;
-}
-
-
 export default function ServicePage() {
   const { slug } = useParams<{ slug: string }>();
   const { t, i18n } = useTranslation();
@@ -79,6 +72,7 @@ export default function ServicePage() {
     return <NotFoundPage />;
   }
 
+  const picture = serviceImage(service);
   const relatedServices = services.filter((s) => s.slug !== service.slug);
   const relatedWork = content.relatedWorkIds.map(getProjectById).filter((p): p is WorkProject => !!p);
 
@@ -100,7 +94,7 @@ export default function ServicePage() {
       ],
       image: {
         '@type': 'ImageObject',
-        url: `${SITE_URL}${service.image}`,
+        url: `${SITE_URL}${picture.large}`,
         caption: t(service.imageAltKey),
       },
       url: absolute(`/${service.slug}`),
@@ -189,12 +183,12 @@ export default function ServicePage() {
             </ul>
           </div>
 
-          <figure className={`service-visual hero-rise${service.imageFrame === 'phone' ? ' service-visual-phone' : ''}`} style={delay('0.15s')}>
+          <figure className="service-visual hero-rise" style={delay('0.15s')}>
             <span className="service-visual-frame">
               <img
                 className="service-visual-img entrance-settle"
-                src={service.image}
-                srcSet={imageSrcSet(service.image)}
+                src={picture.src}
+                srcSet={picture.srcSet}
                 sizes="(max-width: 900px) 92vw, 520px"
                 alt={t(service.imageAltKey)}
                 decoding="async"
