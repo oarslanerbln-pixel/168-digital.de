@@ -77,8 +77,9 @@ lassen.**
 
 **Inhalte gehören nach `src/data/` oder `src/i18n.ts`, niemals hart in JSX.**
 Ein neuer Service heißt: Eintrag in `services.ts` + Texte in
-`serviceContent.ts` + i18n-Keys + Eintrag in `public/sitemap.xml` +
-`hasOfferCatalog` in `index.html`. Alle fünf, sonst ist er inkonsistent.
+`serviceContent.ts` (inkl. `summary`, dem zitierfähigen Absatz „Kurz gesagt“) + Zeichen in
+`ServiceGlyph.tsx` + i18n-Keys + Zeile in `public/llms.txt` + Eintrag in `public/sitemap.xml` +
+`hasOfferCatalog` in `index.html`. Alle, sonst ist er inkonsistent.
 
 ## Regeln, die dieses Projekt teuer gelernt hat
 

@@ -54,39 +54,39 @@ export default function ContactPage() {
         </div>
 
         <div className="service-features-grid" style={{ marginBottom: '2rem' }}>
-          <a href="tel:+491787277867" className="glass-panel-silver glow-card service-feature-card service-card-link">
-            <Phone size={20} color="var(--accent-silver)" strokeWidth={1.5} />
-            <h3 className="text-silver service-feature-title">+49 178 7277867</h3>
+          <a href="tel:+491787277867" className="service-feature-card">
+            <Phone size={20} strokeWidth={1.5} />
+            <h3 className="service-feature-title">+49 178 7277867</h3>
             <p className="service-feature-desc">Phone / Telefon</p>
           </a>
           <a
             href={`https://wa.me/491787277867?text=${encodeURIComponent(t('wa_message'))}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="glass-panel-silver glow-card service-feature-card service-card-link"
+            className="service-feature-card"
           >
-            <MessageCircle size={20} color="var(--accent-silver)" strokeWidth={1.5} />
-            <h3 className="text-silver service-feature-title">WhatsApp</h3>
+            <MessageCircle size={20} strokeWidth={1.5} />
+            <h3 className="service-feature-title">WhatsApp</h3>
             <p className="service-feature-desc">{t('wa_tap_to_chat')}</p>
           </a>
-          <a href="mailto:info.1618digital@gmail.com" className="glass-panel-silver glow-card service-feature-card service-card-link">
-            <Mail size={20} color="var(--accent-silver)" strokeWidth={1.5} />
-            <h3 className="text-silver service-feature-title">info.1618digital@gmail.com</h3>
+          <a href="mailto:info.1618digital@gmail.com" className="service-feature-card">
+            <Mail size={20} strokeWidth={1.5} />
+            <h3 className="service-feature-title">info.1618digital@gmail.com</h3>
             <p className="service-feature-desc">Email / E-Mail</p>
           </a>
-          <div className="glass-panel-silver glow-card service-feature-card">
-            <MapPin size={20} color="var(--accent-silver)" strokeWidth={1.5} />
-            <h3 className="text-silver service-feature-title">Berlin</h3>
+          <div className="service-feature-card">
+            <MapPin size={20} strokeWidth={1.5} />
+            <h3 className="service-feature-title">Berlin</h3>
             <p className="service-feature-desc">Wirmerzeile 4, 13627 Berlin</p>
           </div>
           <a
             href="https://www.instagram.com/1618cinema/"
             target="_blank"
             rel="noopener noreferrer"
-            className="glass-panel-silver glow-card service-feature-card service-card-link"
+            className="service-feature-card"
           >
-            <Instagram size={20} color="var(--accent-silver)" strokeWidth={1.5} />
-            <h3 className="text-silver service-feature-title">@1618cinema</h3>
+            <Instagram size={20} strokeWidth={1.5} />
+            <h3 className="service-feature-title">@1618cinema</h3>
             <p className="service-feature-desc">Instagram</p>
           </a>
         </div>

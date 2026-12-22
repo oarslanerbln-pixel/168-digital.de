@@ -34,7 +34,7 @@ const TOPIC_FOR: Record<SolutionId, ContactTopic> = {
   booking: 'software',
   ordering: 'menu',
   dashboard: 'software',
-  automation: 'software',
+  automation: 'ai',
 };
 
 const pad = (n: number) => String(n).padStart(2, '0');

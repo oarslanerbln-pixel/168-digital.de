@@ -5,6 +5,11 @@ export interface ServicePageContent {
   metaDescription: string;
   overline: string;
   h1: string;
+  /** Two to four self-contained sentences: what it is, for whom, what the
+   *  client gets. Shown under the hero as "In short" and used as the
+   *  Service description in JSON-LD, so a search engine or AI assistant can
+   *  quote it without the rest of the page. Facts only. */
+  summary: string;
   intro: string[];
   features: { title: string; desc: string }[];
   process: { title: string; desc: string }[];
@@ -23,11 +28,13 @@ export interface ServicePageContent {
 export const serviceContent: Record<string, Record<Lang, ServicePageContent>> = {
   'web-saas-development': {
     en: {
-      metaTitle: '1618 Digital | Web Design & SaaS Development Berlin',
+      metaTitle: 'Web Design & Software Development Berlin | 1618 Digital',
       metaDescription:
         'Custom websites, web apps and SaaS platforms built in Berlin. Fast, high-converting, and engineered to grow your business.',
       overline: 'WEB & SOFTWARE',
       h1: 'Web Design & SaaS Development in Berlin',
+      summary:
+        '1618 Digital is a web and software studio in Berlin that builds websites, web apps, booking systems, customer portals and SaaS products for restaurants, event businesses and small to mid-sized companies. Everything is hand-coded with React instead of a page builder. A focused landing page typically takes 2–3 weeks, a business platform or SaaS MVP 6–10 weeks, and you receive a written quote with fixed scope and price before work begins.',
       intro: [
         'We design and build websites and web applications that are fast, easy to manage, and built to convert visitors into customers — from single-page landing sites to multi-page business platforms with booking, payments, and custom dashboards.',
         'For brands that need more than a website, we build bespoke SaaS products: booking engines, internal tools, customer portals and interactive product configurators — engineered with the same precision as our visual work, backed by the Golden Ratio philosophy that defines everything we make.',
@@ -55,11 +62,13 @@ export const serviceContent: Record<string, Record<Lang, ServicePageContent>> = 
       relatedWorkIds: ['nuraluxe', 'masterkfz', 'esimurg', 'donerbros', 'sera'],
     },
     de: {
-      metaTitle: '1618 Digital | Webdesign & SaaS-Entwicklung Berlin',
+      metaTitle: 'Webdesign Berlin & Software entwickeln lassen | 1618 Digital',
       metaDescription:
         'Individuelle Websites, Web-Apps und SaaS-Plattformen aus Berlin. Schnell, conversion-stark und auf Wachstum ausgelegt.',
       overline: 'WEB & SOFTWARE',
       h1: 'Webdesign & SaaS-Entwicklung in Berlin',
+      summary:
+        '1618 Digital ist ein Web- und Softwarestudio in Berlin und entwickelt Websites, Web-Apps, Buchungssysteme, Kundenportale und SaaS-Produkte für Gastronomie, Eventbetriebe und kleine bis mittlere Unternehmen. Alles wird mit React von Hand programmiert, nicht mit einem Baukasten. Eine fokussierte Landingpage dauert in der Regel 2–3 Wochen, eine Business-Plattform oder ein SaaS-MVP 6–10 Wochen, und Sie erhalten vor Beginn der Arbeit ein schriftliches Angebot mit festem Umfang und Preis.',
       intro: [
         'Wir entwerfen und entwickeln Websites und Web-Anwendungen, die schnell laden, einfach zu pflegen sind und Besucher zu Kunden machen — von der Landingpage bis zur mehrseitigen Business-Plattform mit Buchung, Zahlung und individuellem Dashboard.',
         'Für Marken, die mehr als eine Website brauchen, entwickeln wir maßgeschneiderte SaaS-Produkte: Buchungssysteme, interne Tools, Kundenportale und interaktive Produktkonfiguratoren — mit derselben Präzision wie unsere visuelle Arbeit, geprägt von der Goldenen-Schnitt-Philosophie, die alles bei uns bestimmt.',
@@ -87,11 +96,13 @@ export const serviceContent: Record<string, Record<Lang, ServicePageContent>> = 
       relatedWorkIds: ['nuraluxe', 'masterkfz', 'esimurg', 'donerbros', 'sera'],
     },
     tr: {
-      metaTitle: '1618 Digital | Web Tasarım & SaaS Geliştirme Berlin',
+      metaTitle: 'Berlin Web Tasarım & Yazılım Geliştirme | 1618 Digital',
       metaDescription:
         'Berlin merkezli özel web siteleri, web uygulamaları ve SaaS platformları. Hızlı, dönüşüm odaklı ve büyümeye göre kurgulanmış.',
       overline: 'WEB & YAZILIM',
       h1: 'Berlin\'de Web Tasarım & SaaS Geliştirme',
+      summary:
+        '1618 Digital, Berlin\'de restoranlar, etkinlik firmaları ve küçük-orta ölçekli işletmeler için web siteleri, web uygulamaları, rezervasyon sistemleri, müşteri portalları ve SaaS ürünleri geliştiren bir web ve yazılım stüdyosudur. Her şey hazır site aracıyla değil, React ile elle kodlanır. Odaklı bir landing page genellikle 2–3 hafta, bir iş platformu veya SaaS MVP 6–10 hafta sürer; iş başlamadan önce kapsamı ve fiyatı belli yazılı bir teklif alırsınız.',
       intro: [
         'Hızlı yüklenen, yönetimi kolay ve ziyaretçileri müşteriye dönüştüren web siteleri ve web uygulamaları tasarlıyor ve geliştiriyoruz — tek sayfalık açılış sayfalarından, rezervasyon ve ödeme entegrasyonlu çok sayfalı işletme platformlarına kadar.',
         'Bir web sitesinden fazlasına ihtiyaç duyan markalar için özel SaaS ürünleri geliştiriyoruz: rezervasyon motorları, iç araçlar, müşteri portalları ve interaktif ürün konfigüratörleri — görsel işlerimizdeki aynı hassasiyetle, her işimizi şekillendiren Altın Oran felsefesine dayanarak.',
@@ -120,13 +131,129 @@ export const serviceContent: Record<string, Record<Lang, ServicePageContent>> = 
     },
   },
 
+  // Search demand behind the wording (Semrush, DE, Dec 2026, per month):
+  // "KI-Agenten" 4,400, "KI-Telefonassistent" 2,400, "KI-Automatisierung"
+  // 1,900. "KI-Agentur Berlin" is small but easy to rank for. No results or
+  // figures are claimed here that the studio cannot back up.
+  'ai-agents-automation': {
+    en: {
+      metaTitle: 'AI Agents & Automation Berlin | 1618 Digital',
+      metaDescription:
+        'AI agents, chatbots and phone assistants that answer enquiries, book appointments and handle routine work. Custom-built in Berlin, GDPR in mind, fixed quote.',
+      overline: 'AI & AUTOMATION',
+      h1: 'AI Agents & Automation for Businesses',
+      summary:
+        'An AI agent is software that understands a request in plain language and then completes the task itself: it answers, books an appointment, prepares a quote or updates your system. 1618 Digital in Berlin builds AI agents, chatbots, phone assistants and automations for small and mid-sized businesses in German, English and Turkish, connected to the tools they already use. You receive a written quote with fixed scope and price before any work begins.',
+      intro: [
+        'Most small businesses do not lose customers because of poor work, but because nobody had time to reply. An AI agent picks up at exactly that point: it answers questions day and night, books appointments, sorts enquiries and hands over to your team when a person is needed.',
+        'We do not sell a finished bot with your logo on it. We look at where your hours go, build an agent for that one job, connect it to your calendar, inbox or shop system, and only then move on to the next one.',
+      ],
+      features: [
+        { title: 'AI Chatbots & Website Assistants', desc: 'Answers from your own content: opening hours, prices, services, menu. In the visitor\'s language, and with a clear path to a person.' },
+        { title: 'AI Phone Assistants', desc: 'Takes calls when nobody can: notes the request, books a table or an appointment and sends you the summary.' },
+        { title: 'Email & WhatsApp Agents', desc: 'Reads incoming enquiries, sorts them, drafts the reply and puts it in front of you for approval.' },
+        { title: 'Workflow Automation', desc: 'Quotes, invoices, reminders and data transfer between your tools run by themselves instead of by copy and paste.' },
+        { title: 'Company Knowledge Search', desc: 'Your team asks a question and gets the answer from your own documents, including the source.' },
+        { title: 'AI Inside Your Software', desc: 'We add AI functions to websites, portals and apps, existing ones or new ones we build for you.' },
+      ],
+      process: [
+        { title: 'Find the Right Task', desc: 'In a free intro call we look for the one recurring task where an agent saves you the most time. If a simple automation is enough, we say so.' },
+        { title: 'Build & Test', desc: 'We build the agent with your content and test it on real cases from your business, including the ones it should refuse or hand over.' },
+        { title: 'Launch & Supervise', desc: 'It starts with your approval on every step. You extend its freedom as it proves itself, and we keep adjusting it.' },
+      ],
+      faq: [
+        { q: 'What is the difference between a chatbot and an AI agent?', a: 'A chatbot answers, an AI agent acts. A chatbot tells a guest your opening hours; an agent checks the calendar, books the table and sends the confirmation. Technically both use a language model, but the agent also has access to tools such as calendar, email or your shop system.' },
+        { q: 'What does an AI agent cost?', a: 'It depends on how many systems it has to connect to and how much it may decide on its own. There are two parts: the one-time build and the running costs for the AI model and hosting. Both are listed in the written quote you receive before work begins.' },
+        { q: 'Is an AI agent GDPR-compliant?', a: 'It can be, if it is planned that way: only the data the task needs, a data processing agreement with every provider involved, and processing in the EU where possible. We settle these points before building, and your privacy policy is updated accordingly.' },
+        { q: 'Do I have to tell customers that they are talking to an AI?', a: 'Yes. Since 2 August 2026 the EU AI Act (Article 50) requires that people are informed when they interact with an AI system, unless it is obvious. Our agents introduce themselves as AI from the first message or the first sentence of a call.' },
+        { q: 'What happens when the AI does not know the answer?', a: 'It says so and hands over to a person, with the conversation so far. We define together which topics the agent never handles alone, for example complaints, refunds or legal questions.' },
+      ],
+      ctaTitle: 'Which task would you like to hand over?',
+      ctaText: 'Describe one job that keeps coming back. We tell you honestly whether an AI agent, a simple automation or nothing at all is the right answer.',
+      relatedWorkIds: ['medisade', 'esimurg', 'sera'],
+    },
+    de: {
+      metaTitle: 'KI-Agenten & KI-Automatisierung Berlin | 1618 Digital',
+      metaDescription:
+        'KI-Agenten, Chatbots und KI-Telefonassistenten, die Anfragen beantworten, Termine buchen und Routine erledigen. Individuell aus Berlin, DSGVO mitgedacht.',
+      overline: 'KI & AUTOMATISIERUNG',
+      h1: 'KI-Agenten & Automatisierung für Unternehmen',
+      summary:
+        'Ein KI-Agent ist eine Software, die eine Anfrage in normaler Sprache versteht und die Aufgabe dann selbst erledigt: Sie antwortet, bucht einen Termin, bereitet ein Angebot vor oder pflegt Ihr System. 1618 Digital in Berlin entwickelt KI-Agenten, Chatbots, Telefonassistenten und Automatisierungen für kleine und mittlere Unternehmen auf Deutsch, Englisch und Türkisch, verbunden mit den Programmen, die Sie schon nutzen. Vor Beginn der Arbeit erhalten Sie ein schriftliches Angebot mit festem Umfang und Preis.',
+      intro: [
+        'Die meisten kleinen Unternehmen verlieren Kunden nicht wegen schlechter Arbeit, sondern weil niemand Zeit hatte zu antworten. Genau dort setzt ein KI-Agent an: Er beantwortet Fragen Tag und Nacht, bucht Termine, sortiert Anfragen und übergibt an Ihr Team, sobald ein Mensch gebraucht wird.',
+        'Wir verkaufen keinen fertigen Bot mit Ihrem Logo. Wir schauen, wo Ihre Stunden bleiben, bauen einen Agenten für genau diese eine Aufgabe, verbinden ihn mit Kalender, Postfach oder Shopsystem und gehen erst danach die nächste an.',
+      ],
+      features: [
+        { title: 'KI-Chatbots & Website-Assistenten', desc: 'Antworten aus Ihren eigenen Inhalten: Öffnungszeiten, Preise, Leistungen, Speisekarte. In der Sprache des Besuchers und mit klarem Weg zu einem Menschen.' },
+        { title: 'KI-Telefonassistenten', desc: 'Nehmen Anrufe an, wenn niemand kann: notieren das Anliegen, buchen Tisch oder Termin und schicken Ihnen die Zusammenfassung.' },
+        { title: 'E-Mail- & WhatsApp-Agenten', desc: 'Lesen eingehende Anfragen, sortieren sie, entwerfen die Antwort und legen sie Ihnen zur Freigabe vor.' },
+        { title: 'Prozess-Automatisierung', desc: 'Angebote, Rechnungen, Erinnerungen und Datenübertragung zwischen Ihren Programmen laufen von selbst statt per Copy-and-paste.' },
+        { title: 'Suche im Firmenwissen', desc: 'Ihr Team stellt eine Frage und bekommt die Antwort aus Ihren eigenen Dokumenten, mit Quellenangabe.' },
+        { title: 'KI in Ihrer Software', desc: 'Wir ergänzen Websites, Portale und Apps um KI-Funktionen, bestehende ebenso wie neue, die wir für Sie bauen.' },
+      ],
+      process: [
+        { title: 'Die richtige Aufgabe finden', desc: 'Im kostenlosen Erstgespräch suchen wir die eine wiederkehrende Aufgabe, bei der ein Agent Ihnen am meisten Zeit spart. Reicht eine einfache Automatisierung, sagen wir das.' },
+        { title: 'Bauen & testen', desc: 'Wir bauen den Agenten mit Ihren Inhalten und testen ihn an echten Fällen aus Ihrem Betrieb, auch an denen, die er ablehnen oder übergeben soll.' },
+        { title: 'Starten & begleiten', desc: 'Er startet mit Ihrer Freigabe bei jedem Schritt. Sie geben ihm mehr Freiraum, wenn er sich bewährt, und wir justieren nach.' },
+      ],
+      faq: [
+        { q: 'Was ist der Unterschied zwischen Chatbot und KI-Agent?', a: 'Ein Chatbot antwortet, ein KI-Agent handelt. Der Chatbot nennt dem Gast die Öffnungszeiten; der Agent prüft den Kalender, reserviert den Tisch und schickt die Bestätigung. Technisch nutzen beide ein Sprachmodell, der Agent hat zusätzlich Zugriff auf Werkzeuge wie Kalender, E-Mail oder Shopsystem.' },
+        { q: 'Was kostet ein KI-Agent?', a: 'Das hängt davon ab, mit wie vielen Systemen er verbunden wird und wie viel er allein entscheiden darf. Es gibt zwei Teile: die einmalige Entwicklung und die laufenden Kosten für KI-Modell und Hosting. Beides steht im schriftlichen Angebot, das Sie vor Beginn der Arbeit erhalten.' },
+        { q: 'Ist ein KI-Agent DSGVO-konform?', a: 'Er kann es sein, wenn er so geplant wird: nur die Daten, die die Aufgabe braucht, ein Auftragsverarbeitungsvertrag mit jedem beteiligten Anbieter und Verarbeitung in der EU, wo immer möglich. Diese Punkte klären wir vor der Entwicklung, und Ihre Datenschutzerklärung wird entsprechend ergänzt.' },
+        { q: 'Muss ich Kunden sagen, dass sie mit einer KI sprechen?', a: 'Ja. Seit dem 2. August 2026 verlangt die KI-Verordnung der EU (Artikel 50), dass Menschen informiert werden, wenn sie mit einem KI-System interagieren, sofern es nicht offensichtlich ist. Unsere Agenten stellen sich ab der ersten Nachricht oder dem ersten Satz am Telefon als KI vor.' },
+        { q: 'Was passiert, wenn die KI eine Antwort nicht kennt?', a: 'Sie sagt das und übergibt an einen Menschen, mit dem bisherigen Gesprächsverlauf. Wir legen gemeinsam fest, welche Themen der Agent nie allein bearbeitet, zum Beispiel Beschwerden, Erstattungen oder Rechtsfragen.' },
+      ],
+      ctaTitle: 'Welche Aufgabe möchten Sie abgeben?',
+      ctaText: 'Beschreiben Sie eine Arbeit, die immer wiederkommt. Wir sagen Ihnen ehrlich, ob ein KI-Agent, eine einfache Automatisierung oder gar nichts davon die richtige Antwort ist.',
+      relatedWorkIds: ['medisade', 'esimurg', 'sera'],
+    },
+    tr: {
+      metaTitle: 'Yapay Zekâ Ajanları & Otomasyon Berlin | 1618 Digital',
+      metaDescription:
+        'Soruları yanıtlayan, randevu alan ve rutin işleri üstlenen yapay zekâ ajanları, chatbotlar ve telefon asistanları. Berlin\'de işletmenize özel geliştirilir.',
+      overline: 'YAPAY ZEKÂ & OTOMASYON',
+      h1: 'İşletmeler için Yapay Zekâ Ajanları & Otomasyon',
+      summary:
+        'Yapay zekâ ajanı, günlük dille yazılan veya söylenen bir isteği anlayan ve işi kendisi tamamlayan bir yazılımdır: yanıt verir, randevu alır, teklif hazırlar veya sisteminizi günceller. Berlin merkezli 1618 Digital, küçük ve orta ölçekli işletmeler için Almanca, İngilizce ve Türkçe çalışan yapay zekâ ajanları, chatbotlar, telefon asistanları ve otomasyonlar geliştirir ve bunları zaten kullandığınız programlara bağlar. İş başlamadan önce kapsamı ve fiyatı belli yazılı bir teklif alırsınız.',
+      intro: [
+        'Küçük işletmelerin çoğu müşteriyi kötü iş yüzünden değil, kimsenin yanıt verecek vakti olmadığı için kaybeder. Yapay zekâ ajanı tam bu noktada devreye girer: soruları gece gündüz yanıtlar, randevu alır, talepleri ayırır ve bir insana ihtiyaç olduğunda ekibinize devreder.',
+        'Üzerine logonuzu koyduğumuz hazır bir bot satmıyoruz. Saatlerinizin nereye gittiğine bakıyor, tek bir iş için bir ajan geliştiriyor, onu takviminize, e-postanıza veya mağaza sisteminize bağlıyor, sonraki işe ancak ondan sonra geçiyoruz.',
+      ],
+      features: [
+        { title: 'Yapay Zekâ Chatbotları & Site Asistanları', desc: 'Kendi içeriğinizden yanıtlar: çalışma saatleri, fiyatlar, hizmetler, menü. Ziyaretçinin dilinde ve bir insana ulaşmanın net yoluyla.' },
+        { title: 'Yapay Zekâ Telefon Asistanları', desc: 'Kimse açamadığında aramayı yanıtlar: isteği not eder, masa veya randevu ayırır ve özeti size gönderir.' },
+        { title: 'E-posta & WhatsApp Ajanları', desc: 'Gelen talepleri okur, ayırır, yanıtı hazırlar ve onayınıza sunar.' },
+        { title: 'Süreç Otomasyonu', desc: 'Teklifler, faturalar, hatırlatmalar ve programlar arası veri aktarımı kopyala-yapıştır yerine kendiliğinden yürür.' },
+        { title: 'Şirket Bilgisinde Arama', desc: 'Ekibiniz soruyu sorar, yanıtı kendi belgelerinizden kaynağıyla birlikte alır.' },
+        { title: 'Yazılımınızın İçinde Yapay Zekâ', desc: 'Web sitelerine, portallara ve uygulamalara yapay zekâ işlevleri ekliyoruz; mevcut olanlara da, sizin için geliştirdiklerimize de.' },
+      ],
+      process: [
+        { title: 'Doğru İşi Bulmak', desc: 'Ücretsiz ön görüşmede bir ajanın size en çok zaman kazandıracağı tekrarlayan işi arıyoruz. Basit bir otomasyon yetiyorsa bunu söylüyoruz.' },
+        { title: 'Geliştirme & Test', desc: 'Ajanı sizin içeriğinizle geliştiriyor ve işletmenizden gerçek örneklerle test ediyoruz; reddetmesi veya devretmesi gerekenler dahil.' },
+        { title: 'Yayın & Takip', desc: 'Her adımda sizin onayınızla başlar. Kendini kanıtladıkça ona daha fazla alan açarsınız, biz de ayarlamaya devam ederiz.' },
+      ],
+      faq: [
+        { q: 'Chatbot ile yapay zekâ ajanı arasındaki fark nedir?', a: 'Chatbot yanıtlar, yapay zekâ ajanı iş yapar. Chatbot misafire çalışma saatlerini söyler; ajan takvimi kontrol eder, masayı ayırır ve onayı gönderir. Teknik olarak ikisi de bir dil modeli kullanır, ajanın ayrıca takvim, e-posta veya mağaza sistemi gibi araçlara erişimi vardır.' },
+        { q: 'Bir yapay zekâ ajanının maliyeti nedir?', a: 'Kaç sisteme bağlanacağına ve ne kadarına kendi başına karar vereceğine bağlıdır. İki kalem vardır: tek seferlik geliştirme ve yapay zekâ modeli ile barındırma için süregelen giderler. İkisi de iş başlamadan önce aldığınız yazılı teklifte yer alır.' },
+        { q: 'Yapay zekâ ajanı DSGVO\'ya (GDPR) uygun mu?', a: 'Öyle planlanırsa olabilir: yalnızca işin gerektirdiği veriler, sürece dahil her sağlayıcıyla veri işleme sözleşmesi ve mümkün olan her yerde AB içinde işleme. Bu noktaları geliştirmeden önce netleştiriyoruz, gizlilik metniniz de buna göre güncelleniyor.' },
+        { q: 'Müşterilere yapay zekâ ile konuştuklarını söylemem gerekir mi?', a: 'Evet. AB Yapay Zekâ Yasası (Madde 50), 2 Ağustos 2026\'dan beri açıkça belli olmadığı sürece insanların bir yapay zekâ sistemiyle iletişim kurduklarında bilgilendirilmesini zorunlu kılıyor. Ajanlarımız ilk mesajda veya telefondaki ilk cümlede kendilerini yapay zekâ olarak tanıtır.' },
+        { q: 'Yapay zekâ yanıtı bilmediğinde ne olur?', a: 'Bunu söyler ve o ana kadarki görüşmeyle birlikte bir insana devreder. Ajanın hangi konuları asla tek başına ele almayacağını birlikte belirliyoruz; örneğin şikâyetler, iadeler veya hukuki sorular.' },
+      ],
+      ctaTitle: 'Hangi işi devretmek istersiniz?',
+      ctaText: 'Sürekli tekrarlanan bir işi anlatın. Doğru yanıtın bir yapay zekâ ajanı mı, basit bir otomasyon mu, yoksa hiçbiri mi olduğunu size dürüstçe söyleyelim.',
+      relatedWorkIds: ['medisade', 'esimurg', 'sera'],
+    },
+  },
   'digital-menus': {
     en: {
-      metaTitle: '1618 Digital | QR Code Menus & Digital Menu Boards Berlin',
+      metaTitle: 'QR Code Menus & Digital Menu Boards Berlin | 1618 Digital',
       metaDescription:
         'QR code menus and animated TV menu boards for cafés and restaurants in Berlin. Multilingual, with allergens, updated everywhere from one source.',
       overline: 'DIGITAL MENUS',
       h1: 'QR Code Menus & Digital Menu Boards in Berlin',
+      summary:
+        'A QR code menu is a menu that guests open in their phone\'s browser by scanning a code at the table, without an app or login. 1618 Digital builds QR code menus and animated TV menu boards for cafés, restaurants and bars in Berlin, both fed from the same data: a new price or a sold-out dish is changed once and appears on every table and every screen. Allergens and several languages are included, and the TV you already own is usually enough.',
       intro: [
         'A printed menu is out of date the day a price changes. We build digital menus for cafés, restaurants and bars: a QR code menu guests open on their own phone at the table, and animated menu boards that run on the TV screen above your counter.',
         'Both draw on the same menu data, so one change to a dish or a price shows up on every table and every screen at once — in German, English, Turkish or whichever languages your guests speak.',
@@ -154,11 +281,13 @@ export const serviceContent: Record<string, Record<Lang, ServicePageContent>> = 
       relatedWorkIds: ['taka'],
     },
     de: {
-      metaTitle: '1618 Digital | QR-Code-Speisekarte & digitale Menüboards Berlin',
+      metaTitle: 'Digitale Speisekarte & QR-Code-Speisekarte | 1618 Digital',
       metaDescription:
         'QR-Code-Speisekarten und animierte TV-Menüboards für Cafés und Restaurants in Berlin. Mehrsprachig, mit Allergenen, aus einer Quelle überall aktuell.',
       overline: 'DIGITALE MENÜS',
       h1: 'QR-Code-Speisekarten & digitale Menüboards in Berlin',
+      summary:
+        'Eine digitale Speisekarte per QR-Code öffnen Gäste am Tisch im Browser ihres Handys, ohne App und ohne Login. 1618 Digital baut QR-Code-Speisekarten und animierte TV-Menüboards für Cafés, Restaurants und Bars in Berlin, beide aus derselben Datenquelle: Ein neuer Preis oder ein ausverkauftes Gericht wird einmal geändert und erscheint an jedem Tisch und auf jedem Bildschirm. Allergene und mehrere Sprachen sind enthalten, und meist genügt der Fernseher, den Sie schon haben.',
       intro: [
         'Eine gedruckte Karte ist veraltet, sobald sich ein Preis ändert. Wir bauen digitale Menüs für Cafés, Restaurants und Bars: eine QR-Code-Speisekarte, die Gäste am Tisch auf dem eigenen Handy öffnen, und animierte Menüboards für den Bildschirm über Ihrer Theke.',
         'Beide greifen auf dieselben Menüdaten zu — eine Änderung an Gericht oder Preis erscheint sofort auf jedem Tisch und jedem Bildschirm, auf Deutsch, Englisch, Türkisch oder in den Sprachen Ihrer Gäste.',
@@ -186,11 +315,13 @@ export const serviceContent: Record<string, Record<Lang, ServicePageContent>> = 
       relatedWorkIds: ['taka'],
     },
     tr: {
-      metaTitle: '1618 Digital | QR Kod Menü & Dijital Menü Panoları Berlin',
+      metaTitle: 'QR Kod Menü & Dijital Menü Panosu Berlin | 1618 Digital',
       metaDescription:
         'Berlin\'deki kafe ve restoranlar için QR kod menüler ve animasyonlu TV menü panoları. Çok dilli, alerjen bilgili, tek kaynaktan her yerde güncel.',
       overline: 'DİJİTAL MENÜLER',
       h1: 'Berlin\'de QR Kod Menüler & Dijital Menü Panoları',
+      summary:
+        'QR kod menü, misafirlerin masadaki kodu okutarak telefonunun tarayıcısında açtığı, uygulama ve giriş gerektirmeyen menüdür. 1618 Digital, Berlin\'deki kafe, restoran ve barlar için aynı veriden beslenen QR kod menüler ve animasyonlu TV menü panoları hazırlar: yeni bir fiyat veya tükenen bir yemek bir kez değiştirilir, her masada ve her ekranda görünür. Alerjenler ve birden fazla dil dahildir; çoğu zaman elinizdeki televizyon yeterlidir.',
       intro: [
         'Basılı bir menü, bir fiyat değiştiği gün eskir. Kafe, restoran ve barlar için dijital menüler yapıyoruz: misafirlerin masada kendi telefonlarıyla açtığı bir QR kod menü ve tezgâhınızın üstündeki TV ekranında dönen animasyonlu menü panoları.',
         'İkisi de aynı menü verisini kullanır — bir yemekte veya fiyatta yapılan değişiklik aynı anda her masada ve her ekranda görünür; Almanca, İngilizce, Türkçe ya da misafirlerinizin konuştuğu dillerde.',
@@ -220,11 +351,13 @@ export const serviceContent: Record<string, Record<Lang, ServicePageContent>> = 
   },
   'video-drone-production': {
     en: {
-      metaTitle: '1618 Digital | Video & Drone Production Berlin',
+      metaTitle: 'Video & Drone Production Berlin | 1618 Digital',
       metaDescription:
         'Video production, aerial drone footage and DaVinci Resolve color grading for brands and businesses in Berlin — trailers, ads and storytelling.',
       overline: 'PRODUCTION',
       h1: 'Video & Drone Production in Berlin',
+      summary:
+        '1618 Digital produces brand films, product videos, trailers, ads and licensed drone footage for companies in Berlin. Concept, shooting, editing, sound and colour grading in DaVinci Resolve all stay in one team. You receive the film in every format your channels need: 16:9 for web and YouTube, 9:16 for Reels and TikTok, broadcast masters on request.',
       intro: [
         'We produce high-end video content for brands that need more than a phone-shot reel: aerial drone footage, product and brand films, and trailers that make your business look as good as it performs.',
         'Every project goes through professional color grading in DaVinci Resolve, giving footage a consistent, professional look — whether it\'s an aerial shot of your facility, a product launch teaser, or a full brand story built for ads and social media.',
@@ -252,11 +385,13 @@ export const serviceContent: Record<string, Record<Lang, ServicePageContent>> = 
       relatedWorkIds: ['impulse'],
     },
     de: {
-      metaTitle: '1618 Digital | Video- & Drohnenproduktion Berlin',
+      metaTitle: 'Videoproduktion & Drohnenaufnahmen Berlin | 1618 Digital',
       metaDescription:
         'Videoproduktion, Drohnenaufnahmen und DaVinci Resolve Color Grading für Marken und Unternehmen in Berlin — Trailer, Werbespots und Storytelling.',
       overline: 'PRODUKTION',
       h1: 'Video- & Drohnenproduktion in Berlin',
+      summary:
+        '1618 Digital produziert Imagefilme, Produktvideos, Trailer, Werbespots und lizenzierte Drohnenaufnahmen für Unternehmen in Berlin. Konzept, Dreh, Schnitt, Ton und Color Grading in DaVinci Resolve bleiben in einem Team. Sie erhalten den Film in allen Formaten, die Ihre Kanäle brauchen: 16:9 für Website und YouTube, 9:16 für Reels und TikTok, sendefähige Master auf Anfrage.',
       intro: [
         'Wir produzieren hochwertigen Videocontent für Marken, die mehr brauchen als ein Handy-Reel: Drohnenaufnahmen, Produkt- und Markenfilme sowie Trailer, die Ihr Unternehmen so gut aussehen lassen, wie es performt.',
         'Jedes Projekt durchläuft professionelles Color Grading in DaVinci Resolve für einen konsistenten, professionellen Look — ob Luftaufnahme Ihres Standorts, Teaser für einen Produktlaunch oder komplette Markengeschichte für Ads und Social Media.',
@@ -284,11 +419,13 @@ export const serviceContent: Record<string, Record<Lang, ServicePageContent>> = 
       relatedWorkIds: ['impulse'],
     },
     tr: {
-      metaTitle: '1618 Digital | Video & Drone Prodüksiyon Berlin',
+      metaTitle: 'Berlin Video & Drone Çekimi | 1618 Digital',
       metaDescription:
         'Berlin\'de markalar ve işletmeler için video prodüksiyon, drone çekimi ve DaVinci Resolve renk düzenleme — fragman, reklam ve hikaye anlatımı.',
       overline: 'PRODÜKSİYON',
       h1: 'Berlin\'de Video & Drone Prodüksiyon',
+      summary:
+        '1618 Digital, Berlin\'deki şirketler için marka filmleri, ürün videoları, tanıtım ve reklam filmleri ile lisanslı drone çekimleri yapar. Konsept, çekim, kurgu, ses ve DaVinci Resolve ile renk düzenleme tek ekipte kalır. Filmi kanallarınızın ihtiyaç duyduğu her formatta alırsınız: web ve YouTube için 16:9, Reels ve TikTok için 9:16, istek üzerine yayın kalitesinde master.',
       intro: [
         'Telefonla çekilmiş bir videodan fazlasına ihtiyaç duyan markalar için üst düzey video içerikleri üretiyoruz: drone çekimleri, ürün ve marka filmleri ile işletmenizi performansı kadar iyi gösteren fragmanlar.',
         'Her proje, DaVinci Resolve\'de profesyonel renk düzenlemesinden geçer ve tutarlı, profesyonel bir görünüm kazanır — tesisinizin havadan görüntüsü, bir ürün lansmanı teaser\'ı ya da reklam ve sosyal medya için tam bir marka hikayesi olsun fark etmez.',
@@ -319,11 +456,13 @@ export const serviceContent: Record<string, Record<Lang, ServicePageContent>> = 
 
   'wedding-event-films': {
     en: {
-      metaTitle: '1618 Digital | Wedding & Event Films Berlin',
+      metaTitle: 'Wedding & Event Films Berlin | 1618 Digital',
       metaDescription:
         'Emotional wedding and event films in Berlin. Full-day coverage, drone shots and film-quality editing that captures every moment.',
       overline: 'WEDDINGS & EVENTS',
       h1: 'Wedding & Event Films in Berlin',
+      summary:
+        '1618 Digital films weddings and corporate events in Berlin, across Germany and abroad, with full-day coverage, several camera angles and drone shots of the venue. Highlight films are usually delivered within 4–6 weeks, with an earlier teaser on request. Photo and video can be booked together, and the team speaks German, English and Turkish.',
       intro: [
         'Your wedding day happens once — we film it like the story it deserves. From getting-ready shots to the last dance, we capture the real, emotional moments in high resolution and give them the color and pacing of a film, not a home video.',
         'The same care goes into corporate and private events: conferences, launches, and celebrations filmed with a documentary eye and delivered as a polished highlight film your team or family will actually rewatch.',
@@ -351,11 +490,13 @@ export const serviceContent: Record<string, Record<Lang, ServicePageContent>> = 
       relatedWorkIds: [],
     },
     de: {
-      metaTitle: '1618 Digital | Hochzeits- & Eventfilme Berlin',
+      metaTitle: 'Hochzeitsfilm & Hochzeitsvideo Berlin | 1618 Digital',
       metaDescription:
         'Emotionale Hochzeits- und Eventfilme in Berlin. Ganztägige Begleitung, Drohnenaufnahmen und Schnitt in Filmqualität, der jeden Moment einfängt.',
       overline: 'HOCHZEITEN & EVENTS',
       h1: 'Hochzeits- & Eventfilme in Berlin',
+      summary:
+        '1618 Digital filmt Hochzeiten und Firmenevents in Berlin, in ganz Deutschland und im Ausland, mit ganztägiger Begleitung, mehreren Kamerawinkeln und Drohnenaufnahmen der Location. Der Hochzeitsfilm als Höhepunktfilm ist in der Regel nach 4–6 Wochen fertig, ein Teaser auf Anfrage früher. Foto und Video lassen sich zusammen buchen, und das Team spricht Deutsch, Englisch und Türkisch.',
       intro: [
         'Ihr Hochzeitstag passiert einmal — wir filmen ihn wie die Geschichte, die er verdient. Vom Getting-Ready bis zum letzten Tanz halten wir die echten, emotionalen Momente in hoher Auflösung fest und geben ihnen die Farbgebung und den Rhythmus eines Films, kein Home-Video.',
         'Dieselbe Sorgfalt gilt für Firmen- und private Events: Konferenzen, Launches und Feiern, mit dokumentarischem Blick gefilmt und als polierter Höhepunktfilm geliefert, den Ihr Team oder Ihre Familie wirklich wieder ansieht.',
@@ -383,11 +524,13 @@ export const serviceContent: Record<string, Record<Lang, ServicePageContent>> = 
       relatedWorkIds: [],
     },
     tr: {
-      metaTitle: '1618 Digital | Düğün & Etkinlik Filmleri Berlin',
+      metaTitle: 'Berlin Düğün Çekimi & Etkinlik Filmi | 1618 Digital',
       metaDescription:
         'Berlin\'de duygusal düğün ve etkinlik filmleri. Tüm gün çekim, drone görüntüleri ve her anı yakalayan film kalitesinde kurgu.',
       overline: 'DÜĞÜN & ETKİNLİK',
       h1: 'Berlin\'de Düğün & Etkinlik Filmleri',
+      summary:
+        '1618 Digital, Berlin\'de, tüm Almanya\'da ve yurt dışında düğünleri ve kurumsal etkinlikleri tam gün takip, birden fazla kamera açısı ve mekânın drone görüntüleriyle filme alır. Öne çıkanlar filmi genellikle 4–6 hafta içinde teslim edilir, istek üzerine daha erken bir teaser hazırlanır. Fotoğraf ve video birlikte alınabilir; ekip Almanca, İngilizce ve Türkçe konuşur.',
       intro: [
         'Düğün gününüz bir kez yaşanır — onu hak ettiği hikaye gibi çekiyoruz. Hazırlıktan son dansa kadar gerçek, duygusal anları yüksek çözünürlükte yakalıyor ve onlara ev videosu değil, bir filmin rengini ve temposunu veriyoruz.',
         'Aynı özeni kurumsal ve özel etkinliklere de gösteriyoruz: konferanslar, lansmanlar ve kutlamalar belgesel bakış açısıyla çekilip, ekibinizin veya ailenizin gerçekten tekrar izleyeceği cilalı bir özet filme dönüştürülüyor.',
@@ -418,11 +561,13 @@ export const serviceContent: Record<string, Record<Lang, ServicePageContent>> = 
 
   'social-media-marketing': {
     en: {
-      metaTitle: '1618 Digital | Social Media Marketing & Content Berlin',
+      metaTitle: 'Social Media Marketing & Content Berlin | 1618 Digital',
       metaDescription:
         'Social media content strategy, short-form video and growth packages for Instagram and TikTok — planned and produced by 1618 Digital in Berlin.',
       overline: 'SOCIAL & CONTENT',
       h1: 'Social Media Marketing & Content Production',
+      summary:
+        '1618 Digital plans, films and edits short-form video for Instagram and TikTok for restaurants, brands and local businesses. Typical monthly plans include 4 to 12 videos, from content strategy to the finished, subtitled edit. Posting and community management can be added on request.',
       intro: [
         'Consistent, high-quality content is what turns a social profile into a real growth channel. We plan, film and edit short-form video and content packages for Instagram and TikTok that are built around what your specific audience actually engages with.',
         'From a single campaign to an ongoing monthly content package, we handle strategy, filming and editing so you get a steady stream of publish-ready content instead of a one-off video that goes quiet after a week.',
@@ -450,11 +595,13 @@ export const serviceContent: Record<string, Record<Lang, ServicePageContent>> = 
       relatedWorkIds: [],
     },
     de: {
-      metaTitle: '1618 Digital | Social-Media-Marketing & Content Berlin',
+      metaTitle: 'Social Media Agentur Berlin: Content & Reels | 1618 Digital',
       metaDescription:
         'Social-Media-Content-Strategie, Kurzvideos und Wachstumspakete für Instagram und TikTok — geplant und produziert von 1618 Digital in Berlin.',
       overline: 'SOCIAL & CONTENT',
       h1: 'Social-Media-Marketing & Content-Produktion',
+      summary:
+        '1618 Digital plant, dreht und schneidet Kurzvideos für Instagram und TikTok, für Restaurants, Marken und lokale Unternehmen in Berlin. Typische Monatspakete umfassen 4 bis 12 Videos, von der Content-Strategie bis zum fertigen Schnitt mit Untertiteln. Posting und Community-Management kommen auf Wunsch dazu.',
       intro: [
         'Konsistenter, hochwertiger Content macht aus einem Social-Profil einen echten Wachstumskanal. Wir planen, drehen und schneiden Kurzvideos und Content-Pakete für Instagram und TikTok, die genau auf das ausgerichtet sind, womit Ihre Zielgruppe wirklich interagiert.',
         'Von einer einzelnen Kampagne bis zum laufenden Monatspaket übernehmen wir Strategie, Dreh und Schnitt — für einen stetigen Strom veröffentlichungsbereiten Contents statt eines einzelnen Videos, das nach einer Woche verstummt.',
@@ -482,11 +629,13 @@ export const serviceContent: Record<string, Record<Lang, ServicePageContent>> = 
       relatedWorkIds: [],
     },
     tr: {
-      metaTitle: '1618 Digital | Sosyal Medya Pazarlama & İçerik Berlin',
+      metaTitle: 'Berlin Sosyal Medya Yönetimi & İçerik | 1618 Digital',
       metaDescription:
         'Instagram ve TikTok için sosyal medya içerik stratejisi, kısa video ve büyüme paketleri — Berlin\'de 1618 Digital tarafından planlanır ve üretilir.',
       overline: 'SOSYAL & İÇERİK',
       h1: 'Sosyal Medya Pazarlama & İçerik Prodüksiyonu',
+      summary:
+        '1618 Digital, restoranlar, markalar ve yerel işletmeler için Instagram ve TikTok videolarını planlar, çeker ve kurgular. Tipik aylık paketler, içerik stratejisinden altyazılı son kurguya kadar 4 ile 12 arasında video içerir. Paylaşım ve topluluk yönetimi istek üzerine eklenebilir.',
       intro: [
         'Tutarlı, kaliteli içerik, bir sosyal medya profilini gerçek bir büyüme kanalına dönüştüren şeydir. Hedef kitlenizin gerçekten etkileşime girdiği şeyler etrafında kurgulanmış, Instagram ve TikTok için kısa video ve içerik paketleri planlıyor, çekiyor ve kurguluyoruz.',
         'Tek bir kampanyadan devam eden aylık içerik paketine kadar strateji, çekim ve kurguyu biz üstleniyoruz; böylece bir hafta sonra sessizleşen tek bir video yerine, yayına hazır sürekli bir içerik akışına sahip oluyorsunuz.',
@@ -517,11 +666,13 @@ export const serviceContent: Record<string, Record<Lang, ServicePageContent>> = 
 
   'travel-films-journals': {
     en: {
-      metaTitle: '1618 Digital | Travel Films & Digital Travel Journals',
+      metaTitle: 'Travel Films & Digital Travel Journals | 1618 Digital',
       metaDescription:
         'Cinematic travel films with drone footage, plus a QR-linked digital travel journal with route, map and highlights. For honeymoons, hotels and tour operators.',
       overline: 'TRAVEL FILMS & JOURNALS',
       h1: 'Travel Films & Digital Travel Journals',
+      summary:
+        'A travel film with a digital journal is a 2–4 minute film of your trip plus a web page with route, map, highlights and photos, opened through a printed QR card. 1618 Digital shoots in Germany, Europe and Turkey for couples on honeymoon, families, boutique hotels and tour operators. The journal page stays online for at least two years, and you keep all files.',
       intro: [
         'A trip deserves more than a camera roll nobody opens again. We film your journey with the same craft as a commercial — golden-hour light, drone shots, one consistent colour grade and real sound — and edit it into a short film with a beginning, a turn and an ending.',
         'Every film comes with a digital travel journal: an elegant page behind a QR code on a printed card, holding the route, the map, the best frames and the film itself. It is a keepsake you can hand to family, and a guide your guests or customers can actually follow.',
@@ -549,11 +700,13 @@ export const serviceContent: Record<string, Record<Lang, ServicePageContent>> = 
       relatedWorkIds: [],
     },
     de: {
-      metaTitle: '1618 Digital | Reisefilme & digitale Reisetagebücher',
+      metaTitle: 'Reisefilme & digitale Reisetagebücher | 1618 Digital',
       metaDescription:
         'Kinoreife Reisefilme mit Drohnenaufnahmen und ein digitales Reisetagebuch per QR-Code mit Route, Karte und Highlights. Für Flitterwochen, Hotels und Reiseveranstalter.',
       overline: 'REISEFILME & REISETAGEBÜCHER',
       h1: 'Reisefilme & digitale Reisetagebücher',
+      summary:
+        'Ein Reisefilm mit digitalem Reisetagebuch besteht aus einem 2–4-minütigen Film Ihrer Reise und einer Webseite mit Route, Karte, Highlights und Fotos, die sich über eine gedruckte QR-Karte öffnet. 1618 Digital dreht in Deutschland, Europa und der Türkei für Paare auf Hochzeitsreise, Familien, Boutique-Hotels und Reiseveranstalter. Die Tagebuch-Seite bleibt mindestens zwei Jahre online, alle Dateien gehören Ihnen.',
       intro: [
         'Eine Reise verdient mehr als eine Kamerarolle, die niemand mehr öffnet. Wir filmen Ihre Reise mit dem Handwerk eines Werbefilms — Licht der goldenen Stunde, Drohnenaufnahmen, ein durchgehendes Color Grading und echter Ton — und schneiden daraus einen kurzen Film mit Anfang, Wendung und Ende.',
         'Zu jedem Film gehört ein digitales Reisetagebuch: eine elegante Seite hinter einem QR-Code auf einer gedruckten Karte, mit Route, Karte, den besten Bildern und dem Film selbst. Ein Andenken für die Familie und ein Reiseführer, dem Ihre Gäste oder Kunden wirklich folgen können.',
@@ -581,11 +734,13 @@ export const serviceContent: Record<string, Record<Lang, ServicePageContent>> = 
       relatedWorkIds: [],
     },
     tr: {
-      metaTitle: '1618 Digital | Seyahat Filmleri & Dijital Gezi Defterleri',
+      metaTitle: 'Seyahat Filmleri & Dijital Gezi Defterleri | 1618 Digital',
       metaDescription:
         'Drone çekimli sinematik seyahat filmleri ve rota, harita ve öne çıkan anları içeren QR kodlu dijital gezi defteri. Balayı, oteller ve tur operatörleri için.',
       overline: 'SEYAHAT FİLMLERİ & GEZİ DEFTERİ',
       h1: 'Seyahat Filmleri & Dijital Gezi Defterleri',
+      summary:
+        'Dijital gezi defterli seyahat filmi, seyahatinizin 2–4 dakikalık filminden ve basılı bir QR kartla açılan, rota, harita, öne çıkanlar ve fotoğrafların bulunduğu bir web sayfasından oluşur. 1618 Digital; balayı çiftleri, aileler, butik oteller ve tur operatörleri için Almanya\'da, Avrupa\'da ve Türkiye\'de çekim yapar. Defter sayfası en az iki yıl yayında kalır, tüm dosyalar size teslim edilir.',
       intro: [
         'Bir gezi, kimsenin tekrar açmadığı bir kamera rulosundan fazlasını hak ediyor. Yolculuğunuzu bir reklam filmi özeniyle çekiyoruz — altın saat ışığı, drone planları, tutarlı bir renk dili ve gerçek ses — ve başı, dönüşü ve sonu olan kısa bir filme dönüştürüyoruz.',
         'Her filmle birlikte dijital bir gezi defteri geliyor: basılı bir kartın üzerindeki QR kodun arkasında rota, harita, en iyi kareler ve filmin kendisini barındıran zarif bir sayfa. Ailenize hediye edebileceğiniz bir hatıra ve misafirlerinizin ya da müşterilerinizin gerçekten takip edebileceği bir rehber.',

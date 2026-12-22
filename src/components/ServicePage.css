@@ -33,12 +33,20 @@
   color: var(--accent-silver);
 }
 
+/* Also the plain page head of the blog and contact pages: only the split
+   variant (copy | photo) is a grid, or their headline lands in the
+   narrow photo column. */
 .service-hero {
+  max-width: 980px;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.service-hero-split {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: clamp(2rem, 5vw, 4.5rem);
   align-items: center;
-  margin-bottom: clamp(3rem, 6vw, 5rem);
+  max-width: none;
 }
 
 .service-hero-copy {
@@ -125,7 +133,7 @@
 }
 
 @media (max-width: 900px) {
-  .service-hero {
+  .service-hero-split {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -186,6 +194,20 @@
   margin-bottom: 1.5rem;
 }
 
+/* A saffron rule in the margin marks the answer, as in an editorial. */
+.service-summary {
+  max-width: 860px;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+  padding-left: clamp(1.1rem, 3vw, 2rem);
+  border-left: 2px solid var(--accent-gold-soft);
+}
+
+.service-summary p {
+  font-size: clamp(1.02rem, 1.5vw, 1.2rem);
+  line-height: 1.7;
+  color: var(--text-main);
+}
+
 /* A ruled sheet, like the homepage's service grid: tiles share hairlines
    instead of floating as separate cards. The grid draws top and left,
    each tile right and bottom, so rows of any length close cleanly. */
@@ -201,9 +223,17 @@
   position: relative;
   min-width: 0;
   padding: 1.9rem 1.75rem 2.1rem;
+  color: inherit;
+  text-decoration: none;
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   transition: background 0.45s var(--ease-premium), color 0.45s var(--ease-premium);
+}
+
+/* Contact tiles lead with an icon where the service tiles have a number. */
+.service-feature-card > svg {
+  display: block;
+  margin-bottom: 1.4rem;
 }
 
 .service-feature-num {

@@ -298,6 +298,30 @@
   }
 }
 
+/* When the tiles would leave one alone in the last row, the first one
+   takes a full row instead, photo beside text, and leads the sheet. Works
+   for any number of services without touching the markup. */
+@media (min-width: 1101px) {
+  .svc-cell:first-child:nth-last-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
+  .svc-cell:first-child:nth-last-child(3n + 1) .svc-tile {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+  .svc-cell:first-child:nth-last-child(3n + 1) .svc-media {
+    aspect-ratio: 2 / 1;
+    border-bottom: 0;
+    border-right: var(--rule);
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1100px) {
+  .svc-cell:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 1100px) {
   .svc-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

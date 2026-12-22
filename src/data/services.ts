@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { Globe, QrCode, Video, Camera, Smartphone, Plane } from 'lucide-react';
+import { Bot, Globe, QrCode, Video, Camera, Smartphone, Plane } from 'lucide-react';
 import type { ContactTopic } from '../utils/contactTopic';
 
 /**
@@ -52,6 +52,18 @@ export const services: ServiceMeta[] = [
     image: '/solutions/dashboard-640.webp',
     imageAltKey: 'service_web_img_alt',
     contactTopic: 'website',
+  },
+  {
+    slug: 'ai-agents-automation',
+    icon: Bot,
+    glowColor: '#e0a42a',
+    tags: ['AI Agents', 'Chatbots', 'Automation'],
+    titleKey: 'service_ai_title',
+    descKey: 'service_ai_desc',
+    group: 'software',
+    image: '/solutions/automation-640.webp',
+    imageAltKey: 'service_ai_img_alt',
+    contactTopic: 'ai',
   },
   {
     slug: 'digital-menus',

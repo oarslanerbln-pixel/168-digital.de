@@ -19,6 +19,16 @@ const glyphs: Record<string, JSX.Element> = {
       <path className="g-saffron" d="M0,56 A56,56 0 0 1 56,0 L56,56Z" />
     </>
   ),
+  // AI agents: one mind, three tools it can reach.
+  'ai-agents-automation': (
+    <>
+      <path className="g-line" d="M28,28 L8,8 M28,28 L48,8 M28,28 L28,50" />
+      <rect className="g-ink" x="0" y="0" width="16" height="16" />
+      <rect className="g-ink" x="40" y="0" width="16" height="16" />
+      <rect className="g-ink" x="20" y="40" width="16" height="16" />
+      <circle className="g-saffron" cx="28" cy="26" r="11" />
+    </>
+  ),
   // Menus: a board divided in Fibonacci panels.
   'digital-menus': (
     <>

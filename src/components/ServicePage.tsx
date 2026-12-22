@@ -49,7 +49,7 @@ import { playClick, playTick } from '../utils/audio';
    picture of it.
    ════════════════════════════════════════════════════════════════ */
 
-const useEntrance = createEntrance('.service-hero');
+const useEntrance = createEntrance('.service-hero-split');
 const delay = (d: string) => ({ '--d': d }) as CSSProperties;
 const trustKeys = ['hero_trust_1', 'hero_trust_2', 'hero_trust_3'];
 
@@ -88,7 +88,10 @@ export default function ServicePage() {
       '@type': 'Service',
       name: content.h1,
       serviceType: t(service.titleKey),
-      description: content.metaDescription,
+      '@id': `${absolute(`/${service.slug}`)}#service`,
+      description: content.summary,
+      inLanguage: lang,
+      availableLanguage: ['de', 'en', 'tr'],
       provider: { '@id': `${SITE_URL}/#business` },
       // Berlin in person, Germany remotely — as the homepage FAQ says.
       areaServed: [
@@ -137,7 +140,7 @@ export default function ServicePage() {
           <span className="current">{t(service.titleKey)}</span>
         </nav>
 
-        <div className={`service-hero ${entrance}`}>
+        <div className={`service-hero service-hero-split ${entrance}`}>
           <div className="service-hero-copy">
             <span className="service-overline hero-rise" style={delay('0s')}>{content.overline}</span>
             <MaskedHeadline className="service-h1" parts={[{ text: content.h1 }]} />
@@ -204,6 +207,14 @@ export default function ServicePage() {
               ))}
             </span>
           </figure>
+        </div>
+
+        {/* The page in one quotable paragraph (see `summary` in
+            serviceContent.ts): for readers who skim, and for search
+            engines and AI assistants that quote a passage, not a page. */}
+        <div className="service-summary">
+          <h2 className="service-section-heading">{t('svc_summary_heading')}</h2>
+          <p>{content.summary}</p>
         </div>
 
         {/* Menu boards are bought on sight: show the screen running before

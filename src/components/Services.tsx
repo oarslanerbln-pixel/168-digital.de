@@ -54,7 +54,7 @@ function ServiceTile({ service, index }: { service: ServiceMeta; index: number }
       <article className="svc-tile" onMouseEnter={playTick}>
         <div className={`svc-media${service.imageFrame === 'phone' ? ' svc-media-phone' : ''}`}>
           {/* The title beside it names the service, hence alt="". */}
-          <img src={service.image} alt="" loading="lazy" decoding="async" className="svc-img" />
+          <img src={service.image} srcSet={service.image.endsWith('-640.webp') ? `${service.image} 640w, ${service.image.replace('-640.webp', '-1080.webp')} 1080w` : undefined} sizes={index === 0 ? '(min-width: 1101px) 820px, 92vw' : '(min-width: 1101px) 400px, 92vw'} alt="" loading="lazy" decoding="async" className="svc-img" />
           <span className="svc-stamp">
             <ServiceGlyph slug={service.slug} size={40} />
           </span>
