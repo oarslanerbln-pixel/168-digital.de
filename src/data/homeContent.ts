@@ -79,6 +79,7 @@ export const homeContent: Record<Lang, HomeContent> = {
     ],
     faq: [
       { q: 'Was kostet eine Website oder Software bei 1618 Digital?', a: 'Das hängt vom Umfang ab. Nach einem kostenlosen Erstgespräch erhalten Sie ein schriftliches Angebot mit festem Umfang und Preis – bevor die Arbeit beginnt. Eine fokussierte Landingpage ist deutlich günstiger als ein individuelles Buchungs- oder Kundenportal.' },
+      { q: 'Baut ihr auch KI-Agenten und Chatbots?', a: 'Ja. 1618 Digital entwickelt KI-Agenten, Chatbots, Telefonassistenten und Automatisierungen, die Anfragen beantworten, Termine buchen oder Angebote vorbereiten. Sie werden mit Ihren vorhandenen Programmen verbunden und übergeben an einen Menschen, sobald es nötig ist.' },
       { q: 'Wie lange dauert ein Projekt?', a: 'Eine fokussierte Landingpage dauert in der Regel 2–3 Wochen, eine Business-Plattform oder ein individuelles System 6–10 Wochen – je nach Umfang und wie schnell Inhalte und Feedback vorliegen.' },
       { q: 'Für welche Unternehmen arbeitet 1618 Digital?', a: 'Vor allem für Restaurants, Cafés, Eventbetriebe und lokale Dienstleister in Berlin – von Einzelunternehmen bis zum Mittelstand. Viele unserer Kunden suchen ein Team, das Deutsch, Englisch und Türkisch spricht.' },
       { q: 'Können wir Inhalte später selbst ändern?', a: 'Ja. Speisekarten, Preise, Termine und Texte lassen sich so aufbauen, dass Sie sie selbst pflegen. Wenn Sie das lieber abgeben, übernehmen wir die Pflege für Sie.' },
@@ -132,6 +133,7 @@ export const homeContent: Record<Lang, HomeContent> = {
     ],
     faq: [
       { q: 'How much does a website or software project with 1618 Digital cost?', a: 'It depends on scope. After a free intro call you receive a written quote with a fixed scope and price — before any work begins. A focused landing page costs considerably less than a custom booking system or customer portal.' },
+      { q: 'Do you also build AI agents and chatbots?', a: 'Yes. 1618 Digital builds AI agents, chatbots, phone assistants and automations that answer enquiries, book appointments or prepare quotes. They connect to the tools you already use and hand over to a person whenever that is needed.' },
       { q: 'How long does a project take?', a: 'A focused landing page typically takes 2–3 weeks; a business platform or custom system 6–10 weeks, depending on scope and how quickly content and feedback come in.' },
       { q: 'What kind of businesses does 1618 Digital work for?', a: 'Mostly restaurants, cafés, event businesses and local service providers in Berlin — from sole traders to mid-sized companies. Many of our clients want a team that speaks German, English and Turkish.' },
       { q: 'Can we update the content ourselves later?', a: 'Yes. Menus, prices, appointments and texts can be set up so you maintain them yourself. If you would rather hand that off, we take care of it for you.' },
@@ -185,6 +187,7 @@ export const homeContent: Record<Lang, HomeContent> = {
     ],
     faq: [
       { q: '1618 Digital ile bir web sitesi ya da yazılım ne kadara mal olur?', a: 'Kapsama bağlı. Ücretsiz ön görüşmeden sonra, iş başlamadan önce kapsamı ve fiyatı belli yazılı bir teklif alırsınız. Odaklı bir landing page, özel bir rezervasyon sistemi ya da müşteri portalından çok daha uygundur.' },
+      { q: 'Yapay zekâ ajanı ve chatbot da geliştiriyor musunuz?', a: 'Evet. 1618 Digital; soruları yanıtlayan, randevu alan veya teklif hazırlayan yapay zekâ ajanları, chatbotlar, telefon asistanları ve otomasyonlar geliştirir. Bunlar zaten kullandığınız programlara bağlanır ve gerektiğinde bir insana devreder.' },
       { q: 'Bir proje ne kadar sürer?', a: 'Odaklı bir landing page genellikle 2–3 hafta, bir iş platformu ya da özel sistem 6–10 hafta sürer – kapsama ve içerik ile geri bildirimlerin ne kadar hızlı geldiğine bağlı olarak.' },
       { q: '1618 Digital hangi işletmelerle çalışıyor?', a: 'Ağırlıklı olarak Berlin’deki restoranlar, kafeler, etkinlik firmaları ve yerel hizmet sağlayıcılarla – şahıs şirketlerinden orta ölçekli firmalara kadar. Müşterilerimizin çoğu Almanca, İngilizce ve Türkçe konuşan bir ekip arıyor.' },
       { q: 'İçerikleri daha sonra kendimiz değiştirebilir miyiz?', a: 'Evet. Menüler, fiyatlar, randevular ve metinler kendiniz yönetebileceğiniz şekilde kurulabilir. Bunu bize bırakmak isterseniz bakımını biz üstleniriz.' },

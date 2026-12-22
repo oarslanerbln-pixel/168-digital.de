@@ -19,6 +19,16 @@ const glyphs: Record<string, JSX.Element> = {
       <path className="g-saffron" d="M0,56 A56,56 0 0 1 56,0 L56,56Z" />
     </>
   ),
+  // AI agents: one mind, three tools it can reach.
+  'ai-agents-automation': (
+    <>
+      <path className="g-line" d="M28,28 L8,8 M28,28 L48,8 M28,28 L28,50" />
+      <rect className="g-ink" x="0" y="0" width="16" height="16" />
+      <rect className="g-ink" x="40" y="0" width="16" height="16" />
+      <rect className="g-ink" x="20" y="40" width="16" height="16" />
+      <circle className="g-saffron" cx="28" cy="26" r="11" />
+    </>
+  ),
   // Menus: a board divided in Fibonacci panels.
   'digital-menus': (
     <>
@@ -49,14 +59,6 @@ const glyphs: Record<string, JSX.Element> = {
       <rect className="g-ink" x="16" y="0" width="24" height="56" rx="6" />
       <circle className="g-terra" cx="44" cy="12" r="12" />
       <rect className="g-saffron" x="0" y="40" width="16" height="16" />
-    </>
-  ),
-  // Travel: two arcs of a route and the destination.
-  'travel-films-journals': (
-    <>
-      <path className="g-line g-line-thick" d="M1.5,56 A54.5,54.5 0 0 1 56,1.5" />
-      <path className="g-line g-line-thick g-line-saffron" d="M1.5,56 A32.5,32.5 0 0 1 34,23.5" />
-      <circle className="g-ink" cx="50" cy="6" r="6" />
     </>
   ),
 };

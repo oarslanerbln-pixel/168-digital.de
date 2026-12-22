@@ -231,7 +231,7 @@ export default function Contact({ withSteps = false }: ContactProps) {
                   {dsgvoConsent ? (
                     <CheckSquare size={22} color="var(--accent-cyan)" />
                   ) : (
-                    <Square size={22} color="rgba(18, 18, 17,0.35)" />
+                    <Square size={22} color="var(--text-muted)" />
                   )}
                 </span>
                 <span className="dsgvo-text">{t('contact_dsgvo_consent')}</span>

@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { Globe, QrCode, Video, Camera, Smartphone, Plane } from 'lucide-react';
+import { Bot, Globe, QrCode, Video, Camera, Smartphone } from 'lucide-react';
 import type { ContactTopic } from '../utils/contactTopic';
 
 /**
@@ -19,11 +19,9 @@ export interface ServiceMeta {
   /** i18n key for the one-sentence homepage card description. */
   descKey: string;
   group: ServiceGroup;
-  /** Tile photo (public/). Software tiles use the product photos, film
-   *  tiles frames from the studio's own showreel — no stock. */
+  /** Path stem of the service's picture in public/; see serviceImage().
+   *  One dark series made for the site (scripts/optimize-images.mjs). */
   image: string;
-  /** 'phone': the photo is portrait and the tile frames it in a phone. */
-  imageFrame?: 'phone';
   /** i18n key for the photo's alt text. The tiles show the photo beside
    *  their own title (alt=""), but the service page leads with it, so
    *  there it has to say what it shows — for screen readers and for
@@ -49,9 +47,21 @@ export const services: ServiceMeta[] = [
     titleKey: 'service_web_title',
     descKey: 'service_web_desc',
     group: 'software',
-    image: '/solutions/dashboard-640.webp',
+    image: '/services/web',
     imageAltKey: 'service_web_img_alt',
     contactTopic: 'website',
+  },
+  {
+    slug: 'ai-agents-automation',
+    icon: Bot,
+    glowColor: '#e0a42a',
+    tags: ['AI Agents', 'Chatbots', 'Automation'],
+    titleKey: 'service_ai_title',
+    descKey: 'service_ai_desc',
+    group: 'software',
+    image: '/services/ai',
+    imageAltKey: 'service_ai_img_alt',
+    contactTopic: 'ai',
   },
   {
     slug: 'digital-menus',
@@ -61,7 +71,7 @@ export const services: ServiceMeta[] = [
     titleKey: 'service_menu_title',
     descKey: 'service_menu_desc',
     group: 'software',
-    image: '/solutions/ordering-640.webp',
+    image: '/services/menu',
     imageAltKey: 'service_menu_img_alt',
     contactTopic: 'menu',
   },
@@ -73,7 +83,7 @@ export const services: ServiceMeta[] = [
     titleKey: 'service_event_title',
     descKey: 'service_event_desc',
     group: 'film',
-    image: '/services/event.webp',
+    image: '/services/event',
     imageAltKey: 'service_event_img_alt',
     contactTopic: 'film',
   },
@@ -85,7 +95,7 @@ export const services: ServiceMeta[] = [
     titleKey: 'service_media_title',
     descKey: 'service_media_desc',
     group: 'film',
-    image: '/services/drone.webp',
+    image: '/services/drone',
     imageAltKey: 'service_media_img_alt',
     contactTopic: 'film',
   },
@@ -97,26 +107,17 @@ export const services: ServiceMeta[] = [
     titleKey: 'service_social_title',
     descKey: 'service_social_desc',
     group: 'film',
-    image: '/services/social.webp',
-    imageFrame: 'phone',
+    image: '/services/social',
     imageAltKey: 'service_social_img_alt',
     contactTopic: 'other',
-  },
-  {
-    // Travel film plus a QR-linked journal page: the film studio's craft
-    // sold as a keepsake. Grouped with film because the shoot is the work;
-    // the journal page reuses the digital-menu QR stack.
-    slug: 'travel-films-journals',
-    icon: Plane,
-    glowColor: '#818cf8',
-    tags: ['Travel Films', 'QR Journal', 'Drone'],
-    titleKey: 'service_travel_title',
-    descKey: 'service_travel_desc',
-    group: 'film',
-    image: '/services/travel.webp',
-    imageAltKey: 'service_travel_img_alt',
-    contactTopic: 'film',
   },
 ];
 
 export const getServiceBySlug = (slug: string) => services.find((s) => s.slug === slug);
+
+/** The picture's files: 640 and 1080 px wide, both 16:10. */
+export const serviceImage = ({ image }: ServiceMeta) => ({
+  src: `${image}-640.webp`,
+  large: `${image}-1080.webp`,
+  srcSet: `${image}-640.webp 640w, ${image}-1080.webp 1080w`,
+});

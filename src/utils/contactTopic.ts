@@ -5,7 +5,7 @@
  * the form live in unrelated parts of the tree, and the form may not be
  * mounted at all on some routes — then the event simply goes unheard.
  */
-export const CONTACT_TOPICS = ['website', 'software', 'menu', 'film', 'other'] as const;
+export const CONTACT_TOPICS = ['website', 'software', 'ai', 'menu', 'film', 'other'] as const;
 export type ContactTopic = (typeof CONTACT_TOPICS)[number];
 
 export const CONTACT_TOPIC_EVENT = 'contact:topic';

@@ -24,8 +24,9 @@ import { getHomeContent } from '../data/homeContent';
    3. Facts       four numbers we can back up, counting up
    4. Services    everything we offer, as the page's anchor — moved up
                   from position 6 so "what do you do?" is answered first
-   5. Solutions   the systems we build, in use, each with its own ask
-   6. Works       real projects
+   5. Works       real projects: proof right after the offer (owner's call,
+                  Dec 2026)
+   6. Solutions   the systems we build, in use, each with its own ask
    7. Statement   what all of it is for, inked in word by word, + the ask
    8. Process     how it runs, what it costs to start, mid-page ask
    9. Showreel    proof for the film services
@@ -71,8 +72,8 @@ export default function Home() {
       <MarqueeTextBand direction="left" words={clientNames} />
       <FactsStrip />
       <Services />
-      <Solutions />
       <Works />
+      <Solutions />
       <Statement />
       <Process />
       {/* The showreel sits right under the film services it proves.

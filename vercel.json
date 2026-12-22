@@ -47,6 +47,16 @@
       ],
       "destination": "/tr/:path",
       "permanent": true
+    },
+    {
+      "source": "/travel-films-journals",
+      "destination": "/video-drone-production",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(de|tr)/travel-films-journals",
+      "destination": "/:lang/video-drone-production",
+      "permanent": true
     }
   ],
   "headers": [

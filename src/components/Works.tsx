@@ -1,9 +1,10 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowUpRight, PlayCircle } from 'lucide-react';
+import { PlayCircle } from 'lucide-react';
 import { playClick, playTick } from '../utils/audio';
 import ProjectModal from './ProjectModal';
+import ProjectCard from './ProjectCard';
 import { projects } from '../data/works';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import './Works.css';
@@ -22,54 +23,8 @@ import './Works.css';
    snap. It scrolls inside its own container, so it can never widen the
    page (CLAUDE.md rule 2).
 
-   Each card is a real <button> that opens the project modal; it used
-   to be a <div role="button"> with its own key handling (rule 5).
-
-   Cards (Nov 2026): each capture sits in a browser window with the live
-   domain in its address bar, on a soft light in the project's own
-   colour — the way a product is shot, not a screenshot pasted in. On
-   entry the window wipes open; under the pointer it tilts a few degrees
-   toward the cursor (two CSS variables, no loop) and a single gloss
-   passes across the glass. Reduced motion keeps the still card.
+   The cards themselves are described in ProjectCard.tsx.
    ════════════════════════════════════════════════════════════════ */
-
-/**
- * Two letters from the project name, for cards that have no capture yet.
- *
- * Splits on spaces and hyphens, and also inside a name that runs two words
- * together in camel case — "MediSade" is M and S, not M and E.
- */
-function monogram(title: string): string {
-  const parts = title
-    .trim()
-    .split(/[\s-]+/)
-    .flatMap(word => word.split(/(?<=[a-zà-ÿ])(?=[A-ZÀ-Þ])/))
-    .filter(Boolean);
-
-  if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
-  return title.replace(/[^A-Za-zÀ-ÿ]/g, '').slice(0, 2).toUpperCase();
-}
-
-/** Domain shown in the card's address bar: "taka-fishhouse.de". */
-function hostOf(url: string): string {
-  try {
-    return new URL(url).hostname.replace(/^www\./, '');
-  } catch {
-    return url;
-  }
-}
-
-/** Tilt toward the pointer: -1…1 on each axis, read by Works.css. */
-function tilt(e: React.PointerEvent<HTMLButtonElement>) {
-  const r = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.style.setProperty('--tx', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
-  e.currentTarget.style.setProperty('--ty', (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
-}
-
-function untilt(e: React.PointerEvent<HTMLButtonElement>) {
-  e.currentTarget.style.setProperty('--tx', '0');
-  e.currentTarget.style.setProperty('--ty', '0');
-}
 
 export default function Works() {
   const { t } = useTranslation();
@@ -132,78 +87,13 @@ export default function Works() {
               style={pan ? { x } : undefined}
             >
               {projects.map((project, index) => (
-                <button
+                <ProjectCard
                   key={project.id}
-                  type="button"
-                  className="project-card"
-                  onClick={() => { playClick(); setSelectedProject(project); }}
-                  onMouseEnter={playTick}
-                  onPointerMove={tilt}
-                  onPointerLeave={untilt}
-                  style={{ '--card-tint': project.color } as React.CSSProperties}
-                >
-                  {/* Live-site capture, shown as shot — the photograph is the
-                      only colour on the card. Work without a capture yet keeps
-                      the same silhouette and says plainly that it is coming. */}
-                  <motion.span
-                    className="project-card-media"
-                    initial={{ opacity: 0, y: 36, scale: 0.94 }}
-                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 1.1, delay: (index % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                  >
-                    <span className="project-browser">
-                      <span className="project-browser-bar" aria-hidden="true">
-                        <span className="project-browser-dots"><i /><i /><i /></span>
-                        <span className="project-browser-url">{hostOf(project.url)}</span>
-                      </span>
-                      <span className="project-browser-view">
-                        {project.image ? (
-                          <img
-                            src={project.image}
-                            srcSet={project.imageHi ? `${project.image} 960w, ${project.imageHi} 1440w` : undefined}
-                            sizes="(min-width: 1024px) 500px, 82vw"
-                            alt=""
-                            loading="lazy"
-                            decoding="async"
-                            className="project-card-media-img"
-                          />
-                        ) : (
-                          <span className="project-card-media-placeholder" aria-hidden="true">
-                            <span className="project-card-monogram">{monogram(t(project.titleKey))}</span>
-                          </span>
-                        )}
-                        <span className="project-browser-gloss" aria-hidden="true" />
-                      </span>
-                    </span>
-                    <span className="project-card-cta" aria-hidden="true">
-                      {t('svc_view_details')} <ArrowUpRight size={14} strokeWidth={2} />
-                    </span>
-                  </motion.span>
-
-                  <span className="project-card-header">
-                    <span className="project-card-number">
-                      {String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
-                    </span>
-                    <ArrowUpRight className="project-card-arrow" size={18} strokeWidth={1.5} aria-hidden="true" />
-                  </span>
-
-                  <span className="project-card-content">
-                    <span className="project-card-title">
-                      {t(project.titleKey)}
-                      {project.beta && (
-                        <span className="project-card-beta">{t('works_beta_badge')}</span>
-                      )}
-                    </span>
-                    <span className="project-card-desc">{t(project.descKey)}</span>
-                  </span>
-
-                  <span className="project-card-tags">
-                    {project.tags.map((tag) => (
-                      <span key={tag} className="project-tag">{tag}</span>
-                    ))}
-                  </span>
-                </button>
+                  project={project}
+                  index={index}
+                  total={projects.length}
+                  onOpen={() => setSelectedProject(project)}
+                />
               ))}
             </motion.div>
 

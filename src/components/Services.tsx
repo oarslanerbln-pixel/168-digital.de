@@ -5,7 +5,7 @@ import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import ServiceGlyph from './ServiceGlyph';
 import { playClick, playTick } from '../utils/audio';
 import { requestContactTopic } from '../utils/contactTopic';
-import { services, type ServiceMeta } from '../data/services';
+import { serviceImage, services, type ServiceMeta } from '../data/services';
 import { useLocalizedPath } from '../utils/localePath';
 import './Services.css';
 
@@ -14,10 +14,9 @@ import './Services.css';
 
    They come straight after the client marquee and the facts, so "what
    do you do?" is answered before anything else. "Phi" language (Nov
-   2026): a ruled grid of tiles on paper. Each tile opens with a real
-   photo — product shots for the software, frames from the studio's own
-   showreel for film, because "what will I get" is answered fastest by a
-   picture — and the service's geometric sign (ServiceGlyph) sits on the
+   2026): a ruled grid of tiles. Each tile opens with a picture from one
+   dark series, because "what will I get" is answered fastest by a
+   picture, and the service's geometric sign (ServiceGlyph) sits on the
    photo's corner like a stamp, tying the picture back to the page's
    language. Titles are in the display serif.
 
@@ -42,6 +41,7 @@ function ServiceTile({ service, index }: { service: ServiceMeta; index: number }
   // Without localize() a visitor on /de/ landed on the English service page.
   const { localize } = useLocalizedPath();
   const title = t(service.titleKey);
+  const picture = serviceImage(service);
 
   return (
     <motion.li
@@ -52,9 +52,17 @@ function ServiceTile({ service, index }: { service: ServiceMeta; index: number }
       transition={{ duration: 0.7, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
     >
       <article className="svc-tile" onMouseEnter={playTick}>
-        <div className={`svc-media${service.imageFrame === 'phone' ? ' svc-media-phone' : ''}`}>
+        <div className="svc-media">
           {/* The title beside it names the service, hence alt="". */}
-          <img src={service.image} alt="" loading="lazy" decoding="async" className="svc-img" />
+          <img
+            src={picture.src}
+            srcSet={picture.srcSet}
+            sizes={index === 0 && services.length % 3 === 1 ? '(min-width: 1101px) 820px, 92vw' : '(min-width: 1101px) 400px, 92vw'}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="svc-img"
+          />
           <span className="svc-stamp">
             <ServiceGlyph slug={service.slug} size={40} />
           </span>

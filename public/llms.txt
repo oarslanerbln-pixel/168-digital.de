@@ -1,6 +1,6 @@
 # 1618 Digital
 
-> Berlin web and software studio. We build websites and custom software for restaurants, cafés, event businesses and local companies (SMEs) in Berlin and across Germany — online booking and reservation systems, digital QR menus and TV menu boards, customer portals and business dashboards, and lead/process automation — plus film, drone and social media content from the same team. We work in German, English and Turkish.
+> Berlin web and software studio. We build websites, custom software and AI agents for restaurants, cafés, event businesses and local companies (SMEs) in Berlin and across Germany — online booking and reservation systems, digital QR menus and TV menu boards, customer portals and business dashboards, AI chatbots, phone assistants and process automation — plus film, drone and social media content from the same team. We work in German, English and Turkish.
 
 Every page below is served as complete, prerendered HTML in three languages: English at the bare URL, German under `/de/`, Turkish under `/tr/` (for example https://1618-digital.de/de/digital-menus). Each service page carries its own FAQ, also as FAQPage structured data.
 
@@ -17,11 +17,16 @@ Every page below is served as complete, prerendered HTML in three languages: Eng
 ## Services
 
 - [Web Design & SaaS Development](https://1618-digital.de/web-saas-development): custom websites, web apps, booking systems, customer portals and SaaS platforms. Landing pages typically take 2–3 weeks; business platforms 6–10 weeks.
+- [AI Agents & Automation](https://1618-digital.de/ai-agents-automation): AI agents, chatbots, phone assistants and workflow automation for small and mid-sized businesses, connected to calendar, email, WhatsApp or shop systems; in German, English and Turkish, with human handover and disclosure as AI (EU AI Act, Article 50).
 - [QR Code Menus & Digital Menu Boards](https://1618-digital.de/digital-menus): QR menus guests open at the table and animated TV menu boards for cafés and restaurants — multilingual, with allergens, updated everywhere from one source.
 - [Wedding & Event Films](https://1618-digital.de/wedding-event-films): wedding and event films in Berlin with full-day coverage, drone shots and film-quality editing.
 - [Video & Drone Production](https://1618-digital.de/video-drone-production): video production, aerial drone footage and DaVinci Resolve colour grading for brands and businesses — trailers, ads and storytelling.
 - [Social Media Marketing & Content](https://1618-digital.de/social-media-marketing): content strategy, short-form video and growth packages for Instagram and TikTok.
-- [Travel Films & Digital Travel Journals](https://1618-digital.de/travel-films-journals): travel films with drone footage plus a QR-linked digital travel journal with route, map and highlights — for honeymoons, hotels and tour operators.
+
+## Guides
+
+- [AI phone assistant for small businesses](https://1618-digital.de/blog/ki-telefonassistent-kleine-unternehmen): what it can do, what it costs, what the law requires
+- [QR menu or printed menu?](https://1618-digital.de/blog/qr-speisekarte-oder-gedruckte-karte)
 
 ## How a project runs
 

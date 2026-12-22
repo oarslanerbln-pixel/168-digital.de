@@ -33,12 +33,20 @@
   color: var(--accent-silver);
 }
 
+/* Also the plain page head of the blog and contact pages: only the split
+   variant (copy | photo) is a grid, or their headline lands in the
+   narrow photo column. */
 .service-hero {
+  max-width: 980px;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.service-hero-split {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: clamp(2rem, 5vw, 4.5rem);
   align-items: center;
-  margin-bottom: clamp(3rem, 6vw, 5rem);
+  max-width: none;
 }
 
 .service-hero-copy {
@@ -55,8 +63,8 @@
 
 /* ─── Hero photo ───
    A framed print on the gallery wall: a fine gold hairline offset behind
-   the photo, the photo itself in a soft-shadowed frame. The curtain is
-   the page ground sliding off it (Motion drives the transform). */
+   the photo, the photo itself in a soft-shadowed frame. The curtain over it
+   comes from styles/entrance.css. */
 .service-visual {
   position: relative;
   margin: 0;
@@ -65,7 +73,8 @@
 .service-visual::before {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: 0 0 auto;
+  aspect-ratio: 8 / 5.4; /* the photo's, not the whole figure with its tags */
   transform: translate(14px, 14px);
   border: 1px solid var(--accent-line);
   border-radius: var(--radius-card);
@@ -89,27 +98,6 @@
   object-fit: cover;
 }
 
-.service-visual-curtain {
-  position: absolute;
-  inset: 0;
-  background: var(--bg-dark);
-}
-
-/* Portrait (social) footage sits in a narrow phone-shaped frame. */
-.service-visual-phone {
-  max-width: 300px;
-  justify-self: center;
-}
-
-.service-visual-phone .service-visual-frame,
-.service-visual-phone::before {
-  border-radius: 28px;
-}
-
-.service-visual-phone .service-visual-frame {
-  aspect-ratio: 9 / 16;
-}
-
 .service-visual-tags {
   display: flex;
   flex-wrap: wrap;
@@ -129,7 +117,7 @@
 }
 
 @media (max-width: 900px) {
-  .service-hero {
+  .service-hero-split {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -190,59 +178,168 @@
   margin-bottom: 1.5rem;
 }
 
+/* A saffron rule in the margin marks the answer, as in an editorial. */
+.service-summary {
+  max-width: 860px;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+  padding-left: clamp(1.1rem, 3vw, 2rem);
+  border-left: 2px solid var(--accent-gold-soft);
+}
+
+.service-summary p {
+  font-size: clamp(1.02rem, 1.5vw, 1.2rem);
+  line-height: 1.7;
+  color: var(--text-main);
+}
+
+/* A ruled sheet, like the homepage's service grid: tiles share hairlines
+   instead of floating as separate cards. The grid draws top and left,
+   each tile right and bottom, so rows of any length close cleanly. */
 .service-features-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
   margin-bottom: clamp(3rem, 6vw, 5rem);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
 }
 
 .service-feature-card {
-  padding: 1.75rem;
+  position: relative;
+  min-width: 0;
+  padding: 1.9rem 1.75rem 2.1rem;
+  color: inherit;
+  text-decoration: none;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transition: background 0.45s var(--ease-premium), color 0.45s var(--ease-premium);
+}
+
+/* Contact tiles lead with an icon where the service tiles have a number. */
+.service-feature-card > svg {
+  display: block;
+  margin-bottom: 1.4rem;
+}
+
+.service-feature-num {
+  display: block;
+  margin-bottom: 2.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-cyan);
 }
 
 .service-feature-title {
   font-size: 1.05rem;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.7rem;
 }
 
 .service-feature-desc {
-  font-size: 0.92rem;
-  line-height: 1.55;
+  font-size: 0.94rem;
+  line-height: 1.6;
   color: var(--text-muted);
+  transition: color 0.45s var(--ease-premium);
 }
 
+/* Hover inverts to white, as everywhere on the site. The saffron number
+   is too pale for white and turns black with the rest. */
+@media (hover: hover) {
+  .service-feature-card:hover {
+    background: var(--text-main);
+    color: var(--bg-dark);
+  }
+  .service-feature-card:hover .service-feature-num,
+  .service-feature-card:hover .service-feature-desc {
+    color: var(--bg-dark);
+  }
+}
+
+/* The steps hang from one line that draws itself with the scroll. */
 .service-process {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 2.5rem 1.75rem;
+  padding-top: 2rem;
   margin-bottom: clamp(3rem, 6vw, 5rem);
 }
 
-.service-process-step {
-  position: relative;
-  padding-left: 3rem;
+.service-process::before,
+.service-process::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+}
+
+.service-process::after {
+  height: 2px;
+  background: var(--accent-gold-soft);
+  transform-origin: left;
 }
 
 .service-process-num {
-  position: absolute;
-  left: 0;
-  top: -0.25rem;
-  font-family: var(--font-body);
-  font-size: 1.6rem;
-  color: var(--accent-silver);
-  opacity: 0.5;
+  display: block;
+  margin-bottom: 0.9rem;
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--text-main);
 }
 
 .service-process-title {
   font-size: 1rem;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.5rem;
 }
 
 .service-process-desc {
-  font-size: 0.9rem;
-  line-height: 1.55;
+  font-size: 0.92rem;
+  line-height: 1.6;
   color: var(--text-muted);
+}
+
+.service-work {
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.service-work-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 24px;
+}
+
+/* ─── Scroll motion ───
+   Runs on the browser's scroll timeline, like the MOTION block at the end
+   of index.css: no JavaScript, and browsers without it show the finished
+   page. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .service-feature-card,
+    .service-process-step,
+    .service-faq-item {
+      animation: service-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+
+    .service-process::after {
+      animation: service-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 100% cover 55%;
+    }
+  }
+}
+
+@keyframes service-rise {
+  from { translate: 0 44px; opacity: 0.15; }
+  to { translate: 0 0; opacity: 1; }
+}
+
+@keyframes service-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 .service-faq {

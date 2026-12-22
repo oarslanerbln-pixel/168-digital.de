@@ -1,0 +1,80 @@
+/* ═══════════════════════════════════════════════════════════════
+   ENTRANCE — shared by the homepage hero and the service pages. Only
+   under .hero-play (see utils/entranceGate.ts for when that is set).
+   Without the class every element is simply in its final place, which
+   is what the prerendered HTML and reduced-motion visitors get.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Each word sits in a mask and rises out of it. The padding/negative
+   margin pair gives descenders (g, y, ş) room inside the mask without
+   changing the line height. */
+.hero-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.hero-word {
+  display: inline-block;
+}
+
+.hero-play .hero-word {
+  animation: hero-word-up 1s var(--ease-premium) var(--d, 0s) both;
+}
+
+.hero-play .hero-rise {
+  animation: hero-rise 0.9s var(--ease-premium) var(--d, 0s) both;
+}
+
+/* The picture: a curtain in the page's ground slides off the frame while
+   the photo settles from a slight zoom. Without .hero-play the curtain
+   is already gone. */
+.entrance-curtain {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-dark);
+  transform: translateX(101%);
+}
+
+.hero-play .entrance-curtain {
+  animation: entrance-curtain 1.05s cubic-bezier(0.76, 0, 0.24, 1) var(--d, 0s) both;
+}
+
+.hero-play .entrance-settle {
+  animation: entrance-settle 1.6s var(--ease-premium) var(--d, 0s) both;
+}
+
+/* Waiting behind the intro: hold the first frame until it opens. */
+.is-held .hero-word,
+.is-held .hero-rise,
+.is-held .entrance-curtain,
+.is-held .entrance-settle {
+  animation-play-state: paused;
+}
+
+@keyframes entrance-curtain {
+  from { transform: none; }
+}
+
+@keyframes entrance-settle {
+  from { transform: scale(1.14); }
+}
+
+@keyframes hero-word-up {
+  from { transform: translateY(108%); }
+}
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-play .hero-word,
+  .hero-play .hero-rise,
+  .hero-play .entrance-curtain,
+  .hero-play .entrance-settle {
+    animation: none;
+  }
+}

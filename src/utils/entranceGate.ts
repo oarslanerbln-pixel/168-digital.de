@@ -1,3 +1,6 @@
+import { useEffect, useState } from 'react';
+import { INTRO_OPEN_EVENT, isIntroPending } from './introEvent';
+
 /**
  * Decides whether a component may play its entrance animation on mount.
  *
@@ -24,5 +27,37 @@ export function entranceGate(prerenderedSelector: string): () => boolean {
     const replacingPrerender = !mountedBefore && !!document.querySelector(prerenderedSelector);
     mountedBefore = true;
     return !replacingPrerender;
+  };
+}
+
+/**
+ * The same decision as a hook that also knows the intro. Returns the
+ * class for the component's root (styles/entrance.css):
+ *
+ * - ''                    finished state, nothing plays;
+ * - 'hero-play'           the entrance runs;
+ * - 'hero-play is-held'   the intro covers the page: the entrance waits,
+ *                         paused on its first frame, until it opens.
+ */
+export function createEntrance(prerenderedSelector: string): () => string {
+  const gate = entranceGate(prerenderedSelector);
+  return function useEntrance() {
+    const [state, setState] = useState<'still' | 'held' | 'play'>(() => {
+      const play = gate();
+      return isIntroPending() ? 'held' : play ? 'play' : 'still';
+    });
+
+    useEffect(() => {
+      if (state !== 'held') return;
+      const release = () => setState('play');
+      if (!isIntroPending()) {
+        release();
+        return;
+      }
+      window.addEventListener(INTRO_OPEN_EVENT, release);
+      return () => window.removeEventListener(INTRO_OPEN_EVENT, release);
+    }, [state]);
+
+    return state === 'still' ? '' : state === 'held' ? 'hero-play is-held' : 'hero-play';
   };
 }
