@@ -53,7 +53,6 @@ function businessNode(c, lang) {
       opens: h.opens,
       closes: h.closes,
     })),
-    founder: { '@type': 'Person', name: business.owner },
     sameAs: [business.googleMaps, business.instagram],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',

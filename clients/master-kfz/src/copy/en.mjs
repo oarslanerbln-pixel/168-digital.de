@@ -49,7 +49,7 @@ export default {
     ],
     meisterKicker: 'Our stance',
     meisterTitle: 'Honest work needs no excuses.',
-    meisterText: 'Behind Master KFZ is owner Ömer Ates – and a master workshop that stands behind every job. You have one point of contact, from the first call to the key handover.',
+    meisterText: 'In the workshop, Mehmet looks after your car. Behind him is a master workshop that stands behind every job. You have one point of contact, from the first call to the key handover.',
     values: [
       { title: 'Master quality', text: 'Work to manufacturer specification, checked and documented.' },
       { title: 'Transparency', text: 'We show you the findings and explain every line item.' },
@@ -218,7 +218,7 @@ export default {
     title: ['A garage', 'as it should be.'],
     lead: 'Master KFZ is a master-certified car garage in Berlin. For drivers who expect honest advice, clean work and a price before the work begins.',
     story: [
-      'At Treptower Straße 51 we work on every make – from small cars to luxury models. Owner Ömer Ates takes in the cars personally and is your direct contact, from the first call to the handover.',
+      'At Treptower Straße 51 we work on every make – from small cars to luxury models. Mehmet takes in the cars personally and is your direct contact, from the first call to the handover.',
       'We rely on branded parts, manufacturer-approved oils and modern diagnostic equipment. And on one simple rule: work only starts once you know the price and have agreed to it.',
     ],
     valuesTitle: 'What we stand for',
@@ -234,7 +234,8 @@ export default {
       { value: '2', label: 'languages' },
       { value: '12059', label: 'Berlin' },
     ],
-    ownerRole: 'Owner & Managing Director',
+    contactName: 'Mehmet',
+    contactRole: 'Your contact in the workshop',
   },
   booking: {
     kicker: 'Appointment',

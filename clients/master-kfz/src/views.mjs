@@ -464,7 +464,7 @@ function about(c, lang) {
 <section class="section section--tight">
 <div class="wrap story">
 <div class="story__text">${A.story.map((s, i) => `<p class="rv" style="--i:${i}">${e(s)}</p>`).join('')}
-<div class="owner rv" style="--i:2"><span class="owner__badge" aria-hidden="true">ÖA</span><p><b>${e(business.owner)}</b><span>${e(A.ownerRole)}</span></p></div></div>
+<div class="owner rv" style="--i:2"><span class="owner__badge" aria-hidden="true">M</span><p><b>${e(A.contactName)}</b><span>${e(A.contactRole)}</span></p></div></div>
 ${media('reel-brakes.webp') && media('reel-inspection.webp') ? `<div class="collage rv" style="--i:1" aria-hidden="true"><img src="/media/reel-inspection.webp"${srcset('reel-inspection.webp', 960, '(min-width: 960px) 340px, 60vw')} alt="" loading="lazy"><img src="/media/reel-brakes.webp"${srcset('reel-brakes.webp', 960, '(min-width: 960px) 340px, 60vw')} alt="" loading="lazy"><i></i></div>` : `<div class="story__visual rv" style="--i:1" aria-hidden="true">${gearSvg('gear story__gear')}${logoMark('logo story__mark')}</div>`}
 </div>
 </section>

@@ -77,7 +77,6 @@ const llms = `# ${business.name}
 - Phone / WhatsApp: ${business.phoneDisplay} (${business.phoneIntl})
 - E-mail: ${business.email}
 - Opening hours: ${hours}; Sunday closed
-- Owner / managing director: ${business.owner}
 - Google Maps: ${business.googleMaps}
 - Instagram: ${business.instagram}
 

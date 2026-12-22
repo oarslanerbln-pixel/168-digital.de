@@ -23,6 +23,8 @@ export const business = {
   name: 'Master KFZ Werkstatt',
   /* Operating company per Handelsregister (North Data, checked 2026-11-12): "Master KFZ Werkstatt" is the trade name. */
   legalName: 'Master Team 32 GmbH',
+  /* Imprint only (§ 5 DDG requires the managing director). Customer-facing copy names Mehmet, who
+     runs the workshop day to day – see about.contactName in src/copy. */
   owner: 'Ömer Ates',
   street: 'Treptower Str. 51',
   zip: '12059',

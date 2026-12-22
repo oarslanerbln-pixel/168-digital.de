@@ -49,7 +49,7 @@ export default {
     ],
     meisterKicker: 'Duruşumuz',
     meisterTitle: 'Dürüst işin bahaneye ihtiyacı yoktur.',
-    meisterText: 'Master KFZ’nin arkasında işletme sahibi Ömer Ates ve yaptığı her işin arkasında duran bir usta işletmesi var. İlk telefondan anahtar teslimine kadar tek bir muhatabınız olur.',
+    meisterText: 'Atölyede aracınızla Mehmet Usta ilgilenir. Arkasında, yaptığı her işin sorumluluğunu alan bir usta işletmesi var. İlk telefondan anahtar teslimine kadar tek bir muhatabınız olur.',
     values: [
       { title: 'Usta kalitesi', text: 'Üretici talimatlarına göre işçilik, kontrol edilmiş ve belgelenmiş.' },
       { title: 'Şeffaflık', text: 'Tespiti gösterir, her kalemi açıklarız.' },
@@ -218,7 +218,7 @@ export default {
     title: ['Bir oto servis,', 'olması gerektiği gibi.'],
     lead: 'Master KFZ, Berlin’de usta onaylı bir oto servistir. Dürüst danışmanlık, temiz işçilik ve işe başlamadan fiyat bekleyen sürücüler için.',
     story: [
-      'Treptower Straße 51’de küçük otomobilden üst sınıfa kadar tüm markalara hizmet veriyoruz. İşletme sahibi Ömer Ates araçları bizzat teslim alır; ilk telefondan teslimata kadar doğrudan muhatabınızdır.',
+      'Treptower Straße 51’de küçük otomobilden üst sınıfa kadar tüm markalara hizmet veriyoruz. Mehmet Usta araçları bizzat teslim alır; ilk telefondan teslimata kadar doğrudan muhatabınızdır.',
       'Markalı parçalara, üretici onaylı yağlara ve modern arıza tespit teknolojisine güveniyoruz. Ve basit bir kurala: Fiyatı bilip onay vermeden işe başlamayız.',
     ],
     valuesTitle: 'Neyi savunuyoruz',
@@ -234,7 +234,8 @@ export default {
       { value: '2', label: 'dil' },
       { value: '12059', label: 'Berlin' },
     ],
-    ownerRole: 'İşletme sahibi & Genel müdür',
+    contactName: 'Mehmet Usta',
+    contactRole: 'Atölyedeki muhatabınız',
   },
   booking: {
     kicker: 'Randevu',

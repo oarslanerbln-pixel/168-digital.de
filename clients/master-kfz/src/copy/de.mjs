@@ -49,7 +49,7 @@ export default {
     ],
     meisterKicker: 'Haltung',
     meisterTitle: 'Ehrliche Arbeit braucht keine Ausreden.',
-    meisterText: 'Hinter Master KFZ steht Inhaber Ömer Ates – und ein Meisterbetrieb, der für jede Arbeit geradesteht. Sie haben einen festen Ansprechpartner, vom ersten Anruf bis zur Schlüsselübergabe.',
+    meisterText: 'In der Werkstatt kümmert sich Mehmet um Ihr Auto. Dahinter steht ein Meisterbetrieb, der für jede Arbeit geradesteht. Sie haben einen festen Ansprechpartner, vom ersten Anruf bis zur Schlüsselübergabe.',
     values: [
       { title: 'Meisterqualität', text: 'Arbeit nach Herstellervorgaben, geprüft und dokumentiert.' },
       { title: 'Transparenz', text: 'Wir zeigen Ihnen den Befund und erklären jeden Posten.' },
@@ -218,7 +218,7 @@ export default {
     title: ['Eine Werkstatt,', 'wie sie sein sollte.'],
     lead: 'Master KFZ ist eine Kfz-Meisterwerkstatt in Berlin. Für Autofahrer, die ehrliche Beratung, saubere Arbeit und Preise erwarten, bevor gearbeitet wird.',
     story: [
-      'An der Treptower Straße 51 arbeiten wir an allen Marken – vom Kleinwagen bis zur Oberklasse. Inhaber Ömer Ates nimmt die Fahrzeuge selbst an und ist Ihr direkter Ansprechpartner, vom ersten Anruf bis zur Übergabe.',
+      'An der Treptower Straße 51 arbeiten wir an allen Marken – vom Kleinwagen bis zur Oberklasse. Mehmet nimmt die Fahrzeuge selbst an und ist Ihr direkter Ansprechpartner, vom ersten Anruf bis zur Übergabe.',
       'Wir setzen auf Markenteile, Öle mit Herstellerfreigabe und moderne Diagnosetechnik. Und auf eine einfache Regel: Gearbeitet wird erst, wenn Sie den Preis kennen und zugestimmt haben.',
     ],
     valuesTitle: 'Wofür wir stehen',
@@ -234,7 +234,8 @@ export default {
       { value: '2', label: 'Sprachen' },
       { value: '12059', label: 'Berlin' },
     ],
-    ownerRole: 'Inhaber & Geschäftsführer',
+    contactName: 'Mehmet',
+    contactRole: 'Ihr Ansprechpartner in der Werkstatt',
   },
   booking: {
     kicker: 'Termin',
