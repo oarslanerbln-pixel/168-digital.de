@@ -61,6 +61,7 @@ lassen.**
 | Service-Metadaten (Slug, Icon, Reihenfolge) | `src/data/services.ts` |
 | Service-Langtexte | `src/data/serviceContent.ts` |
 | Referenzen/Projekte | `src/data/works.ts` |
+| Eigenes Produkt eSIMurg (Startseite; Screenshots je Sprache in `assets-src/esimurg/`) | `src/components/OwnProduct.tsx`, Zahlen in `ownProduct` (`works.ts`) |
 | Showroom (eigene 3D-Demos, keine Kundenarbeit) | `src/data/showroom.ts` |
 | Blog | `src/data/blogContent.ts` |
 | Impressum/Datenschutz | `src/data/legalContent.tsx` |

@@ -4,6 +4,7 @@ import Hero from '../components/Hero';
 import MarqueeTextBand from '../components/MarqueeTextBand';
 import Solutions from '../components/Solutions';
 import Works from '../components/Works';
+import OwnProduct from '../components/OwnProduct';
 import Statement from '../components/Statement';
 import Process from '../components/Process';
 import Services from '../components/Services';
@@ -26,13 +27,14 @@ import { getHomeContent } from '../data/homeContent';
                   from position 6 so "what do you do?" is answered first
    5. Works       real projects: proof right after the offer (owner's call,
                   Dec 2026)
-   6. Solutions   the systems we build, in use, each with its own ask
-   7. Statement   what all of it is for, inked in word by word, + the ask
-   8. Process     how it runs, what it costs to start, mid-page ask
-   9. Showreel    proof for the film services
-  10. Showroom    proof of craft
-  11. FAQ         last objections (also FAQPage JSON-LD)
-  12. Contact     form with "what happens next"
+   6. Own product eSIMurg, the live shop we run ourselves
+   7. Solutions   the systems we build, in use, each with its own ask
+   8. Statement   what all of it is for, inked in word by word, + the ask
+   9. Process     how it runs, what it costs to start, mid-page ask
+  10. Showreel    proof for the film services
+  11. Showroom    proof of craft
+  12. FAQ         last objections (also FAQPage JSON-LD)
+  13. Contact     form with "what happens next"
 
    Every section between the hero and the form either removes a doubt
    or carries its own button to the form, so a visitor never has to
@@ -73,6 +75,7 @@ export default function Home() {
       <FactsStrip />
       <Services />
       <Works />
+      <OwnProduct />
       <Solutions />
       <Statement />
       <Process />

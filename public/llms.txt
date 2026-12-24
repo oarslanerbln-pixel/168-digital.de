@@ -23,6 +23,10 @@ Every page below is served as complete, prerendered HTML in three languages: Eng
 - [Video & Drone Production](https://1618-digital.de/video-drone-production): video production, aerial drone footage and DaVinci Resolve colour grading for brands and businesses — trailers, ads and storytelling.
 - [Social Media Marketing & Content](https://1618-digital.de/social-media-marketing): content strategy, short-form video and growth packages for Instagram and TikTok.
 
+## Own product
+
+- [eSIMurg](https://esimurg.com): online shop for travel eSIMs, designed, built and run by 1618 Digital. 17 destinations, five languages (German, English, Turkish, Ukrainian, Arabic), payment via Stripe, QR code delivery by email and an AI assistant for customer questions.
+
 ## Guides
 
 - [AI phone assistant for small businesses](https://1618-digital.de/blog/ki-telefonassistent-kleine-unternehmen): what it can do, what it costs, what the law requires

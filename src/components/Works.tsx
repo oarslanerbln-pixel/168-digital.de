@@ -5,7 +5,7 @@ import { PlayCircle } from 'lucide-react';
 import { playClick, playTick } from '../utils/audio';
 import ProjectModal from './ProjectModal';
 import ProjectCard from './ProjectCard';
-import { projects } from '../data/works';
+import { galleryProjects as projects } from '../data/works';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import './Works.css';
 
