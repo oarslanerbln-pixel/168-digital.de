@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { OG_LOCALES, absoluteUrl, hreflangAlternates, toLanguage } from '../utils/localePath';
+import { OG_LOCALES, SITE_URL, absoluteUrl, hreflangAlternates, toLanguage } from '../utils/localePath';
 
 /** Everything a page says about itself in <head>, resolved for one language. */
 export interface SeoData {
@@ -11,6 +11,9 @@ export interface SeoData {
   canonical: string;
   /** [hreflang, href] pairs: every language of this page plus x-default. */
   alternates: [string, string][];
+  /** Absolute URL of the share image, public/og/<lang>/<name>.jpg. */
+  image: string;
+  ogType: 'website' | 'article';
   noindex: boolean;
   jsonLd: object[];
 }
@@ -30,6 +33,9 @@ interface SEOHeadProps {
   /** Pre-localized title/description overrides for a specific page (skips the meta_title/meta_description i18n keys). */
   title?: string;
   description?: string;
+  /** Share image name: a service or blog slug, made by scripts/og-images.mjs. */
+  image?: string;
+  ogType?: 'website' | 'article';
   /** JSON-LD object(s) to inject for this page only (Service, BreadcrumbList, FAQPage, etc). Replaced on every route/language change. */
   jsonLd?: object | object[];
   /**
@@ -47,7 +53,7 @@ interface SEOHeadProps {
  * language, so each page + hreflang variant (/, /de/, /tr/) actually
  * reflects what it claims to search engines.
  */
-export default function SEOHead({ path = '/', title, description, jsonLd, noindex = false }: SEOHeadProps) {
+export default function SEOHead({ path = '/', title, description, image = 'home', ogType = 'website', jsonLd, noindex = false }: SEOHeadProps) {
   const { t, i18n } = useTranslation();
   const collect = useContext(SeoCollectorContext);
 
@@ -59,6 +65,8 @@ export default function SEOHead({ path = '/', title, description, jsonLd, noinde
       description: description ?? t('meta_description'),
       canonical: absoluteUrl(path, lang),
       alternates: hreflangAlternates(path),
+      image: `${SITE_URL}/og/${lang}/${image}.jpg`,
+      ogType,
       noindex,
       jsonLd: jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [],
     });
@@ -91,6 +99,8 @@ export default function SEOHead({ path = '/', title, description, jsonLd, noinde
     updateMeta('meta[property="og:title"]', localizedTitle);
     updateMeta('meta[property="og:description"]', metaDescription);
     updateMeta('meta[property="og:url"]', cleanCanonical);
+    updateMeta('meta[property="og:type"]', ogType);
+    updateMeta('meta[property="og:image"]', `${SITE_URL}/og/${lang}/${image}.jpg`);
     updateMeta('meta[property="og:locale"]', OG_LOCALES[lang]);
     updateMeta('meta[property="twitter:title"]', localizedTitle);
     updateMeta('meta[property="twitter:description"]', metaDescription);
@@ -136,7 +146,7 @@ export default function SEOHead({ path = '/', title, description, jsonLd, noinde
     }
 
     document.documentElement.lang = lang;
-  }, [t, i18n.language, path, title, description, jsonLd]);
+  }, [t, i18n.language, path, title, description, image, ogType, jsonLd]);
 
   return null; // This component handles side effects, no UI to render
 }

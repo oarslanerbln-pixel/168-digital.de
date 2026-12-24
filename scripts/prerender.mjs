@@ -53,6 +53,11 @@ function applySeo(template, seo, OG_LOCALES) {
   html = setMeta(html, 'name', 'robots', seo.noindex ? 'noindex, follow' : 'index, follow');
   for (const [attr, key, value] of [
     ['property', 'og:url', seo.canonical],
+    ['property', 'og:type', seo.ogType],
+    ['property', 'og:image', seo.image],
+    ['property', 'og:image:alt', seo.title],
+    ['property', 'twitter:image', seo.image],
+    ['property', 'twitter:image:alt', seo.title],
     ['property', 'og:title', seo.title],
     ['property', 'og:description', seo.description],
     ['property', 'twitter:url', seo.canonical],
@@ -147,6 +152,10 @@ for (const route of SUPPORTED_LANGUAGES.flatMap((lang) => routes.map((r) => loca
   const { html, seo } = await render(route);
   if (!seo) throw new Error(`prerender: ${route} rendered no SEOHead`);
   if (seo.noindex) throw new Error(`prerender: ${route} rendered the not-found view`);
+  const shareImage = path.join(DIST, new URL(seo.image).pathname);
+  await fs.access(shareImage).catch(() => {
+    throw new Error(`prerender: ${route} has no share image ${shareImage} — run node scripts/og-images.mjs`);
+  });
   if (!/<h1[\s>]/.test(html)) throw new Error(`prerender: ${route} has no <h1>`);
 
   if (seo.canonical !== absoluteUrl(route, seo.lang)) {

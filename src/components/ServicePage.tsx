@@ -124,6 +124,7 @@ export default function ServicePage() {
         path={`/${service.slug}`}
         title={content.metaTitle}
         description={content.metaDescription}
+        image={service.slug}
         jsonLd={jsonLd}
       />
 
@@ -257,6 +258,17 @@ export default function ServicePage() {
             </div>
           ))}
         </div>
+
+        {service.guide && (
+          <div className="service-related">
+            <h2 className="service-section-heading">{t('svc_guide_heading')}</h2>
+            <div className="service-related-links">
+              <Link to={localize(`/blog/${service.guide.slug}`)} className="service-related-link">
+                {service.guide.label[lang] ?? service.guide.label.en} <ArrowUpRight size={14} />
+              </Link>
+            </div>
+          </div>
+        )}
 
         <div className="service-related">
           <h2 className="service-section-heading">{t('svc_related_services_heading')}</h2>

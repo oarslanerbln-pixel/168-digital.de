@@ -22,7 +22,8 @@ export default function ConceptsPage() {
     <>
       <SEOHead
         path="/concepts"
-        title="50 Premium Web Concepts — 1618 Digital"
+        title={t('concepts_meta_title')}
+        description={t('concepts_meta_description')}
       />
       <div className="subpage">
         <div className="subpage-head">

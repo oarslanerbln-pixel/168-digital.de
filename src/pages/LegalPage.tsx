@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useLocation, Navigate, Link } from 'react-router-dom';
 import SEOHead from '../components/SEOHead';
 import { stripLanguagePrefix, useLocalizedPath } from '../utils/localePath';
@@ -6,6 +7,7 @@ import './LegalPage.css';
 
 export default function LegalPage() {
   const { pathname } = useLocation();
+  const { t } = useTranslation();
   const { localize } = useLocalizedPath();
   const type = stripLanguagePrefix(pathname).replace(/^\//, '') as 'impressum' | 'datenschutz';
 
@@ -17,7 +19,7 @@ export default function LegalPage() {
 
   return (
     <>
-      <SEOHead path={`/${type}`} title={`${content.title} | 1618 Digital`} />
+      <SEOHead path={`/${type}`} title={t(`${type}_meta_title`)} description={t(`${type}_meta_description`)} />
       <section className="legal-page section-container">
         <nav className="legal-page-breadcrumb" aria-label="Breadcrumb">
           <Link to={localize('/')}>Home</Link> <span>/</span> <span>{content.title}</span>

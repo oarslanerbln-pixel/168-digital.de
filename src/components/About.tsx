@@ -1,88 +1,68 @@
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
+import { services } from '../data/services';
+import { ownProduct } from '../data/works';
+import { useLocalizedPath } from '../utils/localePath';
+import '../styles/cta.css';
+import './About.css';
 
-/* ─── Animated Counter ─── */
-function StatHighlight({ label, sublabel }: { label: string; sublabel: string }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className="stat-item"
-    >
-      <div className="stat-value-container">
-        <span className="text-silver stat-highlight-label">
-          {label}
-        </span>
-      </div>
-      <p className="stat-highlight-sublabel">
-        {sublabel}
-      </p>
-    </motion.div>
-  );
-}
-
-const highlights = [
-  { label: "Boutique", sublabel: "Quality over Volume" },
-  { label: "Focused", sublabel: "Dedicated Attention" },
-  { label: "Tailored", sublabel: "Bespoke Solutions" },
-  { label: "Elite", sublabel: "Premium Standards" },
-];
-
+/**
+ * The studio in facts: one quotable paragraph, a plain table of who, where
+ * and what, and only then the philosophy. Everything in the table is
+ * stated elsewhere on the site too (legal notice, FAQ, services.ts); it is
+ * collected here so nobody has to piece it together.
+ */
 export default function About() {
   const { t } = useTranslation();
+  const { localize, lang } = useLocalizedPath();
+
+  const facts: [string, ReactNode][] = [
+    [t('about_f_founder'), 'Ömer Arslaner'],
+    [t('about_f_location'), 'Wirmerzeile 4, 13627 Berlin'],
+    [t('about_f_area'), t('about_f_area_v')],
+    [t('about_f_languages'), t('about_f_languages_v')],
+    [
+      t('about_f_services'),
+      <ul className="about-fact-links">
+        {services.map((s) => (
+          <li key={s.slug}><Link to={localize(`/${s.slug}`)}>{t(s.titleKey)}</Link></li>
+        ))}
+      </ul>,
+    ],
+    [t('about_f_product'), <a href={`${ownProduct.url}${lang}`} target="_blank" rel="noopener">eSIMurg</a>],
+    [t('about_f_quote'), t('about_f_quote_v')],
+    [
+      t('about_f_contact'),
+      <ul className="about-fact-links">
+        <li><a href="tel:+491787277867">+49 178 7277867</a></li>
+        <li><a href="mailto:info.1618digital@gmail.com">info.1618digital@gmail.com</a></li>
+      </ul>,
+    ],
+  ];
 
   return (
-    <section id="about" className="section-container">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.8, ease: 'easeOut' }}
-        className="about-layout about-layout-text-only"
-      >
-        {/* Text Details — no visual, text-only per feedback */}
-        <div className="about-text-container">
-          {/* The page's one <h1> is the headline; the label above it is a
-              label. This component used to be a homepage section (h2/h3)
-              and kept those levels after it moved to /about, leaving the
-              page without a main heading. */}
-          <p className="about-overline">
-            {t('about_title')}
-          </p>
-          <h1 className="text-silver about-headline">
-            {t('about_subtitle')}
-          </h1>
-          <p className="about-description">
-            {t('about_text')}
-          </p>
-          
-          <div className="about-signature">
-            <div className="signature-line" />
-            <div>
-              <p className="text-silver signature-name">
-                Ömer Arslaner
-              </p>
-              <p className="signature-title">
-                Digital Architect & Director
-              </p>
-            </div>
+    <section id="about" className="section-container about-page">
+      <p className="about-overline">{t('about_overline')}</p>
+      <h1 className="about-headline">{t('about_h1')}</h1>
+      <p className="about-summary">{t('about_summary')}</p>
+      <Link to={localize('/contact')} className="hero-cta about-cta">
+        {t('about_cta')} <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+      </Link>
+
+      <h2 className="about-h2">{t('about_facts_title')}</h2>
+      <dl className="about-facts">
+        {facts.map(([label, value]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
           </div>
-        </div>
-
-      </motion.div>
-
-      {/* ─── Premium Value Highlights ─── */}
-      <div className="stat-grid">
-        {highlights.map((item, idx) => (
-          <StatHighlight
-            key={idx}
-            label={item.label}
-            sublabel={item.sublabel}
-          />
         ))}
-      </div>
+      </dl>
+
+      <h2 className="about-h2">{t('about_subtitle')}</h2>
+      <p className="about-philosophy">{t('about_text')}</p>
     </section>
   );
 }

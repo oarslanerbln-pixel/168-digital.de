@@ -35,7 +35,7 @@ gilt `package.json`, nicht das README.
 npm install         # einmalig
 npm run dev         # Dev-Server
 npm run build       # tsc → vite build → SSR-Build → Prerender (scripts/prerender.mjs) – muss fehlerfrei sein
-npm test            # vitest (34 Tests, 8 Dateien)
+npm test            # vitest (35 Tests, 8 Dateien)
 npx tsc --noEmit    # reine Typprüfung
 node download-fonts.mjs  # Schriften neu holen + index.html/catalog.css regenerieren
 ```
@@ -67,6 +67,7 @@ lassen.**
 | Impressum/Datenschutz | `src/data/legalContent.tsx` |
 | 50 Design-Konzepte (Showcase) | `src/data/webDesignConcepts.ts` |
 | Meta-Tags pro Route | `src/components/SEOHead.tsx` |
+| Teilen-Bilder je Seite und Sprache (`public/og/`) – nach neuem Service/Blogartikel oder Titeländerung `node scripts/og-images.mjs` (braucht Playwright/Chromium), sonst bricht der Prerender ab | `scripts/og-images.mjs` |
 | Build-Prerender: Routenliste + SSR-Einstieg | `src/entry-server.tsx`, `scripts/prerender.mjs` |
 | Lead-Versand (Web3Forms) + WhatsApp/E-Mail-Fallback | `src/utils/leads.ts` |
 | Anfragen als Conversions (GA4 `generate_lead`/`contact`, Meta `Lead`/`Contact`, nur nach Einwilligung) | `src/utils/thirdPartyAnalytics.ts` |
@@ -160,7 +161,7 @@ ist zu Graphit stillgelegt. **Typo:** Überschriften in `--font-display`
 früher und `hyphens: auto`, Sammelregel „DISPLAY TYPE" am Ende von
 `src/index.css`), Unterzeilen/Fließtext `--font-body` (Manrope – die
 dünne Mono war dem Inhaber für Fließtext zu schwer lesbar), kleine
-Etiketten/Overlines optional `--font-mono` (SUSE Mono). Kein Farbverlauf in Text, keine Glows (einzige gewollte Ausnahme: das dezente LED-Licht um den Hero-Bildschirm, `HeroScreen.css`):
+Etiketten/Overlines optional `--font-mono` (SUSE Mono). Kein Farbverlauf in Text, keine Glows (zwei vom Inhaber gewollte Ausnahmen: das dezente LED-Licht um den Hero-Bildschirm, `HeroScreen.css`, und das Licht hinter den eSIMurg-Geräten, `SignalLight.css` – beide ohne Rauschen/Grain):
 Flächen flach, Kanten weiße Haarlinien (`--line`, `rgba(var(--ink-rgb), α)`
 – `--ink-rgb` ist die *Vordergrund*farbe), Hover = Invertieren auf Weiß.
 Farben kommen aus den Tokens in `:root`, nicht aus Hex-Werten im

@@ -6,7 +6,7 @@ import { requestContactTopic } from '../utils/contactTopic';
 import { useLiveInView } from '../hooks/useLiveInView';
 import { useLocalizedPath } from '../utils/localePath';
 import { ownProduct } from '../data/works';
-import ProjectScene from './ProjectScene';
+import SignalLight from './SignalLight';
 import '../styles/cta.css';
 import './OwnProduct.css';
 
@@ -15,19 +15,18 @@ import './OwnProduct.css';
 
    Client work shows what others trusted us with; a live shop with our
    own money in it shows that we stand behind the whole chain: brand,
-   design, checkout, delivery, support. That is a different argument, so
-   it gets its own stage right after the client gallery instead of being
-   the ninth card in it.
+   design, checkout, delivery, support. It follows the hero directly
+   (owner's call): the strongest proof first, and an ad for the shop. The
+   inquiry button is right above in the hero, so here the shop leads and
+   "ask for one like this" comes second.
 
    The captures are the live shop, and since eSIMurg speaks the same
    three languages as this site, every visitor sees it in their own.
    Figures come from the shop itself (destinations, languages); prices
    are left out because they change there, not here.
 
-   Two ways out: the live shop as proof, and the inquiry form for "I
-   want something like this". Motion is CSS only: the phone rises past
-   the screen with the scroll, the signal rings behind them run while
-   the stage is visible.
+   Motion is CSS only: the phone rises past the screen with the scroll,
+   and SignalLight plays behind the devices while they are visible.
    ════════════════════════════════════════════════════════════════ */
 
 const POINTS = ['own_point_1', 'own_point_2', 'own_point_3', 'own_point_4'];
@@ -70,20 +69,8 @@ export default function OwnProduct() {
         </ul>
 
         <div className="own-actions">
-          <button
-            type="button"
-            className="hero-cta"
-            onMouseEnter={playTick}
-            onClick={() => {
-              playClick();
-              requestContactTopic('website');
-            }}
-          >
-            {t('own_ask')}
-            <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
-          </button>
           <a
-            className="hero-cta-ghost"
+            className="hero-cta"
             href={`${ownProduct.url}${lang}`}
             target="_blank"
             rel="noopener"
@@ -93,11 +80,23 @@ export default function OwnProduct() {
             {t('own_visit')}
             <ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" />
           </a>
+          <button
+            type="button"
+            className="hero-cta-ghost"
+            onMouseEnter={playTick}
+            onClick={() => {
+              playClick();
+              requestContactTopic('website');
+            }}
+          >
+            {t('own_ask')}
+            <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+          </button>
         </div>
       </div>
 
       <div ref={stageRef} className="own-stage">
-        <ProjectScene id="esimurg" />
+        <SignalLight points={ownProduct.destinations} />
         <div className="own-screen">
           <div className="own-bar" aria-hidden="true">
             <i /><i /><i />

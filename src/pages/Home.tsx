@@ -21,13 +21,12 @@ import { getHomeContent } from '../data/homeContent';
    HOMEPAGE — built as one argument that ends in an inquiry.
 
    1. Hero        what you get + the ask (form / WhatsApp)
-   2. Clients     who already trusts us
-   3. Facts       four numbers we can back up, counting up
-   4. Services    everything we offer, as the page's anchor — moved up
-                  from position 6 so "what do you do?" is answered first
-   5. Works       real projects: proof right after the offer (owner's call,
-                  Dec 2026)
-   6. Own product eSIMurg, the live shop we run ourselves
+   2. Own product eSIMurg, the live shop we run ourselves: the strongest
+                  proof first, and an ad for the shop (owner's call, Dec 2026)
+   3. Clients     who already trusts us
+   4. Facts       four numbers we can back up, counting up
+   5. Services    everything we offer, so "what do you do?" is answered early
+   6. Works       real client projects, right after the offer
    7. Solutions   the systems we build, in use, each with its own ask
    8. Statement   what all of it is for, inked in word by word, + the ask
    9. Process     how it runs, what it costs to start, mid-page ask
@@ -43,7 +42,7 @@ import { getHomeContent } from '../data/homeContent';
    ════════════════════════════════════════════════════════════════ */
 
 // Client/brand names, in the same order as the Works section — shown as a
-// scrolling banner directly under the Hero as social proof.
+// scrolling banner near the top of the page as social proof.
 const clientNames = [
   'TAKA FISH HOUSE', 'SERA EVENT', 'BOX-X36', 'DÖNER BROS BERLIN', 'IMPULSE PRODUCTION',
 ];
@@ -71,11 +70,11 @@ export default function Home() {
     <>
       <SEOHead path="/" jsonLd={faqJsonLd} />
       <Hero />
+      <OwnProduct />
       <MarqueeTextBand direction="left" words={clientNames} />
       <FactsStrip />
       <Services />
       <Works />
-      <OwnProduct />
       <Solutions />
       <Statement />
       <Process />
