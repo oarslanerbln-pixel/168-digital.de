@@ -109,4 +109,11 @@ export const projects: WorkProject[] = [
   },
 ];
 
+/** The studio's own shop has its own homepage section (OwnProduct.tsx), so
+ *  the gallery beside it shows client work only. Service pages still list
+ *  it among related projects. Figures as shown in the live shop, Dec 2026. */
+export const ownProduct = { id: 'esimurg', url: 'https://esimurg.com/', destinations: 17, languages: 5 };
+
+export const galleryProjects = projects.filter((p) => p.id !== ownProduct.id);
+
 export const getProjectById = (id: string) => projects.find((p) => p.id === id);

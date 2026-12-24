@@ -148,3 +148,18 @@ for (const { name, crop: [left, top, width] } of SERVICE_SOURCES) {
     console.log(`services/${name}.jpg (${kb(src)} KB) -> services/${name}-${w}.webp (${kb(dst)} KB)`);
   }
 }
+
+// eSIMurg (the studio's own shop): live captures in the site's three
+// languages for the homepage section, see OwnProduct.tsx.
+mkdirSync(join(pub, 'esimurg'), { recursive: true });
+
+for (const [kind, widths] of [['desktop', [960, 1440]], ['phone', [320, 640]]]) {
+  for (const lang of ['de', 'en', 'tr']) {
+    const src = join(srcDir, 'esimurg', `${kind}-${lang}.jpg`);
+    for (const w of widths) {
+      const dst = join(pub, 'esimurg', `${kind}-${lang}-${w}.webp`);
+      await sharp(src).resize(w).webp({ quality: 76 }).toFile(dst);
+      console.log(`esimurg/${kind}-${lang}-${w}.webp (${kb(dst)} KB)`);
+    }
+  }
+}

@@ -1,9 +1,10 @@
-import { useEffect, useRef, type PointerEvent } from 'react';
+import { useRef, type PointerEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { playClick, playTick } from '../utils/audio';
 import type { WorkProject } from '../data/works';
+import { useLiveInView } from '../hooks/useLiveInView';
 import ProjectScene from './ProjectScene';
 import './ProjectCard.css';
 
@@ -71,16 +72,7 @@ export default function ProjectCard({ project, index, total, onOpen }: ProjectCa
   const { t } = useTranslation();
   const ref = useRef<HTMLButtonElement & HTMLAnchorElement>(null);
 
-  // The drawing behind the window runs only while the card is visible.
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver(([entry]) => {
-      el.classList.toggle('is-live', entry.isIntersecting);
-    });
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+  useLiveInView(ref);
 
   const shared = {
     ref,
