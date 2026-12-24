@@ -14,7 +14,7 @@ innerhalb von drei Reels wiederholen darf:
 | Prinzip | Welche ökonomische Alltagswahrheit steckt drin? | Versunkene Kosten |
 | Leistung | Was bietet das Studio dazu an? | Hautanalyse |
 | Form | Wer erzählt? | Museumsführung |
-| Bildwelt | Womit wird gezeichnet? | 3D-Raum mit Salontapete |
+| Bildwelt | Womit wird gezeichnet? | 3D-Spiegelschrank im Salonlicht |
 
 Zu jedem Prinzip steht in `ideas.json` eine Fairness-Regel. Das Prinzip erklärt etwas, es wird
 nicht gegen die Kundin benutzt: keine künstliche Verknappung, keine erzeugte Unsicherheit.
@@ -57,7 +57,9 @@ Kosten der ersten drei Reels zusammen: rund 1.650 ElevenLabs-Credits, also etwa 
 | `ideas.json` | Prinzipien, Formen, Bildwelten, fertige Kurzkonzepte |
 | `engine/idea.mjs`, `lint.mjs` | Vorschlag und Textprüfung |
 | `engine/timing.mjs` | eine Zeitachse für Ton und Bild, `holds` verlängern Pausen ohne neue Aufnahme |
-| `engine/core.js`, `endcard.js`, `stage.html` | Farben, Untertitel, Schlusskarte, Bühne |
+| `engine/core.js`, `stage.html` | Farben, Untertitel, Bühne |
+| `engine/endcard.js` | Schlusskarte: Salontapete wird zum Logo, Fakten aus `brand.json`, für alle Reels gleich |
+| `engine/film.js` | Filmkamera für 3D-Reels: weiche Schatten, Tiefenschärfe, Bewegungsunschärfe (`--samples`, weniger = schnellere Vorschau) |
 | `engine/mix.mjs` | Stimme, Musik (weicht der Stimme), Geräusche, −14 LUFS |
 | `engine/render.mjs`, `sheet.sh`, `post.mjs` | MP4, Kontaktabzug, Cover und Caption |
 

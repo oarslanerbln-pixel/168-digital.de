@@ -38,7 +38,7 @@ export function clock(words) {
  * The first one is there from frame 0, unspoken words ghosted: the hook has to
  * be readable before anybody has turned the sound on.
  */
-export function captions(words, { top = 1290, css = '', color = C.ink, until = Infinity, maxLen = 44, breakAfter = [] } = {}) {
+export function captions(words, { top = 1290, css = '', color = C.ink, until = Infinity, maxLen = 44, breakAfter = [], start = 0 } = {}) {
   const chunks = []
   let cur = []
   for (const w of words) {
@@ -59,7 +59,7 @@ export function captions(words, { top = 1290, css = '', color = C.ink, until = I
   return (t, col) => {
     if (col) box.style.color = col
     chunks.forEach((c, i) => {
-      const from = i ? c[0][1] - 0.05 : 0
+      const from = i ? c[0][1] - 0.05 : start
       const to = Math.min(until, chunks[i + 1] ? chunks[i + 1][0][1] - 0.05 : Infinity)
       nodes[i][0].parentNode.style.display = t >= from && t < to ? 'block' : 'none'
       c.forEach((w, j) => {

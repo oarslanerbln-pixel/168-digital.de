@@ -23,7 +23,7 @@ export default async function scene(tl) {
     dafuer: at('Dafür') - 0.12, micro: at('mit', 2) + 0.1, oder: at('Oder'), mikro: at('Mikrodermabrasion.'),
     noch: at('Noch') - 0.12, gern: at('Beantworten'), norm: at('In'), gross: at('normaler'), nura: at('Nura') - 0.15,
   }
-  const card = endcard({ brand, t0: T.nura, accent: C.orange, extra: brand.prices[0].terms })
+  const card = endcard({ brand, t0: T.nura, extra: brand.prices[0].terms })
   // Words rise out of a mask line, one after another.
   let clip = 0
   const line = (t, t0, x, y, size, s, o = {}) => {

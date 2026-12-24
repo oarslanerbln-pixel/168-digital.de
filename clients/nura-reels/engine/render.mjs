@@ -1,6 +1,7 @@
 /**
  * node engine/render.mjs <reel>                 all frames -> out/<reel>.mp4 (with mix.wav if present)
  * node engine/render.mjs <reel> --still 1,4.5   single frames -> out/<reel>/still-*.jpg
+ * --samples n                                   light samples per frame for 3D reels (fewer = faster preview)
  */
 import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
@@ -28,7 +29,7 @@ const server = createServer(async (req, res) => {
   } catch { res.writeHead(404).end() }
 }).listen(0, '127.0.0.1')
 await new Promise((r) => server.once('listening', r))
-const url = `http://127.0.0.1:${server.address().port}/engine/stage.html?reel=${id}`
+const url = `http://127.0.0.1:${server.address().port}/engine/stage.html?reel=${id}&samples=${opt('--samples', '')}`
 
 async function open() {
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
@@ -46,7 +47,7 @@ mkdirSync(outDir, { recursive: true })
 const stills = opt('--still')
 if (stills) {
   const p = await open()
-  for (const s of stills.split(',')) await p.shot(Number(s), join(outDir, `still-${Number(s).toFixed(2).padStart(5, '0')}.jpg`))
+  for (const s of stills.split(',')) { const a = Date.now(); await p.shot(Number(s), join(outDir, `still-${Number(s).toFixed(2).padStart(5, '0')}.jpg`)); if (rest.includes('--time')) console.log(s, `${Date.now() - a} ms`) }
   await p.browser.close()
 } else {
   const frames = Math.ceil(tl.total * FPS)

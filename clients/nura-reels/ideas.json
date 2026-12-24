@@ -16,7 +16,7 @@
   "forms": ["rechnung", "fuehrung", "gegen-die-konvention", "beschwerdebrief", "wetterbericht", "gerichtsverhandlung", "sportkommentar", "stellenanzeige", "kassenbon", "gebrauchsanweisung", "protokoll", "nachruf"],
   "worlds": {
     "flaeche-geometrie": "Flächige Figuren in den Salonfarben, ein Motiv verwandelt sich ins nächste (Reel 01).",
-    "3d-museum": "three.js, Kamerafahrt, Spots, Streifentapete des Salons (Reel 02).",
+    "3d-spiegelschrank": "three.js mit engine/film.js: Spiegelschrank mit beleuchteten Nischen, weiche Schatten, Tiefenschärfe, Fahrt durch den Spiegel in den Salon (Reel 02).",
     "typografie-zoom": "Nur Schrift und Zahlen, eine durchgehende Kamerabewegung (Reel 03).",
     "eine-linie": "Eine einzige Linie zeichnet die ganze Geschichte ohne abzusetzen.",
     "papierschnitt": "Ausgeschnittenes Papier in Schichten mit harten Schatten.",
