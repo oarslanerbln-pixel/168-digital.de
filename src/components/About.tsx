@@ -33,6 +33,8 @@ export default function About() {
     ],
     [t('about_f_product'), <a href={`${ownProduct.url}${lang}`} target="_blank" rel="noopener">eSIMurg</a>],
     [t('about_f_quote'), t('about_f_quote_v')],
+    // Same hours as openingHoursSpecification in index.html and the Google profile.
+    [t('about_f_hours'), t('about_f_hours_v')],
     [
       t('about_f_contact'),
       <ul className="about-fact-links">
