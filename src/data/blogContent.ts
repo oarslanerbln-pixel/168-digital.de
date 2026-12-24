@@ -39,7 +39,7 @@ export const blogPosts: BlogPost[] = [
     glowColor: '#f43f5e',
     content: {
       de: {
-        metaTitle: 'Hochzeitsvideo Berlin: Preisfaktoren, Ablauf & worauf Sie achten sollten',
+        metaTitle: 'Hochzeitsvideo Berlin: Kosten, Ablauf & Tipps',
         metaDescription: 'Wovon hängt der Preis eines Hochzeitsvideos in Berlin ab? Preisfaktoren, Ablauf am Hochzeitstag und eine Checkliste zur Auswahl Ihres Videografen — von 1618 Digital.',
         title: 'Hochzeitsvideo Berlin: Preisfaktoren, Ablauf & worauf Sie wirklich achten sollten',
         excerpt: 'Angebote für Hochzeitsvideos in Berlin liegen weit auseinander. Wir erklären, woher die Unterschiede kommen und wie Sie den richtigen Videografen für Ihren Tag finden.',
@@ -64,7 +64,7 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       en: {
-        metaTitle: 'Wedding Videography Berlin: What Drives the Price & What to Look For',
+        metaTitle: 'Wedding Videographer Berlin: Cost, Process & Tips',
         metaDescription: 'What drives the price of wedding videography in Berlin? Pricing factors, drone-permit requirements, and a checklist for choosing your videographer.',
         title: 'Wedding Videography in Berlin: What Drives the Price & What to Look For',
         excerpt: 'Wedding video quotes in Berlin vary enormously. Here is where that gap actually comes from, and how to pick the right videographer for your day.',
@@ -89,7 +89,7 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       tr: {
-        metaTitle: 'Berlin Düğün Video Çekimi: Fiyatı Belirleyen Faktörler ve Nelere Dikkat Etmeli',
+        metaTitle: 'Berlin Düğün Video Çekimi: Fiyat, Süreç & İpuçları',
         metaDescription: 'Berlin\'de düğün video çekiminin fiyatını ne belirler? Fiyatı belirleyen faktörler, drone çekimi için yasal gereklilikler ve videograf seçim rehberi.',
         title: 'Berlin Düğün Video Çekimi: Fiyatı Belirleyen Faktörler ve Nelere Dikkat Etmeli',
         excerpt: 'Berlin\'de düğün video teklifleri arasında büyük farklar var. Bu farkın nereden geldiğini ve gününüz için doğru videografı nasıl seçeceğinizi anlatıyoruz.',
@@ -122,7 +122,7 @@ export const blogPosts: BlogPost[] = [
     glowColor: '#f59e0b',
     content: {
       de: {
-        metaTitle: 'Drohnenaufnahmen für Unternehmen in Berlin: Nutzen & rechtliche Basics',
+        metaTitle: 'Drohnenaufnahmen für Unternehmen: Nutzen & Recht',
         metaDescription: 'Wann lohnen sich Drohnenaufnahmen für Ihr Unternehmen, welche Genehmigungen braucht ein Anbieter in Berlin, und wie läuft ein Dreh ab? Der Praxis-Guide.',
         title: 'Drohnenaufnahmen für Unternehmen in Berlin: Wann sie sich lohnen und was rechtlich gilt',
         excerpt: 'Ein Immobilienprojekt, ein Firmengelände, eine Eventlocation — Luftaufnahmen wirken sofort professioneller. Aber nicht jeder Anbieter darf legal fliegen. Ein Praxis-Guide.',
@@ -147,7 +147,7 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       en: {
-        metaTitle: 'Drone Footage for Businesses in Berlin: Value & Legal Basics',
+        metaTitle: 'Drone Footage for Businesses in Berlin: Value & Law',
         metaDescription: 'When is drone footage worth it for your business, what license does a Berlin operator need, and how does a shoot actually work? A practical guide.',
         title: 'Drone Footage for Businesses in Berlin: When It Pays Off & What the Law Requires',
         excerpt: 'A real estate listing, a company campus, an event venue — aerial footage instantly reads as more professional. But not every operator is legally allowed to fly. Here\'s a practical guide.',
@@ -172,7 +172,7 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       tr: {
-        metaTitle: 'Berlin\'de Şirketlere Drone Çekimi: Ne Zaman Değer ve Yasal Gereklilikler',
+        metaTitle: 'Şirketler için Drone Çekimi: Fayda & Yasal Kurallar',
         metaDescription: 'Şirketiniz için drone çekimi ne zaman mantıklı, Berlin\'de bir sağlayıcının hangi lisansa sahip olması gerekir ve çekim süreci nasıl işler? Pratik rehber.',
         title: 'Berlin\'de Şirketlere Drone Çekimi: Ne Zaman Değer Katar, Yasal Olarak Nelere Dikkat Edilmeli',
         excerpt: 'Bir gayrimenkul projesi, bir şirket kampüsü, bir etkinlik mekânı — havadan görüntüler anında daha profesyonel görünür. Ama her sağlayıcı yasal olarak uçamaz. İşte pratik rehber.',
@@ -205,7 +205,7 @@ export const blogPosts: BlogPost[] = [
     glowColor: '#38bdf8',
     content: {
       de: {
-        metaTitle: 'Website-Kosten Berlin 2026: Wovon der Preis einer individuellen Website abhängt',
+        metaTitle: 'Was kostet eine Website 2026? Preise richtig vergleichen',
         metaDescription: 'Wovon hängen die Kosten einer professionellen Website oder eines SaaS-Tools in Berlin 2026 ab? Projekttypen, versteckte Kosten und wie Sie Angebote vergleichen.',
         title: 'Wovon hängen die Kosten einer individuellen Website in Berlin 2026 ab?',
         excerpt: 'Baukasten im Monatsabo oder Individualentwicklung? Wir ordnen die Projekttypen ein — und zeigen, worauf es bei der Wahl wirklich ankommt.',
@@ -233,7 +233,7 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       en: {
-        metaTitle: 'Website Costs in Berlin 2026: What Drives the Price of a Custom Website',
+        metaTitle: 'Website Cost in Berlin 2026: What Drives the Price',
         metaDescription: 'What drives the cost of a professional website or SaaS tool in Berlin in 2026? Project types, hidden costs, and how to compare quotes.',
         title: 'What Drives the Cost of a Custom Website in Berlin in 2026?',
         excerpt: 'A website builder subscription or custom development? We break down the project types — and what actually matters when choosing.',
@@ -261,7 +261,7 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       tr: {
-        metaTitle: 'Berlin\'de Web Sitesi Maliyeti 2026: Özel Bir Web Sitesinin Fiyatını Ne Belirler',
+        metaTitle: 'Web Sitesi Maliyeti 2026: Fiyatı Ne Belirler?',
         metaDescription: 'Berlin\'de 2026\'da profesyonel bir web sitesi ya da SaaS aracının maliyetini ne belirler? Proje tipleri, gizli maliyetler ve teklifleri karşılaştırma rehberi.',
         title: 'Berlin\'de 2026\'da Özel Bir Web Sitesinin Maliyetini Ne Belirler?',
         excerpt: 'Aylık abonelikli hazır site oluşturucu mu, yoksa özel geliştirme mi? Proje tiplerini ve seçimde asıl önemli olan noktaları anlatıyoruz.',
@@ -301,7 +301,7 @@ export const blogPosts: BlogPost[] = [
     glowColor: '#22c55e',
     content: {
       de: {
-        metaTitle: 'QR-Speisekarte oder gedruckte Karte? Ein ehrlicher Vergleich für Restaurants',
+        metaTitle: 'QR-Speisekarte oder gedruckte Karte? Der Vergleich',
         metaDescription: 'QR-Code-Speisekarte oder gedruckte Karte: Was ist für Ihr Café oder Restaurant besser? Vor- und Nachteile, Mythen und warum die beste Lösung oft beides ist.',
         title: 'QR-Speisekarte oder gedruckte Karte? Ein ehrlicher Vergleich',
         excerpt: 'Die kurze Antwort: Für Preise, Sprachen und Allergene ist die QR-Karte klar im Vorteil – ganz ersetzen sollte sie die gedruckte Karte aber selten. Was wofür spricht.',
@@ -331,7 +331,7 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       en: {
-        metaTitle: 'QR Code Menu or Printed Menu? An Honest Comparison for Restaurants',
+        metaTitle: 'QR Code Menu or Printed Menu? An Honest Comparison',
         metaDescription: 'QR code menu or printed menu: which is better for your café or restaurant? Pros, cons, common myths and why the best answer is often both.',
         title: 'QR Code Menu or Printed Menu? An Honest Comparison',
         excerpt: 'The short answer: for prices, languages and allergens a QR menu clearly wins — but it should rarely replace the printed menu completely. Here is what speaks for each.',
@@ -361,7 +361,7 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       tr: {
-        metaTitle: 'QR Kod Menü mü, Basılı Menü mü? Restoranlar İçin Dürüst Bir Karşılaştırma',
+        metaTitle: 'QR Menü mü, Basılı Menü mü? Dürüst Karşılaştırma',
         metaDescription: 'QR kod menü mü basılı menü mü: Kafeniz veya restoranınız için hangisi daha iyi? Artıları, eksileri, yaygın yanılgılar ve en iyi cevabın neden çoğu zaman ikisi olduğu.',
         title: 'QR Kod Menü mü, Basılı Menü mü? Dürüst Bir Karşılaştırma',
         excerpt: 'Kısa cevap: Fiyatlar, diller ve alerjenler söz konusu olduğunda QR menü açıkça önde – ama basılı menünün yerini tamamen alması nadiren doğru. Hangisi neden tercih edilmeli.',
@@ -402,7 +402,7 @@ export const blogPosts: BlogPost[] = [
     glowColor: '#e0a42a',
     content: {
       de: {
-        metaTitle: 'KI-Telefonassistent für kleine Unternehmen: Nutzen, Kosten, Recht',
+        metaTitle: 'KI-Telefonassistent: Nutzen, Kosten & Recht erklärt',
         metaDescription: 'Was ein KI-Telefonassistent für Restaurant, Salon oder Werkstatt leistet, woraus sich die Kosten zusammensetzen und was DSGVO und KI-Verordnung verlangen.',
         title: 'KI-Telefonassistent für kleine Unternehmen: Was er kann, was er kostet, was erlaubt ist',
         excerpt: 'Ein KI-Telefonassistent nimmt Anrufe an, wenn niemand kann, und bucht Termin oder Tisch. Wann sich das lohnt, woraus die Kosten bestehen und welche Regeln gelten.',
@@ -440,7 +440,7 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       en: {
-        metaTitle: 'AI Phone Assistant for Small Businesses: Benefits, Cost, Rules',
+        metaTitle: 'AI Phone Assistant: Benefits, Cost & Rules Explained',
         metaDescription: 'What an AI phone assistant does for a restaurant, salon or garage, what the cost is made up of, and what GDPR and the EU AI Act require.',
         title: 'AI Phone Assistants for Small Businesses: What They Do, What They Cost, What Is Allowed',
         excerpt: 'An AI phone assistant answers when nobody can and books the table or appointment. When it pays off, what the cost is made up of and which rules apply.',
@@ -478,7 +478,7 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       tr: {
-        metaTitle: 'Küçük İşletmeler için Yapay Zekâ Telefon Asistanı: Fayda, Maliyet',
+        metaTitle: 'Yapay Zekâ Telefon Asistanı: Fayda, Maliyet & Kurallar',
         metaDescription: 'Yapay zekâ telefon asistanı restoran, kuaför veya oto servis için ne yapar, maliyeti nelerden oluşur, DSGVO ve AB Yapay Zekâ Yasası ne ister?',
         title: 'Küçük İşletmeler için Yapay Zekâ Telefon Asistanı: Ne Yapar, Maliyeti Nedir, Neye İzin Var?',
         excerpt: 'Yapay zekâ telefon asistanı, kimse açamadığında aramayı yanıtlar, masa veya randevu ayırır. Ne zaman değer, maliyeti nelerden oluşur ve hangi kurallar geçerli?',

@@ -30,6 +30,11 @@ export interface ServiceMeta {
   /** Inquiry-form topic preselected by this service page's CTA, so the
    *  lead arrives already sorted. */
   contactTopic: ContactTopic;
+  /** The blog guide that answers this service's most common question. The
+   *  link text is that question, not the post's title: it tells readers and
+   *  search engines what the page answers. Kept here so a service page does
+   *  not have to load every article. Slugs are checked in App.test.tsx. */
+  guide?: { slug: string; label: Record<'en' | 'de' | 'tr', string> };
 }
 
 /**
@@ -50,6 +55,10 @@ export const services: ServiceMeta[] = [
     image: '/services/web',
     imageAltKey: 'service_web_img_alt',
     contactTopic: 'website',
+    guide: {
+      slug: 'website-kosten-berlin-2026',
+      label: { en: 'What does a website cost in Berlin?', de: 'Was kostet eine Website in Berlin?', tr: "Berlin'de bir web sitesi ne kadar tutar?" },
+    },
   },
   {
     slug: 'ai-agents-automation',
@@ -62,6 +71,10 @@ export const services: ServiceMeta[] = [
     image: '/services/ai',
     imageAltKey: 'service_ai_img_alt',
     contactTopic: 'ai',
+    guide: {
+      slug: 'ki-telefonassistent-kleine-unternehmen',
+      label: { en: 'What can an AI phone assistant do, and what does it cost?', de: 'Was kann ein KI-Telefonassistent und was kostet er?', tr: 'Yapay zekâ telefon asistanı ne yapar, maliyeti nedir?' },
+    },
   },
   {
     slug: 'digital-menus',
@@ -74,6 +87,10 @@ export const services: ServiceMeta[] = [
     image: '/services/menu',
     imageAltKey: 'service_menu_img_alt',
     contactTopic: 'menu',
+    guide: {
+      slug: 'qr-speisekarte-oder-gedruckte-karte',
+      label: { en: 'QR menu or printed menu: which is better?', de: 'QR-Speisekarte oder gedruckte Karte: Was ist besser?', tr: 'QR menü mü, basılı menü mü daha iyi?' },
+    },
   },
   {
     slug: 'wedding-event-films',
@@ -86,6 +103,10 @@ export const services: ServiceMeta[] = [
     image: '/services/event',
     imageAltKey: 'service_event_img_alt',
     contactTopic: 'film',
+    guide: {
+      slug: 'hochzeitsvideo-berlin-kosten-tipps',
+      label: { en: 'What drives the price of a wedding video?', de: 'Wovon hängt der Preis eines Hochzeitsvideos ab?', tr: 'Düğün videosunun fiyatını ne belirler?' },
+    },
   },
   {
     slug: 'video-drone-production',
@@ -98,6 +119,10 @@ export const services: ServiceMeta[] = [
     image: '/services/drone',
     imageAltKey: 'service_media_img_alt',
     contactTopic: 'film',
+    guide: {
+      slug: 'drohnenaufnahmen-unternehmen-berlin-recht',
+      label: { en: 'Are drone shots allowed in Berlin?', de: 'Sind Drohnenaufnahmen in Berlin erlaubt?', tr: "Berlin'de drone çekimi yasal mı?" },
+    },
   },
   {
     slug: 'social-media-marketing',

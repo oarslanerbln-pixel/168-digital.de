@@ -5,7 +5,7 @@ import { ChevronRight, ArrowUpRight } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import NotFoundPage from './NotFoundPage';
 import Contact from '../components/Contact';
-import { getBlogPostBySlug } from '../data/blogContent';
+import { blogPosts, getBlogPostBySlug } from '../data/blogContent';
 import type { Lang } from '../data/serviceContent';
 import { getServiceBySlug } from '../data/services';
 // Layout classes (.service-hero, .service-breadcrumb …) live in ServicePage.css;
@@ -38,7 +38,9 @@ export default function BlogPostPage() {
       description: content.metaDescription,
       datePublished: post.publishedAt,
       dateModified: post.publishedAt,
-      author: { '@type': 'Person', name: 'Ömer Arslaner' },
+      image: `${SITE_URL}/og/${lang}/${post.slug}.jpg`,
+      mainEntityOfPage: absolute(`/blog/${post.slug}`),
+      author: { '@type': 'Person', '@id': `${SITE_URL}/#founder`, name: 'Ömer Arslaner', url: absolute('/about') },
       publisher: { '@id': `${SITE_URL}/#business` },
       url: absolute(`/blog/${post.slug}`),
       inLanguage: lang,
@@ -60,6 +62,8 @@ export default function BlogPostPage() {
         path={`/blog/${post.slug}`}
         title={content.metaTitle}
         description={content.metaDescription}
+        image={post.slug}
+        ogType="article"
         jsonLd={jsonLd}
       />
 
@@ -123,6 +127,17 @@ export default function BlogPostPage() {
             </div>
           </div>
         )}
+
+        <div className="service-related blog-post-related">
+          <h2 className="service-section-heading">{t('blog_more')}</h2>
+          <div className="service-related-links">
+            {blogPosts.filter((p) => p.slug !== post.slug).map((p) => (
+              <Link key={p.slug} to={localize(`/blog/${p.slug}`)} className="service-related-link">
+                {(p.content[lang] ?? p.content.en).metaTitle} <ArrowUpRight size={14} />
+              </Link>
+            ))}
+          </div>
+        </div>
       </article>
 
       <div className="section-divider" />

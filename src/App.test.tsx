@@ -2,6 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { fireEvent, render, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from './App';
+import { services } from './data/services';
+import { getBlogPostBySlug } from './data/blogContent';
 import './i18n';
 
 describe('App routing', () => {
@@ -62,5 +64,11 @@ describe('App routing', () => {
     fireEvent.click(container.querySelector('.lang-toggle-btn')!);
     await waitFor(() => expect(document.documentElement.lang).toBe('tr'), { timeout: 5000 });
     expect(container.querySelector('form')).toBe(form);
+  });
+
+  it('links every service guide to an existing blog post', () => {
+    for (const service of services) {
+      if (service.guide) expect(getBlogPostBySlug(service.guide.slug), service.slug).toBeDefined();
+    }
   });
 });

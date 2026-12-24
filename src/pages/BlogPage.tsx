@@ -22,6 +22,17 @@ export default function BlogPage() {
     '@type': 'CollectionPage',
     name: t('blog_meta_title'),
     url: absolute('/blog'),
+    inLanguage: lang,
+    isPartOf: { '@id': 'https://1618-digital.de/#website' },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: blogPosts.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: (p.content[lang] ?? p.content.en).title,
+        url: absolute(`/blog/${p.slug}`),
+      })),
+    },
   };
 
   return (

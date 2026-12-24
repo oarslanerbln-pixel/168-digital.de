@@ -1,5 +1,11 @@
 /* See OwnProduct.tsx. */
+/* Full width, so the light behind the devices can run out into the page
+   instead of ending at a box; the content keeps the usual measure. */
 .own-section {
+  max-width: none;
+  padding-inline: max(40px, calc((100% - 1200px) / 2));
+  overflow: hidden;
+  overflow: clip;
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   gap: clamp(40px, 5vw, 80px);
@@ -90,20 +96,17 @@
 .own-stage {
   position: relative;
   min-width: 0;
-  padding: 13% 6% 15% 6%;
-  overflow: hidden;
-  background: var(--bg-sunken);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
+  padding: 9% 5% 12% 2%;
 }
 
 .own-screen {
   position: relative;
   overflow: hidden;
   background: var(--bg-dark);
-  border: 1px solid var(--line-strong);
+  border: 1px solid rgba(var(--saffron-rgb), 0.55);
   border-radius: 10px;
-  box-shadow: var(--shadow-float);
+  /* Lit from behind, like the LED edge of the hero screen. */
+  box-shadow: 0 0 28px -4px rgba(var(--saffron-rgb), 0.5), 0 0 110px -10px rgba(var(--saffron-rgb), 0.45);
 }
 
 .own-screen img {
@@ -138,15 +141,15 @@
 
 .own-phone {
   position: absolute;
-  right: 3.5%;
-  bottom: 5%;
+  right: 0;
+  bottom: 2%;
   width: 25%;
   height: auto;
   border: clamp(3px, 0.5vw, 6px) solid #000;
-  outline: 1px solid var(--line-strong);
+  outline: 1px solid rgba(var(--saffron-rgb), 0.6);
   border-radius: clamp(14px, 2.2vw, 28px);
   background: #000;
-  box-shadow: var(--shadow-float);
+  box-shadow: -18px 24px 60px -12px rgba(0, 0, 0, 0.8), 0 0 60px -14px rgba(var(--saffron-rgb), 0.6);
 }
 
 @supports (animation-timeline: view()) {
@@ -181,7 +184,8 @@
   }
   .own-stage {
     order: 1;
-    margin-top: 32px;
+    margin-top: 20px;
+    padding: 12% 5% 16% 2%;
   }
   .own-facts,
   .own-points,
@@ -195,8 +199,11 @@
     flex: 1 1 100%;
     justify-content: center;
   }
+  .own-section {
+    padding-inline: 20px;
+  }
   .own-stage {
-    padding: 14% 4% 24%;
+    padding: 16% 4% 26% 0;
   }
   .own-phone {
     width: 30%;
