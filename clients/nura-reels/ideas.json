@@ -1,0 +1,38 @@
+{
+  "principles": {
+    "opportunitaetskosten": { "name": "Opportunitätskosten", "kern": "Was etwas wirklich kostet, ist das, was du in der Zeit nicht tust.", "fair": "Rechenweg offen zeigen, Annahmen als Annahmen sprechen." },
+    "versunkene-kosten": { "name": "Versunkene Kosten", "kern": "Bezahltes Geld soll die nächste Entscheidung nicht mehr steuern.", "fair": "Über die Situation lachen, nie über die Person." },
+    "transparenz-statt-reaktanz": { "name": "Reaktanz", "kern": "Wer den Haken selbst zeigt, muss ihn nicht verteidigen.", "fair": "Alle Bedingungen vollständig, lesbar, im Bild." },
+    "gegenwartspraeferenz": { "name": "Gegenwartspräferenz", "kern": "Morgen ist immer der bessere Tag, bis er heute ist.", "fair": "Den kleinsten nächsten Schritt zeigen, keinen Druck aufbauen." },
+    "auswahlueberlastung": { "name": "Auswahlüberlastung", "kern": "Ab der zwölften Option entscheidet man sich für keine.", "fair": "Auswahl wirklich verkleinern, nicht nur behaupten." },
+    "planungsfehlschluss": { "name": "Planungsfehlschluss", "kern": "„Nur schnell“ dauert immer.", "fair": "Alltagsbeobachtung statt erfundener Statistik." },
+    "spotlight-effekt": { "name": "Spotlight-Effekt", "kern": "Andere achten viel weniger auf dich, als du denkst.", "fair": "Entlasten. Keine Unsicherheit wecken, um sie zu verkaufen." },
+    "selbstbindung": { "name": "Selbstbindung", "kern": "Ein Termin schützt eine Absicht besser als ein Vorsatz.", "fair": "Unverbindlichkeit der Anfrage dazusagen." },
+    "mentale-buchfuehrung": { "name": "Mentale Buchführung", "kern": "Fünf Euro sind je nach Konto im Kopf viel oder nichts.", "fair": "Nur mit echten Preisen aus brand.json rechnen." },
+    "peak-end-regel": { "name": "Höhepunkt-Ende-Regel", "kern": "Erinnert wird der stärkste Moment und der letzte.", "fair": "Zeigen, was am Ende einer Behandlung tatsächlich passiert." },
+    "ikea-effekt": { "name": "IKEA-Effekt", "kern": "Selbstgemachtes überschätzt man. Bis zum zweiten Nagel.", "fair": "Selbermachen respektieren." },
+    "status-quo": { "name": "Status-quo-Verzerrung", "kern": "„War schon immer so“ ist auch eine Entscheidung.", "fair": "Nichts zu tun muss eine gute Option bleiben." }
+  },
+  "forms": ["rechnung", "fuehrung", "gegen-die-konvention", "beschwerdebrief", "wetterbericht", "gerichtsverhandlung", "sportkommentar", "stellenanzeige", "kassenbon", "gebrauchsanweisung", "protokoll", "nachruf"],
+  "worlds": {
+    "flaeche-geometrie": "Flächige Figuren in den Salonfarben, ein Motiv verwandelt sich ins nächste (Reel 01).",
+    "3d-museum": "three.js, Kamerafahrt, Spots, Streifentapete des Salons (Reel 02).",
+    "typografie-zoom": "Nur Schrift und Zahlen, eine durchgehende Kamerabewegung (Reel 03).",
+    "eine-linie": "Eine einzige Linie zeichnet die ganze Geschichte ohne abzusetzen.",
+    "papierschnitt": "Ausgeschnittenes Papier in Schichten mit harten Schatten.",
+    "fallblatt": "Anzeigetafel wie am Bahnhof, jede Zeile klappt um.",
+    "thermobon": "Ein Kassenbon läuft durch das Bild, die Kamera fährt mit.",
+    "schattenspiel": "Hände und Werkzeuge als Schatten auf der Tapete, eine Lampe.",
+    "draufsicht": "Tisch von oben, Dinge ordnen sich zu Diagrammen."
+  },
+  "briefs": [
+    { "title": "Nur schnell", "service": "Gel-Maniküre", "principle": "planungsfehlschluss", "form": "sportkommentar", "world": "draufsicht", "hook": "20:14 Uhr. Sie will sich nur schnell die Nägel machen.", "twist": "Live-Kommentar bis 23:40 Uhr. Die linke Hand ist fertig, die rechte war es kurz.", "beleg": "Keine Zeitangabe für den Salontermin nennen, bevor das Studio sie bestätigt." },
+    { "title": "Augenbrauen vor Gericht", "service": "Brow Lamination", "principle": "status-quo", "form": "gerichtsverhandlung", "world": "schattenspiel", "hook": "Die Anklage: 2003, zu dünn gezupft.", "twist": "Freispruch, das Haar darf wieder in eine Richtung.", "beleg": "Lamination richtet vorhandene Haare aus. Kein Wachstum versprechen." },
+    { "title": "Stellenanzeige", "service": "Maniküre", "principle": "mentale-buchfuehrung", "form": "stellenanzeige", "world": "papierschnitt", "hook": "Gesucht: zehn Mitarbeiter. Kein Urlaub, Spülwasser täglich.", "twist": "Deine Finger haben sich beworben. Du hast sie nie gefragt, wie es läuft.", "beleg": "-" },
+    { "title": "Montag", "service": "Online-Termin", "principle": "gegenwartspraeferenz", "form": "protokoll", "world": "fallblatt", "hook": "Montag fange ich an. Stand: 52 Montage.", "twist": "Termin in 60 Sekunden. Das passt noch in diesen Donnerstag.", "beleg": "„Termin in 60 Sekunden“ steht so auf der Website, der Ablauf hat vier Schritte." },
+    { "title": "Der zwölfte Tab", "service": "Beratung", "principle": "auswahlueberlastung", "form": "wetterbericht", "world": "typografie-zoom", "hook": "Heute: elf Behandlungen, zwölf offene Tabs, keine Entscheidung.", "twist": "Eine Person, eine Frage: Was stört dich am meisten?", "beleg": "Anzahl der Behandlungen vor Dreh auf der Website zählen." },
+    { "title": "Niemand hat geguckt", "service": "Waxing Gesicht", "principle": "spotlight-effekt", "form": "protokoll", "world": "eine-linie", "hook": "Protokoll einer U-Bahn-Fahrt. Personen, die auf deine Oberlippe geschaut haben: null.", "twist": "Machen kannst du es trotzdem. Für den einen Menschen im Spiegel.", "beleg": "Spotlight-Effekt: Gilovich, Medvec, Savitsky (2000)." },
+    { "title": "Nachruf auf einen Rasierer", "service": "Laser Beine komplett", "principle": "opportunitaetskosten", "form": "nachruf", "world": "papierschnitt", "hook": "Er war stumpf, aber er war immer da.", "twist": "Zwischen zwei Sitzungen darf er noch mal ran. Zupfen und Wachsen dagegen nicht.", "beleg": "Mehrere Sitzungen nötig. Kein „für immer haarfrei“." },
+    { "title": "Der Bon", "service": "Gutschein", "principle": "peak-end-regel", "form": "kassenbon", "world": "thermobon", "hook": "1 × Kerze, 1 × Kerze, 1 × Kerze. Ihr habt euch dieses Jahr dreimal Kerzen geschenkt.", "twist": "Letzte Position: eine Pause. Nicht duftend, aber benutzt.", "beleg": "Gutscheine gibt es im Salon oder per DM." }
+  ]
+}

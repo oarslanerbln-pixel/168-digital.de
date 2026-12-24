@@ -1,0 +1,36 @@
+{
+  "title": "Kleingedrucktes",
+  "service": "Aktion 99 €",
+  "principle": "transparenz-statt-reaktanz",
+  "form": "gegen-die-konvention",
+  "world": "typografie-zoom",
+  "validUntil": "2026-12-31",
+  "script": "[dry, matter of fact] 99 Euro statt 129. [pause] Und jetzt suchst du das Sternchen. [short pause] Hier ist es. Wir lesen es zusammen. [pause] Gültig bis 31. Dezember. [short pause] Solange Termine frei sind. [short pause] Nicht mit anderen Aktionen kombinierbar. [short pause] Mehrwertsteuer ist drin. [long pause] Das war alles. [pause] [warmly] Dafür gibt es ein Aquafacial mit Microneedling. Oder ein Aquafacial mit Mikrodermabrasion. [pause] Noch Fragen? Beantworten wir gern. [amused] In normaler Schriftgröße. [pause] Nura Luxe Beauty, in Moabit.",
+  "music": "Minimal dry funk, instrumental, 100 BPM. Short plucked electric bass, finger snaps, rim clicks and a muted clavinet, restrained and confident, very few notes. Second half adds a light kick and one warm organ chord, clean stop.",
+  "facts": ["Aktionsbedingungen wörtlich von nuraluxebeauty.de, Stand 21.12.2026."],
+  "lead": 0.2,
+  "tail": 3.4,
+  "holds": [
+    { "after": "drin.", "add": 0.35 },
+    { "after": "alles.", "add": 0.7 },
+    { "after": "gern.", "add": 0.15 }
+  ],
+  "mutes": [{ "from": { "word": "drin.", "edge": "end", "offset": 0.05 }, "to": { "word": "Dafür", "offset": -0.12 } }],
+  "sfx": [
+    { "word": "Hier", "offset": -0.25, "file": "whoosh", "gain": 6 },
+    { "word": "Gültig", "offset": -0.1, "file": "thump", "gain": 8 },
+    { "word": "31.", "offset": 0.1, "file": "paper", "gain": 12 },
+    { "word": "Solange", "offset": -0.1, "file": "thump", "gain": 8 },
+    { "word": "Nicht", "offset": -0.1, "file": "thump", "gain": 8 },
+    { "word": "kombinierbar.", "offset": 0.05, "file": "glass", "gain": 10 },
+    { "word": "Mehrwertsteuer", "offset": -0.1, "file": "thump", "gain": 8 },
+    { "word": "ist", "n": 2, "offset": 0.1, "file": "lamp", "gain": 0 },
+    { "word": "Dafür", "offset": -0.12, "file": "thump", "gain": 10 },
+    { "word": "Oder", "offset": 0, "file": "paper", "gain": 12 },
+    { "word": "normaler", "offset": -0.15, "file": "whoosh", "gain": 4 },
+    { "word": "Nura", "offset": -0.12, "file": "thump", "gain": 8 }
+  ],
+  "cover": 2.9,
+  "caption": "Du hast das Sternchen gesucht. Wir auch, jedes Mal.\n\nHier steht deshalb alles, in einer Größe, die man lesen kann:\nAquafacial + Microneedling oder Aquafacial + Mikrodermabrasion. 99 € statt 129 €. Gültig bis 31.12.2026, solange Termine verfügbar sind. Nicht mit anderen Aktionen kombinierbar. Preise inkl. MwSt.\n\nFragen? Schreib uns eine DM.\n\n📍 Beusselstraße 46, Moabit\nTermin: nuraluxebeauty.de",
+  "hashtags": "#aquafacial #microneedling #moabit #berlinkosmetik #nuraluxebeauty"
+}

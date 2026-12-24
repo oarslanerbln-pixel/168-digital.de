@@ -1,0 +1,17 @@
+{
+  "name": "nura-reels",
+  "private": true,
+  "type": "module",
+  "description": "Reel engine for Nura Luxe Beauty: script + voice timing + deterministic HTML scene -> 1080x1920 MP4",
+  "scripts": {
+    "idea": "node engine/idea.mjs",
+    "lint": "node engine/lint.mjs",
+    "render": "node engine/render.mjs",
+    "mix": "node engine/mix.mjs",
+    "post": "node engine/post.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "three": "^0.188.0"
+  }
+}

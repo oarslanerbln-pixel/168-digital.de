@@ -1,0 +1,21 @@
+{
+  "name": "Nura Luxe Beauty",
+  "street": "Beusselstraße 46",
+  "city": "10553 Berlin-Moabit",
+  "hours": "Mo–Sa 10–18 Uhr",
+  "web": "nuraluxebeauty.de",
+  "instagram": "@nura_luxe_beauty",
+  "checked": "2026-12-21",
+  "services": {
+    "Gesicht": ["Aquafacial", "Hydrafacial", "Deep Cleansing Facial", "Anti-Aging Facial", "Microneedling", "Mikrodermabrasion"],
+    "Lashes & Brows": ["Lash Lifting", "Brow Lamination", "Lash & Brow Kombi"],
+    "Nails": ["Maniküre", "Gel-Maniküre", "Pediküre"],
+    "Haarentfernung": ["Laser Achseln", "Laser Beine komplett", "Waxing Gesicht"],
+    "Beratung": ["Hautanalyse"]
+  },
+  "prices": [
+    { "amounts": ["99", "129"], "validUntil": "2026-12-31", "terms": "Aquafacial + Microneedling oder Aquafacial + Mikrodermabrasion. 99 € statt 129 €. Gültig bis 31.12.2026, solange Termine verfügbar. Nicht mit anderen Aktionen kombinierbar. Preise inkl. MwSt." }
+  ],
+  "voice": { "name": "Dana", "voice_id": "otF9rqKzRHFgfwf6serQ", "model": "eleven_v4" },
+  "elevenlabsFlow": "vC4UeFYJL6Ldgy2V3Wll"
+}

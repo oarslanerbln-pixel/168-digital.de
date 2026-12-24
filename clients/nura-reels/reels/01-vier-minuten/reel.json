@@ -1,0 +1,35 @@
+{
+  "title": "Vier Minuten",
+  "service": "Lash Lifting",
+  "principle": "opportunitaetskosten",
+  "form": "rechnung",
+  "world": "flaeche-geometrie",
+  "script": "[dry, matter of fact] Sagen wir, du brauchst morgens 4 Minuten für deine Wimpern. [short pause] Zange, Tusche, Mund offen. [short pause] Warum der Mund dabei offen steht, weiß niemand. [pause] Aufs Jahr gerechnet sind das 24 Stunden. [pause] Ein kompletter Tag. [amused] Mit offenem Mund. [pause] [warmly] Beim Lash Lifting biegen wir deine eigenen Wimpern nach oben. Die Zange hat dann erst mal frei. [pause] Einen Teil von dem Tag kriegst du zurück. [short pause] Was du damit machst, geht uns nichts an. [pause] Nura Luxe Beauty, in Moabit.",
+  "music": "Dry minimalist chamber piece, instrumental, 120 BPM. Pizzicato strings and muted upright piano over a steady ticking woodblock pulse, precise and playful, sparse, close-mic'd. Last third: warm sustained strings and soft upright bass, clean resolved chord.",
+  "facts": ["4 min × 365 = 1.460 min = 24 h 20 min. Die 4 Minuten sind als Annahme formuliert („Sagen wir“)."],
+  "lead": 0.25,
+  "tail": 2.6,
+  "holds": [
+    { "after": "niemand.", "add": 0.3 },
+    { "after": "Stunden.", "add": 0.25 },
+    { "after": "Mund.", "add": 0.5 },
+    { "after": "frei.", "add": 0.3 },
+    { "after": "an.", "add": 0.25 }
+  ],
+  "musicGain": 0.9,
+  "sfx": [
+    { "t": 0.02, "file": "tick", "gain": 8 },
+    { "word": "4", "file": "tick", "gain": 8 },
+    { "word": "Zange,", "offset": 0.02, "file": "lamp", "gain": -2 },
+    { "word": "Tusche,", "offset": -0.05, "file": "paper", "gain": 12 },
+    { "word": "Mund", "offset": -0.02, "file": "thump", "gain": 10 },
+    { "word": "Aufs", "offset": 0, "file": "whoosh", "gain": 4 },
+    { "word": "Mund.", "offset": -0.45, "file": "thump", "gain": 12 },
+    { "word": "biegen", "offset": -0.1, "file": "whoosh", "gain": 4 },
+    { "word": "Teil", "offset": 0, "file": "paper", "gain": 10 },
+    { "word": "Nura", "offset": -0.12, "file": "thump", "gain": 8 }
+  ],
+  "cover": 4.0,
+  "caption": "4 Minuten am Morgen klingen nach nichts. Mal 365 klingen sie anders.\n\nBeim Lash Lifting biegen wir deine eigenen Wimpern nach oben. Die Wimpernzange kann danach erst mal in der Schublade bleiben. Wie lange das bei dir hält, hängt von deinen Wimpern ab. Das sagen wir dir vorher.\n\nWie viele Minuten sind es bei dir? Ehrlich stoppen, dann kommentieren.\n\n📍 Beusselstraße 46, Moabit\nTermin: nuraluxebeauty.de",
+  "hashtags": "#lashlifting #moabit #berlinbeauty #wimpern #nuraluxebeauty"
+}

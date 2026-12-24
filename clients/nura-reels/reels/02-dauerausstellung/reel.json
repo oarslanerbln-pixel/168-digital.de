@@ -1,0 +1,29 @@
+{
+  "title": "Dauerausstellung",
+  "service": "Hautanalyse",
+  "principle": "versunkene-kosten",
+  "form": "fuehrung",
+  "world": "3d-museum",
+  "script": "[calm museum guide, dry humour] Willkommen in deinem Badschrank. [pause] Zu deiner Linken: ein Serum. Gekauft nachts um 1. [short pause] Benutzt: zweimal. [pause] Daneben eine Creme. Bei deiner Freundin hat sie gewirkt. [pause] Und hier das teuerste Stück der Sammlung. Zu schade zum Wegwerfen, seit 3 Jahren. [pause] Ökonomen nennen das versunkene Kosten. Das Geld ist weg, der Tiegel bleibt. [pause] [warmly] Bevor das nächste Stück dazukommt, setz dich kurz hin. [short pause] Wir schauen uns deine Haut an und sagen dir, was du dir sparen kannst. [pause] Hautanalyse bei Nura Luxe Beauty, in Moabit.",
+  "music": "Slow cool jazz trio, instrumental, 84 BPM. Walking upright bass, brushed snare, sparse vibraphone and a few dry Rhodes chords, wry and elegant, intimate small-room recording. Warmer in the last third, clean resolved chord.",
+  "facts": ["Versunkene Kosten: bereits bezahltes Geld, das keine Entscheidung mehr ändern sollte.", "Preis der Hautanalyse steht auf der Website als „auf Anfrage“, darum kein „kostenlos“."],
+  "lead": 0.25,
+  "tail": 2.9,
+  "holds": [
+    { "after": "zweimal.", "add": 0.2 },
+    { "after": "gewirkt.", "add": 0.25 },
+    { "after": "bleibt.", "add": 0.45 },
+    { "after": "hin.", "add": 0.3 }
+  ],
+  "sfx": [
+    { "t": 0.0, "file": "lamp", "gain": 2 },
+    { "word": "Serum.", "offset": -0.1, "file": "glass", "gain": 12 },
+    { "word": "Creme.", "offset": -0.1, "file": "glass", "gain": 12 },
+    { "word": "versunkene", "offset": 0, "file": "thump", "gain": 8 },
+    { "word": "setz", "offset": -0.15, "file": "lamp", "gain": 5 },
+    { "word": "sparen", "offset": 0, "file": "lamp", "gain": -4 }
+  ],
+  "cover": 1.2,
+  "caption": "Jeder Badschrank hat eine Dauerausstellung. Eintritt: längst bezahlt.\n\nDas Geld für das dritte Serum kommt nicht zurück. Das für das vierte kannst du behalten: Bei der Hautanalyse schauen wir uns erst deine Haut an und sagen dir dann, was sie braucht und was nicht.\n\nWelches Stück steht bei dir am längsten?\n\n📍 Beusselstraße 46, Moabit\nTermin: nuraluxebeauty.de",
+  "hashtags": "#hautanalyse #hautpflege #moabit #berlinkosmetik #nuraluxebeauty"
+}
