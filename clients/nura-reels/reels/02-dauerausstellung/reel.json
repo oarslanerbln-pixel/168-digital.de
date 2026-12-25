@@ -16,15 +16,15 @@
     { "after": "hin.", "add": 0.3 }
   ],
   "sfx": [
-    { "word": "deinem", "offset": -0.2, "file": "door-open", "gain": 6 },
+    { "word": "deinem", "offset": -0.77, "file": "door-open", "gain": 6 },
     { "word": "Badschrank.", "offset": 0.1, "file": "lamp", "gain": 4 },
     { "word": "Gekauft", "offset": -0.1, "file": "lamp", "gain": 0 },
-    { "word": "zweimal.", "offset": 0, "file": "dropper", "gain": 8 },
-    { "word": "zweimal.", "offset": 0.4, "file": "dropper", "gain": 7 },
-    { "word": "gewirkt.", "offset": -0.9, "file": "glass", "gain": 10 },
+    { "word": "zweimal.", "offset": -0.18, "file": "dropper", "gain": 8 },
+    { "word": "zweimal.", "offset": 0.22, "file": "dropper", "gain": 7 },
+    { "word": "gewirkt.", "offset": -1.1, "file": "glass", "gain": 10 },
     { "word": "versunkene", "offset": 0, "file": "coins", "gain": -4 },
     { "word": "bleibt.", "offset": 0, "file": "thump", "gain": 6 },
-    { "word": "setz", "offset": -0.35, "file": "door-close", "gain": 2 },
+    { "word": "setz", "offset": -0.06, "file": "door-close", "gain": 2 },
     { "word": "Haut", "offset": 0, "file": "lamp", "gain": 5 },
     { "word": "sparen", "offset": 0, "file": "whoosh", "gain": 0 }
   ],  "cover": 2.0,
