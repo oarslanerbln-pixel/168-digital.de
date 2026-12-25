@@ -5,11 +5,11 @@
 import { existsSync, mkdirSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { join } from 'node:path'
-import { ROOT, cueTime, load } from './timing.mjs'
+import { ROOT, cueTime, cues, load } from './timing.mjs'
 
 const tl = load(process.argv[2])
 const { reel, dir, total } = tl
-const out = join(ROOT, 'out', tl.id)
+const out = join(ROOT, 'out', tl.out)
 mkdirSync(out, { recursive: true })
 
 const inputs = [], filters = []
@@ -23,6 +23,11 @@ const parts = edges.slice(0, -1).map((from, i) => {
   filters.push(`[${v}:a]atrim=${from}:${edges[i + 1]},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,aresample=48000,aformat=channel_layouts=stereo,adelay=${Math.round(at * 1000)}:all=1[v${i}]`)
   return `[v${i}]`
 })
+// The spliced take of a version runs through the same voice chain as the rest.
+for (const c of tl.cuts.filter((x) => x.take)) {
+  filters.push(`[${add(join(dir, `${c.take}.mp3`))}:a]atrim=0:${tl.takeDuration},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,aresample=48000,aformat=channel_layouts=stereo,adelay=${Math.round(c.start * 1000)}:all=1[vt]`)
+  parts.push('[vt]')
+}
 filters.push(`${parts.join('')}amix=inputs=${parts.length}:normalize=0,highpass=f=75,equalizer=f=220:t=q:w=1:g=-1.5,equalizer=f=4200:t=q:w=1.2:g=2,acompressor=threshold=-22dB:ratio=2.5:attack=6:release=120:makeup=2,loudnorm=I=-16:TP=-2:LRA=7,aresample=48000,apad=whole_dur=${total},asplit=2[voice][key]`)
 
 const buses = ['[voice]']
@@ -36,9 +41,9 @@ if (existsSync(music)) {
   buses.push('[music]')
 } else filters.push('[key]anullsink')
 
-;(reel.sfx ?? []).forEach((cue, i) => {
+;cues(tl).forEach((cue, i) => {
   const s = add(join(ROOT, 'audio/sfx', `${cue.file}.mp3`))
-  filters.push(`[${s}:a]aresample=48000,aformat=channel_layouts=stereo,volume=${cue.gain ?? 0}dB,adelay=${Math.max(0, Math.round(cueTime(tl, cue) * 1000))}:all=1[s${i}]`)
+  filters.push(`[${s}:a]aresample=48000,asetrate=${Math.round(48000 * (cue.rate ?? 1))},aresample=48000,aformat=channel_layouts=stereo,volume=${cue.gain ?? 0}dB,adelay=${Math.max(0, Math.round(cue.time * 1000))}:all=1[s${i}]`)
   buses.push(`[s${i}]`)
 })
 filters.push(`${buses.join('')}amix=inputs=${buses.length}:normalize=0,atrim=0:${total},alimiter=limit=0.89[mix]`)
@@ -49,4 +54,4 @@ run([...inputs, '-filter_complex', filters.join(';'), '-map', '[mix]', '-ar', '4
 // Two-pass loudness for Instagram (-14 LUFS): measured first so the gain stays linear.
 const m = JSON.parse(run(['-i', pre, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-']).match(/\{[^{}]+\}/)[0])
 run(['-i', pre, '-af', `loudnorm=I=-14:TP=-1.5:LRA=11:linear=true:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}`, '-ar', '48000', join(out, 'mix.wav')])
-console.log(`${tl.id}: ${total.toFixed(2)}s, pre-master ${m.input_i} LUFS -> -14`)
+console.log(`${tl.out}: ${total.toFixed(2)}s, pre-master ${m.input_i} LUFS -> -14`)

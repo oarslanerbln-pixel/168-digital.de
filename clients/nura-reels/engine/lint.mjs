@@ -5,7 +5,7 @@
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
-import { ROOT } from './timing.mjs'
+import { ROOT, daysLeft } from './timing.mjs'
 
 const read = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'))
 const ideas = read('ideas.json'), brand = read('brand.json')
@@ -22,14 +22,16 @@ const all = readdirSync(join(ROOT, 'reels')).filter((d) => existsSync(join(ROOT,
 let bad = 0
 for (const id of process.argv.slice(2).length ? process.argv.slice(2) : all) {
   const r = read(`reels/${id}/reel.json`), err = [], warn = []
-  const spoken = r.script.replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim()
-  const text = `${spoken}\n${r.caption}`
+  const plain = (x) => x.replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim()
+  const versions = Object.entries(r.variants ?? {})
+  const spoken = plain(r.script), extra = versions.map(([, v]) => plain(v.insert.script))
+  const text = [spoken, ...extra, r.caption, ...versions.map(([, v]) => v.captionLead)].join('\n')
   for (const re of CLICHE) if (re.test(text)) err.push(`Klischee: „${text.match(re)[0]}“`)
   for (const re of CLAIM) if (re.test(text)) err.push(`Nicht belegbar oder Druck: „${text.match(re)[0]}“`)
   if (/!/.test(text)) err.push('Ausrufezeichen')
   if (/—|–/.test(spoken)) err.push('Gedankenstrich im Sprechtext')
   for (const s of spoken.split(/(?<=[.?])\s+/)) if (s.split(' ').length > 16) err.push(`Satz zu lang (${s.split(' ').length} Wörter): ${s}`)
-  const n = spoken.split(' ').length
+  const n = spoken.split(' ').length + Math.max(0, ...extra.map((x) => x.split(' ').length))
   if (n > 90) err.push(`${n} Wörter, höchstens 90 (ca. 32 s)`)
   const amounts = [...text.matchAll(/(\d+(?:[.,]\d+)?)\s*(?:€|Euro)/g)].map((m) => m[1])
   for (const a of new Set(amounts)) {
@@ -38,6 +40,13 @@ for (const id of process.argv.slice(2).length ? process.argv.slice(2) : all) {
     else if (p.validUntil < today) err.push(`Aktion mit ${a} € ist seit ${p.validUntil} abgelaufen`)
     else if (r.validUntil !== p.validUntil) err.push(`validUntil fehlt oder weicht ab (${p.validUntil})`)
   }
+  // A countdown is only fair while it is true: the spoken and written number must be the real one on the posting day.
+  versions.forEach(([k, v], i) => {
+    const real = daysLeft(v.post, r.validUntil)
+    for (const m of `${extra[i]} ${v.captionLead}`.matchAll(/(\d+) Tage/g)) if (Number(m[1]) !== real) err.push(`${k}: „${m[0]}“, am ${v.post} sind es aber ${real}`)
+    if (v.post < today) warn.push(`${k}: Posting-Tag ${v.post} ist vorbei`)
+    if (read(`reels/${id}/${v.insert.take}.json`).words.map((w) => w[0]).join(' ') !== extra[i]) err.push(`${k}: Aufnahme und Skript weichen voneinander ab`)
+  })
   if (!ideas.principles[r.principle]) err.push(`Unbekanntes Prinzip ${r.principle}`)
   if (!ideas.worlds[r.world]) err.push(`Unbekannte Bildwelt ${r.world}`)
   const i = all.indexOf(id)

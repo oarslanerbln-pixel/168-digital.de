@@ -10,9 +10,9 @@
 <script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/", "core": "/engine/core.js", "endcard": "/engine/endcard.js", "film": "/engine/film.js" } }</script>
 <div id="root"></div>
 <script type="module">
-  const id = new URLSearchParams(location.search).get('reel')
+  const q = new URLSearchParams(location.search), id = q.get('reel')
   try {
-    const tl = await (await fetch(`/__timeline/${id}`)).json()
+    const tl = await (await fetch(`/__timeline/${q.get('version')}`)).json()
     await document.fonts.load('700 80px Archivo'); await document.fonts.ready
     const { clock } = await import('core')
     const scene = (await import(`/reels/${id}/scene.js`)).default

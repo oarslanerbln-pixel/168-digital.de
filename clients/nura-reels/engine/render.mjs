@@ -1,6 +1,7 @@
 /**
  * node engine/render.mjs <reel>                 all frames -> out/<reel>.mp4 (with mix.wav if present)
  * node engine/render.mjs <reel> --still 1,4.5   single frames -> out/<reel>/still-*.jpg
+ * A reel with a deadline is rendered per version: 03-kleingedrucktes@5-tage
  * --samples n                                   light samples per frame for 3D reels (fewer = faster preview)
  */
 import { createServer } from 'node:http'
@@ -20,7 +21,7 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applica
 
 const server = createServer(async (req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://x').pathname)
-  if (path.startsWith('/__timeline/')) return res.end(JSON.stringify({ words: tl.words, total: tl.total, reel: tl.reel, brand }))
+  if (path.startsWith('/__timeline/')) return res.end(JSON.stringify({ words: tl.words, total: tl.total, days: tl.days, post: tl.post, reel: tl.reel, brand }))
   const file = normalize(join(ROOT, path))
   if (!file.startsWith(ROOT)) return res.writeHead(403).end()
   try {
@@ -29,7 +30,7 @@ const server = createServer(async (req, res) => {
   } catch { res.writeHead(404).end() }
 }).listen(0, '127.0.0.1')
 await new Promise((r) => server.once('listening', r))
-const url = `http://127.0.0.1:${server.address().port}/engine/stage.html?reel=${id}&samples=${opt('--samples', '')}`
+const url = `http://127.0.0.1:${server.address().port}/engine/stage.html?reel=${tl.base}&version=${encodeURIComponent(id)}&samples=${opt('--samples', '')}`
 
 async function open() {
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
@@ -42,7 +43,7 @@ async function open() {
   return { browser, shot: async (t, path) => { await page.evaluate((x) => window.frame(x), t); await page.screenshot({ path, type: 'jpeg', quality: 94 }) } }
 }
 
-const outDir = join(ROOT, 'out', id)
+const outDir = join(ROOT, 'out', tl.out)
 mkdirSync(outDir, { recursive: true })
 const stills = opt('--still')
 if (stills) {
@@ -69,9 +70,9 @@ if (stills) {
   const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', join(dir, '%05d.jpg'), ...(audio ? ['-i', wav] : []),
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-maxrate', '14M', '-bufsize', '28M', '-pix_fmt', 'yuv420p', '-vf', 'scale=out_color_matrix=bt709:out_range=tv',
     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', ...(audio ? ['-c:a', 'aac', '-b:a', '256k', '-shortest'] : []),
-    '-movflags', '+faststart', join(ROOT, 'out', `${id}.mp4`)], { stdio: 'inherit' })
+    '-movflags', '+faststart', join(ROOT, 'out', `${tl.out}.mp4`)], { stdio: 'inherit' })
   if (r.status) process.exit(r.status)
   rmSync(dir, { recursive: true, force: true })
-  console.log(`out/${id}.mp4  ${tl.total.toFixed(2)}s`)
+  console.log(`out/${tl.out}.mp4  ${tl.total.toFixed(2)}s`)
 }
 server.close()

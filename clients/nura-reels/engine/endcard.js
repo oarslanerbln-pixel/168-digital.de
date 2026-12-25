@@ -5,7 +5,8 @@
  * bold, LUXE BEAUTY tracked in copper), the facts come from brand.json.
  *
  * `extra` (offer terms) stays at reading size on purpose: the terms belong to
- * the price, so they may not be the small print.
+ * the price, so they may not be the small print. `note` is one bold line under
+ * them, for the days that are left.
  */
 import { C, clamp, el, inOut, lerp, out, seg } from 'core'
 
@@ -14,7 +15,7 @@ const X = 90, W = 900, SW = 1080, SH = 1920
 const REPEAT = [[0, 100, C.mauve], [100, 22, C.ochre], [122, 94, '#E2C98F']]
 let uid = 0
 
-export function endcard({ brand, t0, bg = C.cream, fg = C.ink, accent = bg === C.ink ? C.copper : '#B8763F', extra = '' }) {
+export function endcard({ brand, t0, bg = C.cream, fg = C.ink, accent = bg === C.ink ? C.copper : '#B8763F', extra = '', note = '' }) {
   const id = `ec${uid++}`, top = extra ? 330 : 560, cover = 0.34
   const box = el('div', 'position:absolute;inset:0;display:none')
   const text = (x, y, size, s, o = '') => `<text x="${x}" y="${y}" font-size="${size}" ${o}>${s}</text>`
@@ -50,7 +51,7 @@ export function endcard({ brand, t0, bg = C.cream, fg = C.ink, accent = bg === C
   while (max > 400 && wrap(max - 10).length === count) max -= 10
   const rows = wrap(max), [days, ...hours] = brand.hours.split(' ')
   probe.remove()
-  info.innerHTML = `<g data-r>${extra ? rows.map((s, i) => text(X, base + 246 + i * 54, 41, s, small)).join('') : ''}</g>
+  info.innerHTML = `<g data-r>${extra ? rows.map((s, i) => text(X, base + 246 + i * 54, 41, s, small)).join('') : ''}${note ? text(X, base + 246 + rows.length * 54 + 34, 53, note, 'font-weight="800" letter-spacing="-1.4"') : ''}</g>
     <rect data-l x="${X}" y="${y1}" height="3" width="0"/>
     <g data-r>${text(X, y1 + 76, 42, brand.street, small)}${text(X, y1 + 130, 42, brand.city, small)}</g>
     <g data-r>${text(R, y1 + 76, 42, days, `${small} text-anchor="end"`)}${text(R, y1 + 130, 42, hours.join(' '), `${small} text-anchor="end"`)}</g>

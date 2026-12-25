@@ -6,31 +6,246 @@
   "world": "typografie-zoom",
   "validUntil": "2026-12-31",
   "script": "[dry, matter of fact] 99 Euro statt 129. [pause] Und jetzt suchst du das Sternchen. [short pause] Hier ist es. Wir lesen es zusammen. [pause] Gültig bis 31. Dezember. [short pause] Solange Termine frei sind. [short pause] Nicht mit anderen Aktionen kombinierbar. [short pause] Mehrwertsteuer ist drin. [long pause] Das war alles. [pause] [warmly] Dafür gibt es ein Aquafacial mit Microneedling. Oder ein Aquafacial mit Mikrodermabrasion. [pause] Noch Fragen? Beantworten wir gern. [amused] In normaler Schriftgröße. [pause] Nura Luxe Beauty, in Moabit.",
-  "music": "Minimal dry funk, instrumental, 100 BPM. Short plucked electric bass, finger snaps, rim clicks and a muted clavinet, restrained and confident, very few notes. Second half adds a light kick and one warm organ chord, clean stop.",
-  "facts": ["Aktionsbedingungen wörtlich von nuraluxebeauty.de, Stand 21.12.2026."],
+  "music": "Playful punchy mini funk, instrumental, 116 BPM. Bouncy slap bass riff, tight dry drums, handclaps, cowbell, cheeky muted trumpet and trombone stabs, short clavinet licks, lots of stops and hits. Starts immediately, last third adds a brass hook, ends on one tight clean hit.",
+  "facts": [
+    "Aktionsbedingungen wörtlich von nuraluxebeauty.de, Stand 21.12.2026.",
+    "Sonntag geschlossen: Öffnungszeiten Mo–Sa in brand.json."
+  ],
   "lead": 0.2,
-  "tail": 3.4,
+  "tail": 3.3,
   "holds": [
-    { "after": "drin.", "add": 0.35 },
-    { "after": "alles.", "add": 0.7 },
-    { "after": "gern.", "add": 0.15 }
+    {
+      "after": "129.",
+      "add": -0.3
+    },
+    {
+      "after": "drin.",
+      "add": 0.35
+    },
+    {
+      "after": "alles.",
+      "add": 0.5
+    },
+    {
+      "after": "gern.",
+      "add": 0.1
+    }
   ],
-  "mutes": [{ "from": { "word": "drin.", "edge": "end", "offset": 0.05 }, "to": { "word": "Dafür", "offset": -0.12 } }],
+  "mutes": [
+    {
+      "from": {
+        "word": "drin.",
+        "edge": "end",
+        "offset": 0.05
+      },
+      "to": {
+        "word": "Dafür",
+        "offset": -0.12
+      }
+    }
+  ],
   "sfx": [
-    { "word": "Hier", "offset": -0.25, "file": "whoosh", "gain": 6 },
-    { "word": "Gültig", "offset": -0.1, "file": "thump", "gain": 8 },
-    { "word": "31.", "offset": 0.1, "file": "paper", "gain": 12 },
-    { "word": "Solange", "offset": -0.1, "file": "thump", "gain": 8 },
-    { "word": "Nicht", "offset": -0.1, "file": "thump", "gain": 8 },
-    { "word": "kombinierbar.", "offset": 0.05, "file": "glass", "gain": 10 },
-    { "word": "Mehrwertsteuer", "offset": -0.1, "file": "thump", "gain": 8 },
-    { "word": "ist", "n": 2, "offset": 0.1, "file": "lamp", "gain": 0 },
-    { "word": "Dafür", "offset": -0.12, "file": "thump", "gain": 10 },
-    { "word": "Oder", "offset": 0, "file": "paper", "gain": 12 },
-    { "word": "normaler", "offset": -0.15, "file": "whoosh", "gain": 4 },
-    { "word": "Nura", "offset": -0.12, "file": "thump", "gain": 8 }
+    {
+      "word": "99",
+      "offset": 0,
+      "file": "thump",
+      "gain": 6
+    },
+    {
+      "word": "129.",
+      "offset": 0.42,
+      "file": "paper",
+      "gain": 10
+    },
+    {
+      "word": "Und",
+      "offset": 0.1,
+      "file": "hop",
+      "gain": -6
+    },
+    {
+      "word": "Sternchen.",
+      "offset": -0.05,
+      "file": "hop",
+      "gain": -3,
+      "rate": 1.3
+    },
+    {
+      "word": "Hier",
+      "offset": -0.25,
+      "file": "whoosh",
+      "gain": 6
+    },
+    {
+      "word": "Gültig",
+      "offset": -0.04,
+      "file": "thump",
+      "gain": 8
+    },
+    {
+      "each": "day",
+      "extra": -1,
+      "from": {
+        "word": "Gültig",
+        "offset": 0.2
+      },
+      "to": {
+        "word": "31.",
+        "offset": -0.05
+      },
+      "file": "rip",
+      "gain": -9
+    },
+    {
+      "each": "day",
+      "from": {
+        "word": "sind"
+      },
+      "to": {
+        "word": "Tage."
+      },
+      "file": "hop",
+      "gain": -6,
+      "rise": 1.12
+    },
+    {
+      "word": "Solange",
+      "offset": -0.04,
+      "file": "thump",
+      "gain": 8
+    },
+    {
+      "word": "Nicht",
+      "offset": -0.04,
+      "file": "thump",
+      "gain": 8
+    },
+    {
+      "word": "anderen",
+      "offset": 0.02,
+      "file": "thump",
+      "gain": 5
+    },
+    {
+      "word": "Aktionen",
+      "offset": 0.12,
+      "file": "thump",
+      "gain": 6
+    },
+    {
+      "word": "kombinierbar.",
+      "offset": -0.05,
+      "file": "glass",
+      "gain": 11
+    },
+    {
+      "word": "kombinierbar.",
+      "offset": -0.02,
+      "file": "whoosh",
+      "gain": 5
+    },
+    {
+      "word": "Mehrwertsteuer",
+      "offset": -0.04,
+      "file": "thump",
+      "gain": 8
+    },
+    {
+      "word": "drin.",
+      "offset": -0.02,
+      "file": "lamp",
+      "gain": 2
+    },
+    {
+      "word": "Dafür",
+      "offset": -0.04,
+      "file": "thump",
+      "gain": 10
+    },
+    {
+      "word": "Oder",
+      "offset": 0,
+      "file": "paper",
+      "gain": 12
+    },
+    {
+      "word": "Noch",
+      "offset": -0.02,
+      "file": "hop",
+      "gain": -5
+    },
+    {
+      "word": "normaler",
+      "offset": -0.15,
+      "file": "whoosh",
+      "gain": 6
+    },
+    {
+      "word": "Nura",
+      "offset": -0.12,
+      "file": "thump",
+      "gain": 8
+    }
   ],
-  "cover": 2.9,
+  "cover": 2.95,
   "caption": "Du hast das Sternchen gesucht. Wir auch, jedes Mal.\n\nHier steht deshalb alles, in einer Größe, die man lesen kann:\nAquafacial + Microneedling oder Aquafacial + Mikrodermabrasion. 99 € statt 129 €. Gültig bis 31.12.2026, solange Termine verfügbar sind. Nicht mit anderen Aktionen kombinierbar. Preise inkl. MwSt.\n\nFragen? Schreib uns eine DM.\n\n📍 Beusselstraße 46, Moabit\nTermin: nuraluxebeauty.de",
-  "hashtags": "#aquafacial #microneedling #moabit #berlinkosmetik #nuraluxebeauty"
+  "hashtags": "#aquafacial #microneedling #moabit #berlinkosmetik #nuraluxebeauty",
+  "variants": {
+    "5-tage": {
+      "post": "2026-12-27",
+      "captionLead": "Noch 5 Tage: Sonntag, 27. bis Donnerstag, 31. Dezember.",
+      "insert": {
+        "after": "Dezember.",
+        "take": "tage-5",
+        "before": 0.2,
+        "behind": 0,
+        "script": "[dry, matter of fact] Das sind noch 5 Tage. [short pause] [amused] Sonntag mitgezählt, da haben wir zu."
+      },
+      "sfx": [
+        {
+          "word": "Sonntag",
+          "offset": 0.02,
+          "file": "hop",
+          "gain": -5
+        },
+        {
+          "word": "zu.",
+          "offset": -0.02,
+          "file": "door-close",
+          "gain": -3
+        }
+      ]
+    },
+    "4-tage": {
+      "post": "2026-12-28",
+      "captionLead": "Noch 4 Tage: Montag, 28. bis Donnerstag, 31. Dezember.",
+      "insert": {
+        "after": "Dezember.",
+        "take": "tage-4",
+        "before": 0.2,
+        "behind": 0,
+        "script": "[dry, matter of fact] Das sind noch 4 Tage. [short pause] [amused] Silvester mitgezählt."
+      },
+      "sfx": [
+        {
+          "word": "Silvester",
+          "offset": 0.05,
+          "file": "whoosh",
+          "gain": 8
+        },
+        {
+          "word": "mitgezählt.",
+          "offset": -0.05,
+          "file": "thump",
+          "gain": 10
+        },
+        {
+          "word": "mitgezählt.",
+          "offset": 0.0,
+          "file": "coins",
+          "gain": -8
+        }
+      ]
+    }
+  }
 }

@@ -39,6 +39,20 @@ nicht gegen die Kundin benutzt: keine künstliche Verknappung, keine erzeugte Un
 6. **Ausgeben:** `npm run mix NN-name`, `npm run render NN-name`, `npm run post NN-name`.
    Ergebnis in `out/`: MP4, Cover, Caption. `out/` wird nicht eingecheckt, es ist jederzeit neu erzeugbar.
 
+### Countdown-Fassungen
+
+Hat ein Reel eine echte Frist, bekommt `reel.json` `variants`. Jede Fassung hat einen Posting-Tag und eine kurze
+Zusatzaufnahme (`insert`), der Rest des Films bleibt gleich: `npm run render 03-kleingedrucktes@5-tage`.
+
+| Fassung | Posten am | Pointe |
+| --- | --- | --- |
+| `@5-tage` | So 27.12.2026 | Sonntag mitgezählt, da haben wir zu. |
+| `@4-tage` | Mo 28.12.2026 | Silvester mitgezählt. |
+
+- Die Zahl der Tage wird aus `post` und `validUntil` gerechnet, nie getippt. `lint` vergleicht sie mit Stimme und Caption.
+- Im Bild stehen immer auch die Daten, denn Instagram zeigt ein Reel noch Tage später.
+- Nur am angegebenen Tag posten. Wird die Aktion verlängert, die Fassungen nicht mehr verwenden: Eine Frist, die keine ist, wäre irreführende Werbung.
+
 Kosten der ersten drei Reels zusammen: rund 1.650 ElevenLabs-Credits, also etwa 550 pro Reel.
 
 ## Feste Regeln
@@ -56,7 +70,7 @@ Kosten der ersten drei Reels zusammen: rund 1.650 ElevenLabs-Credits, also etwa 
 | `brand.json` | Fakten, Leistungen, Preise mit Ablaufdatum, Stimme |
 | `ideas.json` | Prinzipien, Formen, Bildwelten, fertige Kurzkonzepte |
 | `engine/idea.mjs`, `lint.mjs` | Vorschlag und Textprüfung |
-| `engine/timing.mjs` | eine Zeitachse für Ton und Bild, `holds` verlängern Pausen ohne neue Aufnahme |
+| `engine/timing.mjs` | eine Zeitachse für Ton und Bild, `holds` verlängern oder kürzen Pausen ohne neue Aufnahme, `variants` rechnen den Countdown |
 | `engine/core.js`, `stage.html` | Farben, Untertitel, Bühne |
 | `engine/endcard.js` | Schlusskarte: Salontapete wird zum Logo, Fakten aus `brand.json`, für alle Reels gleich |
 | `engine/film.js` | Filmkamera für 3D-Reels: weiche Schatten, Tiefenschärfe, Bewegungsunschärfe (`--samples`, weniger = schnellere Vorschau) |
